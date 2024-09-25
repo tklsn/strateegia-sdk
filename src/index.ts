@@ -1,4 +1,13 @@
-export * from "./modules/projects/controller";
-export * from "./modules/templates/controller";
-export * from "./modules/tools/controller";
-export * from "./modules/users/controller";
+import * as projects from "./projects";
+import * as templates from "./templates";
+import * as tools from "./tools";
+import * as users from "./users";
+import { convertKeysToSnakeCase } from "./utils/cameltosnake";
+export default {
+  ...projects,
+  ...templates,
+  ...tools,
+  ...users,
+  convertKeysToSnakeCase,
+  cksc: convertKeysToSnakeCase,
+};

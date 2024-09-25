@@ -19,6 +19,8 @@ jobs:
           registry-url: https://npm.pkg.github.com/
           scope: "@tklsn"
       - run: npm install
+      - run: git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+      - run: git config --global user.name "${{ github.actor }}"
       - run: npm run release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
