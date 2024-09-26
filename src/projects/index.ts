@@ -1277,18 +1277,18 @@ export interface PageableObject {
   /** @format int64 */
   offset?: number;
   sort?: SortObject;
+  paged?: boolean;
+  unpaged?: boolean;
   /** @format int32 */
   page_number?: number;
   /** @format int32 */
   page_size?: number;
-  paged?: boolean;
-  unpaged?: boolean;
 }
 
 export interface SortObject {
   empty?: boolean;
-  sorted?: boolean;
   unsorted?: boolean;
+  sorted?: boolean;
 }
 
 export interface PageQuestionCommentResponseDTO {
@@ -6463,13 +6463,7 @@ export class HttpClient<SecurityDataType = unknown> {
  *
  * Services referring to projects of the strateegia.digital platform
  */
-export class Projects<SecurityDataType extends unknown> {
-  http: HttpClient<SecurityDataType>;
-
-  constructor(http: HttpClient<SecurityDataType>) {
-    this.http = http;
-  }
-
+export class Projects<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   v1 = {
     /**
      * No description
@@ -6482,7 +6476,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById: (id: string, params: RequestParams = {}) =>
-      this.http.request<WritingStylesResponseDTO, void>({
+      this.request<WritingStylesResponseDTO, void>({
         path: `/v1/writing-styles/${id}`,
         method: "GET",
         secure: true,
@@ -6500,7 +6494,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateWritingStyle: (id: string, data: UpdateWritingStyleDTO, params: RequestParams = {}) =>
-      this.http.request<WritingStylesResponseDTO, void>({
+      this.request<WritingStylesResponseDTO, void>({
         path: `/v1/writing-styles/${id}`,
         method: "PUT",
         body: data,
@@ -6520,7 +6514,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     edit: (questionSummaryId: string, data: UpdateQuestionSummaryDTO, params: RequestParams = {}) =>
-      this.http.request<QuestionSummaryResponseDTO, void>({
+      this.request<QuestionSummaryResponseDTO, void>({
         path: `/v1/question/summary/${questionSummaryId}`,
         method: "PUT",
         body: data,
@@ -6540,7 +6534,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     delete: (questionSummaryId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/question/summary/${questionSummaryId}`,
         method: "DELETE",
         secure: true,
@@ -6558,7 +6552,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getProjectById: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}`,
         method: "GET",
         secure: true,
@@ -6576,7 +6570,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateProjectInfo: (id: string, data: UpdateProjectDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}`,
         method: "PUT",
         body: data,
@@ -6596,7 +6590,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteProject: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/project/${id}`,
         method: "DELETE",
         secure: true,
@@ -6614,7 +6608,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getNoticePointById: (id: string, params: RequestParams = {}) =>
-      this.http.request<NoticePointResponseDTO, void>({
+      this.request<NoticePointResponseDTO, void>({
         path: `/v1/notice-point/${id}`,
         method: "GET",
         secure: true,
@@ -6632,7 +6626,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateNoticePoint: (id: string, data: UpdateNoticePointDTO, params: RequestParams = {}) =>
-      this.http.request<NoticePointResponseDTO, void>({
+      this.request<NoticePointResponseDTO, void>({
         path: `/v1/notice-point/${id}`,
         method: "PUT",
         body: data,
@@ -6652,7 +6646,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteNoticePoint: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/notice-point/${id}`,
         method: "DELETE",
         secure: true,
@@ -6670,7 +6664,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getMapById: (id: string, params: RequestParams = {}) =>
-      this.http.request<MapResponseDTO, void>({
+      this.request<MapResponseDTO, void>({
         path: `/v1/map/${id}`,
         method: "GET",
         secure: true,
@@ -6688,7 +6682,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateMap: (id: string, data: CreateOrUpdateMapDTO, params: RequestParams = {}) =>
-      this.http.request<MapResponseDTO, void>({
+      this.request<MapResponseDTO, void>({
         path: `/v1/map/${id}`,
         method: "PUT",
         body: data,
@@ -6708,7 +6702,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteMap: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/map/${id}`,
         method: "DELETE",
         secure: true,
@@ -6726,7 +6720,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCriteriaById: (id: string, params: RequestParams = {}) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}`,
         method: "GET",
         secure: true,
@@ -6744,7 +6738,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateCriteria: (id: string, data: CreateCriteriaRequestDTO, params: RequestParams = {}) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}`,
         method: "PUT",
         body: data,
@@ -6764,7 +6758,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteCriteriaById: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/criteria/${id}`,
         method: "DELETE",
         secure: true,
@@ -6782,7 +6776,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     closeConvergencePoint: (convergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/convergence-point/${convergencePointId}/close`,
         method: "PUT",
         secure: true,
@@ -6804,7 +6798,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: AnswerConvergencePointDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<ConvergencePointAnswerResponseDTO, void>({
+      this.request<ConvergencePointAnswerResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}/answer`,
         method: "PUT",
         body: data,
@@ -6824,7 +6818,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     answerConvergencePoint: (convergencePointId: string, data: AnswerConvergencePointDTO, params: RequestParams = {}) =>
-      this.http.request<ConvergencePointAnswerResponseDTO, void>({
+      this.request<ConvergencePointAnswerResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}/answer`,
         method: "POST",
         body: data,
@@ -6844,7 +6838,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCheckpointById: (id: string, params: RequestParams = {}) =>
-      this.http.request<CheckpointResponseDTO, void>({
+      this.request<CheckpointResponseDTO, void>({
         path: `/v1/checkpoint/${id}`,
         method: "GET",
         secure: true,
@@ -6862,7 +6856,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateCheckpoint: (id: string, data: UpdateCheckpointDTO, params: RequestParams = {}) =>
-      this.http.request<CheckpointResponseDTO, void>({
+      this.request<CheckpointResponseDTO, void>({
         path: `/v1/checkpoint/${id}`,
         method: "PUT",
         body: data,
@@ -6882,7 +6876,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteCheckpointById: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/checkpoint/${id}`,
         method: "DELETE",
         secure: true,
@@ -6900,7 +6894,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     closeCheckpointById: (id: string, params: RequestParams = {}) =>
-      this.http.request<CheckpointResponseDTO, void>({
+      this.request<CheckpointResponseDTO, void>({
         path: `/v1/checkpoint/${id}/close`,
         method: "PUT",
         secure: true,
@@ -6918,7 +6912,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById1: (id: string, params: RequestParams = {}) =>
-      this.http.request<BehavioralProfileResponseDTO, void>({
+      this.request<BehavioralProfileResponseDTO, void>({
         path: `/v1/behavioral-profile/${id}`,
         method: "GET",
         secure: true,
@@ -6936,7 +6930,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateWritingStyle1: (id: string, data: UpdateBehavioralProfileDTO, params: RequestParams = {}) =>
-      this.http.request<BehavioralProfileResponseDTO, void>({
+      this.request<BehavioralProfileResponseDTO, void>({
         path: `/v1/behavioral-profile/${id}`,
         method: "PUT",
         body: data,
@@ -6956,7 +6950,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById2: (id: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}`,
         method: "GET",
         secure: true,
@@ -6974,7 +6968,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateAssistant: (id: string, data: AssistantDTO, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}`,
         method: "PUT",
         body: data,
@@ -6994,7 +6988,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteById: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/assistants/${id}`,
         method: "DELETE",
         secure: true,
@@ -7012,7 +7006,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateApplet: (id: string, data: UpdateAppletDTO, params: RequestParams = {}) =>
-      this.http.request<AppletResponseDTO, void>({
+      this.request<AppletResponseDTO, void>({
         path: `/v1/applet/${id}`,
         method: "PUT",
         body: data,
@@ -7032,7 +7026,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteApplet: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/applet/${id}`,
         method: "DELETE",
         secure: true,
@@ -7055,7 +7049,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageWritingStylesResponseDTO, void>({
+      this.request<PageWritingStylesResponseDTO, void>({
         path: `/v1/writing-styles`,
         method: "GET",
         query: query,
@@ -7074,7 +7068,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createWritingStyle: (data: CreateWritingStyleDTO, params: RequestParams = {}) =>
-      this.http.request<WritingStylesResponseDTO, void>({
+      this.request<WritingStylesResponseDTO, void>({
         path: `/v1/writing-styles`,
         method: "POST",
         body: data,
@@ -7100,7 +7094,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageQuestionCommentResponseDTO, void>({
+      this.request<PageQuestionCommentResponseDTO, void>({
         path: `/v1/question/comment/${questionCommentId}/reply`,
         method: "GET",
         query: query,
@@ -7119,7 +7113,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     replyQuestionComment: (questionCommentId: string, data: CreateQuestionCommentDTO, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/question/comment/${questionCommentId}/reply`,
         method: "POST",
         body: data,
@@ -7139,7 +7133,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addCommentAgreement: (questionCommentId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/question/comment/${questionCommentId}/agreement`,
         method: "POST",
         secure: true,
@@ -7157,7 +7151,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeCommentAgreement: (questionCommentId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/question/comment/${questionCommentId}/agreement`,
         method: "DELETE",
         secure: true,
@@ -7184,7 +7178,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<ProjectsGroupedByLabVO[], void>({
+      this.request<ProjectsGroupedByLabVO[], void>({
         path: `/v1/project`,
         method: "GET",
         query: query,
@@ -7203,7 +7197,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createProject: (data: CreateProjectDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project`,
         method: "POST",
         body: data,
@@ -7223,7 +7217,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createMap: (projectId: string, data: CreateOrUpdateMapDTO, params: RequestParams = {}) =>
-      this.http.request<MapResponseDTO, void>({
+      this.request<MapResponseDTO, void>({
         path: `/v1/project/${projectId}/map`,
         method: "POST",
         body: data,
@@ -7243,7 +7237,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createMapsByTemplate: (projectId: string, data: CreateMapByTemplateDTO, params: RequestParams = {}) =>
-      this.http.request<MapResponseDTO[], void>({
+      this.request<MapResponseDTO[], void>({
         path: `/v1/project/${projectId}/map/template`,
         method: "POST",
         body: data,
@@ -7263,7 +7257,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addMember: (id: string, data: AddProjectUsersDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user`,
         method: "POST",
         body: data,
@@ -7283,7 +7277,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addMeToProject: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/me`,
         method: "POST",
         secure: true,
@@ -7301,7 +7295,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getProjectInvite: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectInviteResponseDTO, void>({
+      this.request<ProjectInviteResponseDTO, void>({
         path: `/v1/project/${id}/invite`,
         method: "GET",
         secure: true,
@@ -7319,7 +7313,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createProjectInvite: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectInviteResponseDTO, void>({
+      this.request<ProjectInviteResponseDTO, void>({
         path: `/v1/project/${id}/invite`,
         method: "POST",
         secure: true,
@@ -7337,7 +7331,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteProject1: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/project/${id}/invite`,
         method: "DELETE",
         secure: true,
@@ -7355,7 +7349,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateProjectInvite: (id: string, data: UpdateProjectInviteDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectInviteResponseDTO, void>({
+      this.request<ProjectInviteResponseDTO, void>({
         path: `/v1/project/${id}/invite`,
         method: "PATCH",
         body: data,
@@ -7375,7 +7369,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getConnectionLinks: (id: string, params: RequestParams = {}) =>
-      this.http.request<ConnectionLinkResponseDTO[], void>({
+      this.request<ConnectionLinkResponseDTO[], void>({
         path: `/v1/project/${id}/connection-link`,
         method: "GET",
         secure: true,
@@ -7393,7 +7387,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createConnectionLink: (id: string, data: CreateConnectionLinkDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/connection-link`,
         method: "POST",
         body: data,
@@ -7413,7 +7407,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getJourneysByIds: (data: GetJourneyUsersDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectMemberResponseDTO[], void>({
+      this.request<ProjectMemberResponseDTO[], void>({
         path: `/v1/project/users/get-by-journey-ids`,
         method: "POST",
         body: data,
@@ -7433,7 +7427,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addMember1: (code: string, params: RequestParams = {}) =>
-      this.http.request<ProjectInviteUserResponseDTO, void>({
+      this.request<ProjectInviteUserResponseDTO, void>({
         path: `/v1/project/invite/${code}`,
         method: "POST",
         secure: true,
@@ -7451,7 +7445,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addCommentAgreement1: (monitorPointId: string, statusId: string, params: RequestParams = {}) =>
-      this.http.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
+      this.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/status/${statusId}/agreement`,
         method: "POST",
         secure: true,
@@ -7469,7 +7463,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeCommentAgreement1: (monitorPointId: string, statusId: string, params: RequestParams = {}) =>
-      this.http.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
+      this.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/status/${statusId}/agreement`,
         method: "DELETE",
         secure: true,
@@ -7492,7 +7486,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateMonitorPointStatusCommentRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<MonitorPointStatusCommentResponseDTO, void>({
+      this.request<MonitorPointStatusCommentResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/status/${monitorPointStatusId}/comments`,
         method: "POST",
         body: data,
@@ -7512,7 +7506,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     analyseMonitorPoint: (monitorPointId: string, data: MonitorPointAnalysisRequestDTO, params: RequestParams = {}) =>
-      this.http.request<MonitorPointAnalysisResponseDTO, void>({
+      this.request<MonitorPointAnalysisResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/analyze`,
         method: "POST",
         body: data,
@@ -7532,7 +7526,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addCommentAgreement2: (id: string, params: RequestParams = {}) =>
-      this.http.request<MonitorPointStatusCommentResponseDTO, void>({
+      this.request<MonitorPointStatusCommentResponseDTO, void>({
         path: `/v1/monitor-point/comments/${id}/agreement`,
         method: "POST",
         secure: true,
@@ -7550,7 +7544,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeCommentAgreement2: (id: string, params: RequestParams = {}) =>
-      this.http.request<MonitorPointStatusCommentResponseDTO, void>({
+      this.request<MonitorPointStatusCommentResponseDTO, void>({
         path: `/v1/monitor-point/comments/${id}/agreement`,
         method: "DELETE",
         secure: true,
@@ -7568,7 +7562,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createNoticePoint: (mapId: string, data: CreateNoticePointDTO, params: RequestParams = {}) =>
-      this.http.request<NoticePointResponseDTO, void>({
+      this.request<NoticePointResponseDTO, void>({
         path: `/v1/map/${mapId}/notice-point`,
         method: "POST",
         body: data,
@@ -7592,7 +7586,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateQualitativeMonitorPointRequestDTO | CreateQuantitativeMonitorPointRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
+      this.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
         path: `/v1/map/${mapId}/monitor-point`,
         method: "POST",
         body: data,
@@ -7612,7 +7606,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createEssayPoint: (mapId: string, data: CreateEssayPointDTO, params: RequestParams = {}) =>
-      this.http.request<EssayPointDTO, void>({
+      this.request<EssayPointDTO, void>({
         path: `/v1/map/${mapId}/essay-point`,
         method: "POST",
         body: data,
@@ -7638,7 +7632,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageDivergencePointResponseDTO, void>({
+      this.request<PageDivergencePointResponseDTO, void>({
         path: `/v1/map/${mapId}/divergence-point`,
         method: "GET",
         query: query,
@@ -7657,7 +7651,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createDivergencePoint: (mapId: string, data: CreateDivergencePointDTO, params: RequestParams = {}) =>
-      this.http.request<DivergencePointResponseDTO, void>({
+      this.request<DivergencePointResponseDTO, void>({
         path: `/v1/map/${mapId}/divergence-point`,
         method: "POST",
         body: data,
@@ -7677,7 +7671,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createConvergencePoint: (mapId: string, data: CreateConvergencePointDTO, params: RequestParams = {}) =>
-      this.http.request<ConvergencePointResponseDTO, void>({
+      this.request<ConvergencePointResponseDTO, void>({
         path: `/v1/map/${mapId}/convergence-point`,
         method: "POST",
         body: data,
@@ -7697,7 +7691,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createCheckpoint: (mapId: string, data: CreateCheckpointDTO, params: RequestParams = {}) =>
-      this.http.request<CheckpointResponseDTO, void>({
+      this.request<CheckpointResponseDTO, void>({
         path: `/v1/map/${mapId}/checkpoint`,
         method: "POST",
         body: data,
@@ -7717,7 +7711,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getEssayPointResponses: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponsesGroupedByParent[], void>({
+      this.request<EssayPointResponsesGroupedByParent[], void>({
         path: `/v1/essay-point/${essayPointId}/responses`,
         method: "GET",
         secure: true,
@@ -7735,7 +7729,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createParentResponse: (essayPointId: string, data: CreateEssayPointResponseDTO, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses`,
         method: "POST",
         body: data,
@@ -7755,7 +7749,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteResponses: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDeleteByUserResponseDTO, void>({
+      this.request<EssayPointResponseDeleteByUserResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses`,
         method: "DELETE",
         secure: true,
@@ -7778,7 +7772,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: ReplyEssayPointResponseDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${responseId}/reply`,
         method: "POST",
         body: data,
@@ -7801,7 +7795,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateEssayPointSubjectiveQuestionMaterialDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<EssayPointSubjectiveQuestionMaterialDTO, void>({
+      this.request<EssayPointSubjectiveQuestionMaterialDTO, void>({
         path: `/v1/essay-point/material/subjective-question`,
         method: "POST",
         body: data,
@@ -7824,7 +7818,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateEssayPointChallengingSituationMaterialDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<EssayPointMaterialChallengingSituationMaterialDTO, void>({
+      this.request<EssayPointMaterialChallengingSituationMaterialDTO, void>({
         path: `/v1/essay-point/material/challenging-situation`,
         method: "POST",
         body: data,
@@ -7844,7 +7838,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getDebateSummary: (divergencePointId: string, questionId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentLLMSummarysResultResponseDTO, void>({
+      this.request<QuestionCommentLLMSummarysResultResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/summary`,
         method: "GET",
         secure: true,
@@ -7867,7 +7861,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: QuestionCommentLLMRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QuestionCommentLLMSummarysResultResponseDTO, void>({
+      this.request<QuestionCommentLLMSummarysResultResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/summary`,
         method: "POST",
         body: data,
@@ -7894,7 +7888,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageGPTQuestionSummaryResponseDTO, void>({
+      this.request<PageGPTQuestionSummaryResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/gptsummary`,
         method: "GET",
         query: query,
@@ -7918,7 +7912,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: GPTQuestionSummaryRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<GPTQuestionSummaryResponseDTO, void>({
+      this.request<GPTQuestionSummaryResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/gptsummary`,
         method: "POST",
         body: data,
@@ -7945,7 +7939,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageQuestionCommentResponseDTO, void>({
+      this.request<PageQuestionCommentResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment`,
         method: "GET",
         query: query,
@@ -7969,7 +7963,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateQuestionCommentDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment`,
         method: "POST",
         body: data,
@@ -7995,7 +7989,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateQuestionCommentDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment/assisted/${assistantId}`,
         method: "POST",
         body: data,
@@ -8021,7 +8015,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateDryRunQuestionCommentDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QuestionCommentResponseDTO, void>({
+      this.request<QuestionCommentResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment/assisted/${assistantId}/dry`,
         method: "POST",
         body: data,
@@ -8052,7 +8046,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment/assisted/${assistantId}/all`,
         method: "POST",
         query: query,
@@ -8071,7 +8065,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getDebateAnalysis: (divergencePointId: string, questionId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentLLMAnalysisResultResponseDTO, void>({
+      this.request<QuestionCommentLLMAnalysisResultResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/analysis`,
         method: "GET",
         secure: true,
@@ -8094,7 +8088,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: QuestionCommentLLMRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QuestionCommentLLMAnalysisResultResponseDTO, void>({
+      this.request<QuestionCommentLLMAnalysisResultResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/analysis`,
         method: "POST",
         body: data,
@@ -8114,7 +8108,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createAttachedLink: (divergencePointId: string, data: CreateAttachedLinkDTO, params: RequestParams = {}) =>
-      this.http.request<AttachedLinkResponseDTO, void>({
+      this.request<AttachedLinkResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/attached-link`,
         method: "POST",
         body: data,
@@ -8134,7 +8128,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     generateDivergencePointMaterial: (data: CreateDivergencePointMaterialDTO, params: RequestParams = {}) =>
-      this.http.request<DivergencePointMaterialResponseDTO, void>({
+      this.request<DivergencePointMaterialResponseDTO, void>({
         path: `/v1/divergence-point/material`,
         method: "POST",
         body: data,
@@ -8164,7 +8158,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCriteriaResponseDTO, void>({
+      this.request<PageCriteriaResponseDTO, void>({
         path: `/v1/criteria`,
         method: "GET",
         query: query,
@@ -8183,7 +8177,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createCriteria: (data: CreateCriteriaRequestDTO, params: RequestParams = {}) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria`,
         method: "POST",
         body: data,
@@ -8209,7 +8203,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCheckpointCommentResponseDTO, void>({
+      this.request<PageCheckpointCommentResponseDTO, void>({
         path: `/v1/checkpoint/${id}/comment`,
         method: "GET",
         query: query,
@@ -8228,7 +8222,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createCheckpointComment: (id: string, data: CreateCheckpointCommentDTO, params: RequestParams = {}) =>
-      this.http.request<CheckpointCommentResponseDTO, void>({
+      this.request<CheckpointCommentResponseDTO, void>({
         path: `/v1/checkpoint/${id}/comment`,
         method: "POST",
         body: data,
@@ -8248,7 +8242,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     replyCheckpointComment: (commentId: string, data: CreateCheckpointCommentDTO, params: RequestParams = {}) =>
-      this.http.request<CheckpointCommentResponseDTO, void>({
+      this.request<CheckpointCommentResponseDTO, void>({
         path: `/v1/checkpoint/comment/${commentId}/reply`,
         method: "POST",
         body: data,
@@ -8268,7 +8262,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createChatRoom: (data: CreateChatRoomRequestDTO, params: RequestParams = {}) =>
-      this.http.request<ChatRoomResponseDTO, void>({
+      this.request<ChatRoomResponseDTO, void>({
         path: `/v1/chat-room`,
         method: "POST",
         body: data,
@@ -8293,7 +8287,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageBehavioralProfileResponseDTO, void>({
+      this.request<PageBehavioralProfileResponseDTO, void>({
         path: `/v1/behavioral-profile`,
         method: "GET",
         query: query,
@@ -8312,7 +8306,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createWritingStyle1: (data: CreateBehavioralProfileDTO, params: RequestParams = {}) =>
-      this.http.request<BehavioralProfileResponseDTO, void>({
+      this.request<BehavioralProfileResponseDTO, void>({
         path: `/v1/behavioral-profile`,
         method: "POST",
         body: data,
@@ -8344,7 +8338,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageAssistantResponseDTO, void>({
+      this.request<PageAssistantResponseDTO, void>({
         path: `/v1/assistants`,
         method: "GET",
         query: query,
@@ -8363,7 +8357,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createAssistant: (data: AssistantDTO, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants`,
         method: "POST",
         body: data,
@@ -8383,7 +8377,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createApplet: (data: CreateAppletDTO, params: RequestParams = {}) =>
-      this.http.request<AppletResponseDTO, void>({
+      this.request<AppletResponseDTO, void>({
         path: `/v1/applet/create`,
         method: "POST",
         body: data,
@@ -8403,7 +8397,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     reduce: (questionSummaryId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionSummaryResponseDTO, void>({
+      this.request<QuestionSummaryResponseDTO, void>({
         path: `/v1/question/summary/${questionSummaryId}/reduce`,
         method: "PATCH",
         secure: true,
@@ -8421,7 +8415,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     hide: (questionSummaryId: string, data: UpdateQuestionSummaryHideDTO, params: RequestParams = {}) =>
-      this.http.request<QuestionSummaryResponseDTO, void>({
+      this.request<QuestionSummaryResponseDTO, void>({
         path: `/v1/question/summary/${questionSummaryId}/hide`,
         method: "PATCH",
         body: data,
@@ -8441,7 +8435,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateMapItemPosition: (projectId: string, data: MapItemPositionDTO[], params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${projectId}/maps/switch-positions`,
         method: "PATCH",
         body: data,
@@ -8461,7 +8455,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateProjectVisibility: (id: string, data: UpdateProjectVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/visibility`,
         method: "PATCH",
         body: data,
@@ -8481,7 +8475,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeMember: (id: string, userId: string, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/${userId}`,
         method: "DELETE",
         secure: true,
@@ -8499,7 +8493,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateMemberRole: (id: string, userId: string, data: ProjectRolesNewUserDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/${userId}`,
         method: "PATCH",
         body: data,
@@ -8519,7 +8513,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     answerProjectNda: (id: string, data: AnswerProjectNdaDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/nda`,
         method: "PATCH",
         body: data,
@@ -8539,7 +8533,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     approveMember: (id: string, data: ApproveProjectUsersDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/approve`,
         method: "PATCH",
         body: data,
@@ -8559,7 +8553,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateRequestNda: (id: string, data: UpdateProjectRequestNdaDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/request-nda`,
         method: "PATCH",
         body: data,
@@ -8579,7 +8573,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableAi: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/project/${id}/enable-ai`,
         method: "PATCH",
         secure: true,
@@ -8597,7 +8591,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableAi: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/project/${id}/disable-ai`,
         method: "PATCH",
         secure: true,
@@ -8615,7 +8609,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateNoticePointVisibility: (noticePointId: string, data: UpdateVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<NoticePointResponseDTO, void>({
+      this.request<NoticePointResponseDTO, void>({
         path: `/v1/notice-point/${noticePointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -8635,7 +8629,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateDivergencePointVisibility: (monitorPointId: string, data: UpdateVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
+      this.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -8659,7 +8653,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: CreateQualitativeMonitorPointStatusRequestDTO | CreateQuantitativeMonitorPointStatusRequestDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
+      this.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/status`,
         method: "PATCH",
         body: data,
@@ -8679,7 +8673,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateEssayPointVisibility: (essayPointId: string, data: UpdateVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<EssayPointDTO, void>({
+      this.request<EssayPointDTO, void>({
         path: `/v1/essay-point/${essayPointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -8699,7 +8693,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableUserEvaluationMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/user-evaluation-mode/enable`,
         method: "PATCH",
         secure: true,
@@ -8717,7 +8711,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableUserEvaluationMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/user-evaluation-mode/disable`,
         method: "PATCH",
         secure: true,
@@ -8735,7 +8729,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disagreeToResponse: (essayPointId: string, responseId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${responseId}/disagree`,
         method: "PATCH",
         secure: true,
@@ -8753,7 +8747,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     agreeToResponse: (essayPointId: string, responseId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${responseId}/agree`,
         method: "PATCH",
         secure: true,
@@ -8771,7 +8765,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     evaluateResponse: (essayPointId: string, essayPointResponseId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${essayPointResponseId}/evaluate`,
         method: "PATCH",
         secure: true,
@@ -8789,7 +8783,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     evaluateAllResponse: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/responses/all/evaluate`,
         method: "PATCH",
         secure: true,
@@ -8807,7 +8801,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableSingleResponseMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/multiple-response-mode/enable`,
         method: "PATCH",
         secure: true,
@@ -8825,7 +8819,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableSingleResponseMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/multiple-response-mode/disable`,
         method: "PATCH",
         secure: true,
@@ -8843,7 +8837,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableIndividualMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/individual-mode/enable`,
         method: "PATCH",
         secure: true,
@@ -8861,7 +8855,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableIndividualMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/individual-mode/disable`,
         method: "PATCH",
         secure: true,
@@ -8879,7 +8873,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableIncognitoMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/incognito-mode/enable`,
         method: "PATCH",
         secure: true,
@@ -8897,7 +8891,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableIncognitoMode: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/incognito-mode/disable`,
         method: "PATCH",
         secure: true,
@@ -8919,7 +8913,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: UpdateVisibilityDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<DivergencePointResponseDTO, void>({
+      this.request<DivergencePointResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -8943,7 +8937,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: UpdateDivergencePointIncognitoModeDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<DivergencePointResponseDTO, void>({
+      this.request<DivergencePointResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/incognito-mode`,
         method: "PATCH",
         body: data,
@@ -8963,7 +8957,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateApprovedStatus: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<DivergencePointResponseDTO, void>({
+      this.request<DivergencePointResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/approved`,
         method: "PATCH",
         secure: true,
@@ -8987,7 +8981,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}/unshare-lab`,
         method: "PATCH",
         query: query,
@@ -9012,7 +9006,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}/share-lab`,
         method: "PATCH",
         query: query,
@@ -9031,7 +9025,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableSharedWithLabs: (id: string, params: RequestParams = {}) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}/enable-shared-with-labs`,
         method: "PATCH",
         secure: true,
@@ -9049,7 +9043,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableSharedWithLabs: (id: string, params: RequestParams = {}) =>
-      this.http.request<CriteriaResponseDTO, void>({
+      this.request<CriteriaResponseDTO, void>({
         path: `/v1/criteria/${id}/disable-shared-with-labs`,
         method: "PATCH",
         secure: true,
@@ -9067,7 +9061,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getConvergencePoint: (convergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<ConvergencePointResponseDTO, void>({
+      this.request<ConvergencePointResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}`,
         method: "GET",
         secure: true,
@@ -9085,7 +9079,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteConvergencePoint: (convergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/convergence-point/${convergencePointId}`,
         method: "DELETE",
         secure: true,
@@ -9103,7 +9097,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateConvergencePoint: (convergencePointId: string, data: UpdateConvergencePointDTO, params: RequestParams = {}) =>
-      this.http.request<ConvergencePointResponseDTO, void>({
+      this.request<ConvergencePointResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}`,
         method: "PATCH",
         body: data,
@@ -9127,7 +9121,7 @@ export class Projects<SecurityDataType extends unknown> {
       data: UpdateVisibilityDTO,
       params: RequestParams = {},
     ) =>
-      this.http.request<ConvergencePointResponseDTO, void>({
+      this.request<ConvergencePointResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -9147,7 +9141,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateCheckpointVisibility: (checkpointId: string, data: UpdateVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<CheckpointResponseDTO, void>({
+      this.request<CheckpointResponseDTO, void>({
         path: `/v1/check-point/${checkpointId}/visibility`,
         method: "PATCH",
         body: data,
@@ -9167,7 +9161,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     summarizeChatRoomWindow: (id: string, windowId: string, params: RequestParams = {}) =>
-      this.http.request<ChatWindowResponseDTO, void>({
+      this.request<ChatWindowResponseDTO, void>({
         path: `/v1/chat-room/${id}/window/${windowId}/summarize`,
         method: "PATCH",
         secure: true,
@@ -9185,7 +9179,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     openWindow: (id: string, params: RequestParams = {}) =>
-      this.http.request<ChatWindowResponseDTO, void>({
+      this.request<ChatWindowResponseDTO, void>({
         path: `/v1/chat-room/${id}/open-window`,
         method: "PATCH",
         secure: true,
@@ -9211,7 +9205,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<ChatWindowLastResponseResponseDTO, void>({
+      this.request<ChatWindowLastResponseResponseDTO, void>({
         path: `/v1/chat-room/${id}/message`,
         method: "PATCH",
         query: query,
@@ -9232,7 +9226,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     closeRoom: (id: string, params: RequestParams = {}) =>
-      this.http.request<ChatRoomResponseDTO, void>({
+      this.request<ChatRoomResponseDTO, void>({
         path: `/v1/chat-room/${id}/close`,
         method: "PATCH",
         secure: true,
@@ -9256,7 +9250,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/unshare-lab`,
         method: "PATCH",
         query: query,
@@ -9281,7 +9275,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/share-lab`,
         method: "PATCH",
         query: query,
@@ -9300,7 +9294,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableSharedLab: (id: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/enable-share-lab`,
         method: "PATCH",
         secure: true,
@@ -9318,7 +9312,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     enableShareCommunity: (id: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/enable-share-community`,
         method: "PATCH",
         secure: true,
@@ -9336,7 +9330,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableSharedLab: (id: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/disable-share-lab`,
         method: "PATCH",
         secure: true,
@@ -9354,7 +9348,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disableShareCommunity: (id: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO, void>({
+      this.request<AssistantResponseDTO, void>({
         path: `/v1/assistants/${id}/disable-share-community`,
         method: "PATCH",
         secure: true,
@@ -9379,7 +9373,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AuthorScoreDTO[], void>({
+      this.request<AuthorScoreDTO[], void>({
         path: `/v1/project/${projectId}/influential-users`,
         method: "GET",
         query: query,
@@ -9398,7 +9392,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getProjectUsers: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectMemberResponseInternalDTO[], void>({
+      this.request<ProjectMemberResponseInternalDTO[], void>({
         path: `/v1/project/${id}/users/internal`,
         method: "GET",
         secure: true,
@@ -9416,7 +9410,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getUsersInteractions: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectMemberStatisticsVO[], void>({
+      this.request<ProjectMemberStatisticsVO[], void>({
         path: `/v1/project/${id}/user-engagement`,
         method: "GET",
         secure: true,
@@ -9434,7 +9428,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getProjectStatistics: (id: string, params: RequestParams = {}) =>
-      this.http.request<ProjectStatisticsVO, void>({
+      this.request<ProjectStatisticsVO, void>({
         path: `/v1/project/${id}/statistics`,
         method: "GET",
         secure: true,
@@ -9452,7 +9446,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCommentEngagementByMap: (id: string, params: RequestParams = {}) =>
-      this.http.request<MapStatisticsVO[], void>({
+      this.request<MapStatisticsVO[], void>({
         path: `/v1/project/${id}/map-engagement`,
         method: "GET",
         secure: true,
@@ -9470,7 +9464,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCommentEngagementByContent: (id: string, params: RequestParams = {}) =>
-      this.http.request<CommentEngagementByDivergencePointVO[], void>({
+      this.request<CommentEngagementByDivergencePointVO[], void>({
         path: `/v1/project/${id}/divergence-point-engagement`,
         method: "GET",
         secure: true,
@@ -9488,7 +9482,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getUserProjectParticipation: (userId: string, params: RequestParams = {}) =>
-      this.http.request<ProjectParticipationResponseDTO[], void>({
+      this.request<ProjectParticipationResponseDTO[], void>({
         path: `/v1/project/user/${userId}/participation`,
         method: "GET",
         secure: true,
@@ -9506,7 +9500,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getMeProjectParticipation: (params: RequestParams = {}) =>
-      this.http.request<ProjectParticipationResponseDTO[], void>({
+      this.request<ProjectParticipationResponseDTO[], void>({
         path: `/v1/project/user/me/participation`,
         method: "GET",
         secure: true,
@@ -9530,7 +9524,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/user/me/enroll`,
         method: "GET",
         query: query,
@@ -9559,7 +9553,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageProjectSummaryDTO, void>({
+      this.request<PageProjectSummaryDTO, void>({
         path: `/v1/project/summary`,
         method: "GET",
         query: query,
@@ -9578,7 +9572,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getReportSummaryProjectsByUser: (params: RequestParams = {}) =>
-      this.http.request<ProjectSummaryReportVO[], void>({
+      this.request<ProjectSummaryReportVO[], void>({
         path: `/v1/project/summary/report`,
         method: "GET",
         secure: true,
@@ -9596,7 +9590,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getLabsWithProjects: (params: RequestParams = {}) =>
-      this.http.request<LabResponseDTO[], void>({
+      this.request<LabResponseDTO[], void>({
         path: `/v1/project/lab`,
         method: "GET",
         secure: true,
@@ -9623,7 +9617,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageProjectExploreDTO, void>({
+      this.request<PageProjectExploreDTO, void>({
         path: `/v1/project/explore`,
         method: "GET",
         query: query,
@@ -9642,7 +9636,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getDivergencePointById: (monitorPointId: string, params: RequestParams = {}) =>
-      this.http.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
+      this.request<QualitativeMonitorPointResponseDTO | QuantitativeMonitorPointResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}`,
         method: "GET",
         secure: true,
@@ -9660,7 +9654,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteMonitorPointById: (monitorPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/monitor-point/${monitorPointId}`,
         method: "DELETE",
         secure: true,
@@ -9678,7 +9672,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getStatus: (monitorPointId: string, statusId: string, params: RequestParams = {}) =>
-      this.http.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
+      this.request<QualitativeMonitorPointStatusResponseDTO | QuantitativeMonitorPointStatusResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/status/${statusId}`,
         method: "GET",
         secure: true,
@@ -9696,7 +9690,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteStatus: (monitorPointId: string, statusId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/monitor-point/${monitorPointId}/status/${statusId}`,
         method: "DELETE",
         secure: true,
@@ -9714,7 +9708,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getStatusCommentsGroupedByStatus: (monitorPointId: string, params: RequestParams = {}) =>
-      this.http.request<MonitorPointStatusCommentGroupedByStatus[], void>({
+      this.request<MonitorPointStatusCommentGroupedByStatus[], void>({
         path: `/v1/monitor-point/${monitorPointId}/comments`,
         method: "GET",
         secure: true,
@@ -9732,7 +9726,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getComment: (monitorPointId: string, commentId: string, params: RequestParams = {}) =>
-      this.http.request<MonitorPointStatusCommentResponseDTO, void>({
+      this.request<MonitorPointStatusCommentResponseDTO, void>({
         path: `/v1/monitor-point/${monitorPointId}/comments/${commentId}`,
         method: "GET",
         secure: true,
@@ -9756,7 +9750,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AccountPlanUsageSummaryResponseDTO, void>({
+      this.request<AccountPlanUsageSummaryResponseDTO, void>({
         path: `/v1/me/plan-usage`,
         method: "GET",
         query: query,
@@ -9775,7 +9769,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getPlanUsageParticipation: (accountSharingUserId: string, params: RequestParams = {}) =>
-      this.http.request<AccountPlanUsageVO, void>({
+      this.request<AccountPlanUsageVO, void>({
         path: `/v1/me/plan-usage/sharing/participation/${accountSharingUserId}`,
         method: "GET",
         secure: true,
@@ -9798,7 +9792,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AccountPlanUsageLabsVO[], void>({
+      this.request<AccountPlanUsageLabsVO[], void>({
         path: `/v1/me/plan-usage/lab`,
         method: "GET",
         query: query,
@@ -9817,7 +9811,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getMapWordCloud: (id: string, params: RequestParams = {}) =>
-      this.http.request<WordCloudResponseDTO, void>({
+      this.request<WordCloudResponseDTO, void>({
         path: `/v1/map/${id}/word-cloud`,
         method: "GET",
         secure: true,
@@ -9835,7 +9829,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getMapStatistics: (id: string, params: RequestParams = {}) =>
-      this.http.request<MapStatisticsVO, void>({
+      this.request<MapStatisticsVO, void>({
         path: `/v1/map/${id}/statistics`,
         method: "GET",
         secure: true,
@@ -9861,7 +9855,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageLabStatisticsVO, void>({
+      this.request<PageLabStatisticsVO, void>({
         path: `/v1/lab/${labOwnerId}/projects`,
         method: "GET",
         query: query,
@@ -9890,7 +9884,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageProjectViewVO, void>({
+      this.request<PageProjectViewVO, void>({
         path: `/v1/lab/${labOwnerId}/projects/user/${userId}`,
         method: "GET",
         query: query,
@@ -9915,7 +9909,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageLabStatisticsVO, void>({
+      this.request<PageLabStatisticsVO, void>({
         path: `/v1/lab/subdomain/projects`,
         method: "GET",
         query: query,
@@ -9940,7 +9934,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageLabRolesCountDTO, void>({
+      this.request<PageLabRolesCountDTO, void>({
         path: `/v1/lab/shared`,
         method: "GET",
         query: query,
@@ -9967,7 +9961,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageLabStatisticsVO, void>({
+      this.request<PageLabStatisticsVO, void>({
         path: `/v1/lab/projects`,
         method: "GET",
         query: query,
@@ -9995,7 +9989,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageJourneySummaryDTO, void>({
+      this.request<PageJourneySummaryDTO, void>({
         path: `/v1/journey/summary`,
         method: "GET",
         query: query,
@@ -10021,7 +10015,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<JourneySummaryDTO, void>({
+      this.request<JourneySummaryDTO, void>({
         path: `/v1/journey/summary/${id}`,
         method: "GET",
         query: query,
@@ -10048,7 +10042,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<JourneySummaryMemberDTO[], void>({
+      this.request<JourneySummaryMemberDTO[], void>({
         path: `/v1/journey/summary/${id}/people`,
         method: "GET",
         query: query,
@@ -10075,7 +10069,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<JourneySummaryMemberDTO[], void>({
+      this.request<JourneySummaryMemberDTO[], void>({
         path: `/v1/journey/summary/${id}/mentors`,
         method: "GET",
         query: query,
@@ -10102,7 +10096,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<JourneySummaryMemberDTO[], void>({
+      this.request<JourneySummaryMemberDTO[], void>({
         path: `/v1/journey/summary/${id}/active-people`,
         method: "GET",
         query: query,
@@ -10121,7 +10115,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getEssayPoint: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointDetailDTO, void>({
+      this.request<EssayPointDetailDTO, void>({
         path: `/v1/essay-point/${essayPointId}`,
         method: "GET",
         secure: true,
@@ -10139,7 +10133,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteEssayPoint: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}`,
         method: "DELETE",
         secure: true,
@@ -10157,7 +10151,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getEssayPointResponse: (essayPointId: string, essayPointResponseId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointResponseDTO, void>({
+      this.request<EssayPointResponseDTO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${essayPointResponseId}`,
         method: "GET",
         secure: true,
@@ -10175,7 +10169,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteResponse: (essayPointId: string, essayPointResponseId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/essay-point/${essayPointId}/responses/${essayPointResponseId}`,
         method: "DELETE",
         secure: true,
@@ -10193,7 +10187,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     countResponses: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<UserEssayPointCountResponsesVO, void>({
+      this.request<UserEssayPointCountResponsesVO, void>({
         path: `/v1/essay-point/${essayPointId}/responses/count`,
         method: "GET",
         secure: true,
@@ -10211,7 +10205,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getDivergencePointById1: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<DivergencePointResponseDTO, void>({
+      this.request<DivergencePointResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}`,
         method: "GET",
         secure: true,
@@ -10229,7 +10223,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteDivergencePointById: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/divergence-point/${divergencePointId}`,
         method: "DELETE",
         secure: true,
@@ -10247,7 +10241,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getQuestionsDivergencePointById: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<DivergencePointQuestionResponseDTO, void>({
+      this.request<DivergencePointQuestionResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question`,
         method: "GET",
         secure: true,
@@ -10265,7 +10259,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getContentComments: (divergencePointId: string, questionId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionCommentContentResponseDTO, void>({
+      this.request<QuestionCommentContentResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/content`,
         method: "GET",
         secure: true,
@@ -10287,7 +10281,7 @@ export class Projects<SecurityDataType extends unknown> {
       questionId: string,
       params: RequestParams = {},
     ) =>
-      this.http.request<CommentsByQuestionVO, void>({
+      this.request<CommentsByQuestionVO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment/report`,
         method: "GET",
         secure: true,
@@ -10314,7 +10308,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<CountResponsesWithoutAssistantCommentDTO, void>({
+      this.request<CountResponsesWithoutAssistantCommentDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/comment/assisted/${assistantId}/all/count`,
         method: "GET",
         query: query,
@@ -10333,7 +10327,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getQuestionCountComments: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<QuestionItemDTO[], void>({
+      this.request<QuestionItemDTO[], void>({
         path: `/v1/divergence-point/${divergencePointId}/question/comment/count`,
         method: "GET",
         secure: true,
@@ -10351,7 +10345,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCommentsGroupedByQuestionReport: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<CommentsGroupedByQuestionVO[], void>({
+      this.request<CommentsGroupedByQuestionVO[], void>({
         path: `/v1/divergence-point/${divergencePointId}/comment/report`,
         method: "GET",
         secure: true,
@@ -10369,7 +10363,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     hasCommentContributionOnContent: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<DivergencePointCommentContributionResponseDTO, void>({
+      this.request<DivergencePointCommentContributionResponseDTO, void>({
         path: `/v1/divergence-point/${divergencePointId}/comment/contribution`,
         method: "GET",
         secure: true,
@@ -10392,7 +10386,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCriteriaResponseDTO, void>({
+      this.request<PageCriteriaResponseDTO, void>({
         path: `/v1/criteria/default/subjective-question`,
         method: "GET",
         query: query,
@@ -10416,7 +10410,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCriteriaResponseDTO, void>({
+      this.request<PageCriteriaResponseDTO, void>({
         path: `/v1/criteria/default/challenging-situation`,
         method: "GET",
         query: query,
@@ -10435,7 +10429,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getConvergencePointAnswer: (convergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<ConvergencePointAnswerResponseDTO, void>({
+      this.request<ConvergencePointAnswerResponseDTO, void>({
         path: `/v1/convergence-point/${convergencePointId}/answer/me`,
         method: "GET",
         secure: true,
@@ -10459,7 +10453,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCheckpointCommentResponseDTO, void>({
+      this.request<PageCheckpointCommentResponseDTO, void>({
         path: `/v1/checkpoint/comment/${parentId}/reply`,
         method: "GET",
         query: query,
@@ -10478,7 +10472,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getChatRoom: (id: string, params: RequestParams = {}) =>
-      this.http.request<ChatRoomResponseDTO, void>({
+      this.request<ChatRoomResponseDTO, void>({
         path: `/v1/chat-room/${id}`,
         method: "GET",
         secure: true,
@@ -10496,7 +10490,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getCurrentWindow: (id: string, params: RequestParams = {}) =>
-      this.http.request<ChatWindowResponseDTO, void>({
+      this.request<ChatWindowResponseDTO, void>({
         path: `/v1/chat-room/${id}/current-window`,
         method: "GET",
         secure: true,
@@ -10520,7 +10514,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<boolean, void>({
+      this.request<boolean, void>({
         path: `/v1/chat-room/usage/me/free-chat-availability`,
         method: "GET",
         query: query,
@@ -10539,7 +10533,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getWritingStyles: (params: RequestParams = {}) =>
-      this.http.request<WritingStylesResponseDTO[], void>({
+      this.request<WritingStylesResponseDTO[], void>({
         path: `/v1/assistants/writing-styles`,
         method: "GET",
         secure: true,
@@ -10557,7 +10551,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getBehavioralProfile: (params: RequestParams = {}) =>
-      this.http.request<BehavioralProfileResponseDTO[], void>({
+      this.request<BehavioralProfileResponseDTO[], void>({
         path: `/v1/assistants/behavioral-profile`,
         method: "GET",
         secure: true,
@@ -10575,7 +10569,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getAllAssistantsById: (authorId: string, params: RequestParams = {}) =>
-      this.http.request<AssistantResponseDTO[], void>({
+      this.request<AssistantResponseDTO[], void>({
         path: `/v1/assistants/author/${authorId}`,
         method: "GET",
         secure: true,
@@ -10599,7 +10593,7 @@ export class Projects<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageAppletResponseDTO, void>({
+      this.request<PageAppletResponseDTO, void>({
         path: `/v1/applet`,
         method: "GET",
         query: query,
@@ -10618,7 +10612,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     delete1: (questionSummaryId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/question/gptsummary/${questionSummaryId}`,
         method: "DELETE",
         secure: true,
@@ -10636,7 +10630,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteQuestionComment: (questionCommentId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/question/comment/${questionCommentId}`,
         method: "DELETE",
         secure: true,
@@ -10654,7 +10648,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     disapproveMember: (id: string, data: DisapproveProjectUsersDTO, params: RequestParams = {}) =>
-      this.http.request<ProjectResponseDTO, void>({
+      this.request<ProjectResponseDTO, void>({
         path: `/v1/project/${id}/user/disapprove`,
         method: "DELETE",
         body: data,
@@ -10674,7 +10668,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeConnectionLink: (id: string, connectionLinkId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/project/${id}/connection-link/${connectionLinkId}`,
         method: "DELETE",
         secure: true,
@@ -10692,7 +10686,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteComment: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/monitor-point/comments/${id}`,
         method: "DELETE",
         secure: true,
@@ -10710,7 +10704,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteDebateSummary: (divergencePointId: string, questionId: string, id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/summary/${id}`,
         method: "DELETE",
         secure: true,
@@ -10728,7 +10722,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteDebateAnalysis: (divergencePointId: string, questionId: string, id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/divergence-point/${divergencePointId}/question/${questionId}/analysis/${id}`,
         method: "DELETE",
         secure: true,
@@ -10746,7 +10740,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteAttachedLink: (divergencePointId: string, attachedLinkId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/divergence-point/${divergencePointId}/attached-link/${attachedLinkId}`,
         method: "DELETE",
         secure: true,
@@ -10764,7 +10758,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteCheckpointCommentById: (commentId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/checkpoint/comment/${commentId}`,
         method: "DELETE",
         secure: true,
@@ -10783,7 +10777,7 @@ export class Projects<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     generate: (data: GptLearnDTO, params: RequestParams = {}) =>
-      this.http.request<ChatCompletion, void>({
+      this.request<ChatCompletion, void>({
         path: `/gpt/learn`,
         method: "POST",
         body: data,

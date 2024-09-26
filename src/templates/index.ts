@@ -735,13 +735,7 @@ export class HttpClient<SecurityDataType = unknown> {
  *
  * Services referring to templates of the strateegia.digital platform
  */
-export class Templates<SecurityDataType extends unknown> {
-  http: HttpClient<SecurityDataType>;
-
-  constructor(http: HttpClient<SecurityDataType>) {
-    this.http = http;
-  }
-
+export class Templates<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   v1 = {
     /**
      * No description
@@ -753,7 +747,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `TemplateResponseDTO` OK
      */
     getTemplateById: (id: string, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template/${id}`,
         method: "GET",
         secure: true,
@@ -770,7 +764,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `TemplateResponseDTO` OK
      */
     updateTemplate: (id: string, data: UpdateTemplateDTO, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template/${id}`,
         method: "PUT",
         body: data,
@@ -789,7 +783,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `204` `void` No Content
      */
     deleteTemplate: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, any>({
+      this.request<void, any>({
         path: `/v1/template/${id}`,
         method: "DELETE",
         secure: true,
@@ -814,7 +808,7 @@ export class Templates<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageTemplateResponseDTO, any>({
+      this.request<PageTemplateResponseDTO, any>({
         path: `/v1/template`,
         method: "GET",
         query: query,
@@ -832,7 +826,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `201` `TemplateResponseDTO` Created
      */
     createTemplate: (data: CreateTemplateDTO, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template`,
         method: "POST",
         body: data,
@@ -851,7 +845,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `201` `TemplateResponseDTO` Created
      */
     addLike: (templateId: string, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template/like/${templateId}`,
         method: "POST",
         secure: true,
@@ -868,7 +862,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `TemplateResponseDTO` OK
      */
     removeLike: (templateId: string, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template/like/${templateId}`,
         method: "DELETE",
         secure: true,
@@ -885,7 +879,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `TemplateResponseDTO` OK
      */
     updateVisibility: (id: string, data: UpdateTemplateVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<TemplateResponseDTO, any>({
+      this.request<TemplateResponseDTO, any>({
         path: `/v1/template/${id}/visibility`,
         method: "PATCH",
         body: data,
@@ -904,7 +898,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `OfficialTemplateDTO` OK
      */
     getOfficialTemplateById: (id: string, params: RequestParams = {}) =>
-      this.http.request<OfficialTemplateDTO, any>({
+      this.request<OfficialTemplateDTO, any>({
         path: `/v1/template/${id}/official`,
         method: "GET",
         secure: true,
@@ -921,7 +915,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `MapResponseDTO` OK
      */
     getMapById: (id: string, params: RequestParams = {}) =>
-      this.http.request<MapResponseDTO, any>({
+      this.request<MapResponseDTO, any>({
         path: `/v1/template/map/${id}`,
         method: "GET",
         secure: true,
@@ -947,7 +941,7 @@ export class Templates<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageTemplateExploreResponseDTO, any>({
+      this.request<PageTemplateExploreResponseDTO, any>({
         path: `/v1/template/explore`,
         method: "GET",
         query: query,
@@ -965,7 +959,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `EssayPointDTO` OK
      */
     getEssayPointById: (essayPointId: string, params: RequestParams = {}) =>
-      this.http.request<EssayPointDTO, any>({
+      this.request<EssayPointDTO, any>({
         path: `/v1/essay-point/${essayPointId}`,
         method: "GET",
         secure: true,
@@ -982,7 +976,7 @@ export class Templates<SecurityDataType extends unknown> {
      * @response `200` `DivergencePointResponseDTO` OK
      */
     getDivergencePointById: (divergencePointId: string, params: RequestParams = {}) =>
-      this.http.request<DivergencePointResponseDTO, any>({
+      this.request<DivergencePointResponseDTO, any>({
         path: `/v1/divergence-point/${divergencePointId}`,
         method: "GET",
         secure: true,

@@ -2597,13 +2597,7 @@ export class HttpClient<SecurityDataType = unknown> {
  *
  * Services referring to users of the strateegia.digital platform
  */
-export class Users<SecurityDataType extends unknown> {
-  http: HttpClient<SecurityDataType>;
-
-  constructor(http: HttpClient<SecurityDataType>) {
-    this.http = http;
-  }
-
+export class Users<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   v1 = {
     /**
      * No description
@@ -2616,7 +2610,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updatePermission: (id: string, data: UserRoleDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/${id}/permission`,
         method: "PUT",
         body: data,
@@ -2636,7 +2630,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removePermission: (id: string, data: UserRoleDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/${id}/permission`,
         method: "DELETE",
         body: data,
@@ -2656,7 +2650,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     passwordRecoverySetPassword: (data: UpdatePasswordRecoveryDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/password-recovery/password`,
         method: "PUT",
         body: data,
@@ -2676,7 +2670,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     passwordRecoverySetHash: (data: RequestHashPasswordRecoveryDTO, params: RequestParams = {}) =>
-      this.http.request<PasswordRecoveryHashResponseDTO, void>({
+      this.request<PasswordRecoveryHashResponseDTO, void>({
         path: `/v1/user/password-recovery/hash`,
         method: "PUT",
         body: data,
@@ -2696,7 +2690,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getUserById: (params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me`,
         method: "GET",
         secure: true,
@@ -2715,7 +2709,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     update: (data: UpdateUserInfoDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me`,
         method: "PUT",
         body: data,
@@ -2735,7 +2729,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteUser: (params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me`,
         method: "DELETE",
         secure: true,
@@ -2753,7 +2747,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     keepMembersOnDowngrade: (data: KeepUsersOnDowngradeDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/sharing/keep`,
         method: "PUT",
         body: data,
@@ -2773,7 +2767,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getEmailNotification: (params: RequestParams = {}) =>
-      this.http.request<EmailNotificationDTO, void>({
+      this.request<EmailNotificationDTO, void>({
         path: `/v1/user/me/email-notification`,
         method: "GET",
         secure: true,
@@ -2791,7 +2785,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateEmailNotification: (data: UpdateEmailNotificationDTO, params: RequestParams = {}) =>
-      this.http.request<EmailNotificationDTO, void>({
+      this.request<EmailNotificationDTO, void>({
         path: `/v1/user/me/email-notification`,
         method: "PUT",
         body: data,
@@ -2811,7 +2805,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateNewsByActing: (newsId: string, data: UpdateNewsDTO, params: RequestParams = {}) =>
-      this.http.request<NewsResponseDTO, void>({
+      this.request<NewsResponseDTO, void>({
         path: `/v1/news/${newsId}`,
         method: "PUT",
         body: data,
@@ -2831,7 +2825,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteNewsByActing: (newsId: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/news/${newsId}`,
         method: "DELETE",
         secure: true,
@@ -2849,7 +2843,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateAuthProvider: (id: string, data: AuthProviderDTO, params: RequestParams = {}) =>
-      this.http.request<AuthProviderDTO, void>({
+      this.request<AuthProviderDTO, void>({
         path: `/v1/auth/provider/${id}`,
         method: "PUT",
         body: data,
@@ -2869,7 +2863,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteAuthProvider: (id: string, params: RequestParams = {}) =>
-      this.http.request<AuthProviderDTO, void>({
+      this.request<AuthProviderDTO, void>({
         path: `/v1/auth/provider/${id}`,
         method: "DELETE",
         secure: true,
@@ -2887,7 +2881,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     save: (data: CreateUserDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/signup`,
         method: "POST",
         body: data,
@@ -2907,7 +2901,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     providerSave: (data: CreateProviderUserDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/providersignup`,
         method: "POST",
         body: data,
@@ -2927,7 +2921,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     passwordRecovery: (data: RequestPasswordRecoveryDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/password-recovery`,
         method: "POST",
         body: data,
@@ -2947,7 +2941,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     shareAccountWithUsers: (data: ShareAccountWithUsersDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/sharing`,
         method: "POST",
         body: data,
@@ -2967,7 +2961,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     follow: (id: string, params: RequestParams = {}) =>
-      this.http.request<NetworkResponseDTO, void>({
+      this.request<NetworkResponseDTO, void>({
         path: `/v1/user/me/network/${id}/follow`,
         method: "POST",
         secure: true,
@@ -2985,7 +2979,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     feedback: (data: FeedbackScoreDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/feedback`,
         method: "POST",
         body: data,
@@ -3010,7 +3004,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCredentialResponseDTO, void>({
+      this.request<PageCredentialResponseDTO, void>({
         path: `/v1/user/me/credential`,
         method: "GET",
         query: query,
@@ -3029,7 +3023,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     save1: (data: CreateCredentialDTO, params: RequestParams = {}) =>
-      this.http.request<CredentialResponseDTO, void>({
+      this.request<CredentialResponseDTO, void>({
         path: `/v1/user/me/credential`,
         method: "POST",
         body: data,
@@ -3055,7 +3049,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/avatar`,
         method: "POST",
         body: data,
@@ -3075,7 +3069,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     deleteAvatar: (params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/avatar`,
         method: "DELETE",
         secure: true,
@@ -3093,7 +3087,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateAvatar1: (data: UpdateUserAvatarDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/avatar`,
         method: "PATCH",
         body: data,
@@ -3113,7 +3107,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     transferCoins: (data: TransferCoinToUsersRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/transfers/users`,
         method: "POST",
         body: data,
@@ -3133,7 +3127,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     transferCoinsByProject: (data: TransferCoinToProjectRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/transfers/project`,
         method: "POST",
         body: data,
@@ -3153,7 +3147,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     debitCoins: (data: DebitCoinsRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/debit`,
         method: "POST",
         body: data,
@@ -3173,7 +3167,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     grantBonus: (data: GrantBonusTransactionRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/bonus`,
         method: "POST",
         body: data,
@@ -3193,7 +3187,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     grantBonusForProject: (data: GrantBonusByProjectTransactionRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/bonus/project`,
         method: "POST",
         body: data,
@@ -3213,7 +3207,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     grantBonusForEmail: (data: GrantBonusForEmailTransactionRequestDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/transactions/bonus/email`,
         method: "POST",
         body: data,
@@ -3249,7 +3243,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNewsResponseDTO, void>({
+      this.request<PageNewsResponseDTO, void>({
         path: `/v1/news`,
         method: "GET",
         query: query,
@@ -3268,7 +3262,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createNewsActing: (data: CreateNewsDTO, params: RequestParams = {}) =>
-      this.http.request<NewsResponseDTO, void>({
+      this.request<NewsResponseDTO, void>({
         path: `/v1/news`,
         method: "POST",
         body: data,
@@ -3288,7 +3282,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addNewsInteraction: (newsId: string, params: RequestParams = {}) =>
-      this.http.request<NewsInteractionResponseDTO, void>({
+      this.request<NewsInteractionResponseDTO, void>({
         path: `/v1/news/${newsId}/interaction`,
         method: "POST",
         secure: true,
@@ -3312,7 +3306,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<DecodedExternalTokenResponseDTO, void>({
+      this.request<DecodedExternalTokenResponseDTO, void>({
         path: `/v1/auth/validate-external-token`,
         method: "POST",
         query: query,
@@ -3331,7 +3325,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     signIn: (data: SignInDTO, params: RequestParams = {}) =>
-      this.http.request<JWTResponseDTO, void>({
+      this.request<JWTResponseDTO, void>({
         path: `/v1/auth/signin`,
         method: "POST",
         body: data,
@@ -3351,7 +3345,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     refreshToken: (data: RefreshTokenDTO, params: RequestParams = {}) =>
-      this.http.request<JWTResponseDTO, void>({
+      this.request<JWTResponseDTO, void>({
         path: `/v1/auth/refresh`,
         method: "POST",
         body: data,
@@ -3371,7 +3365,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     list: (params: RequestParams = {}) =>
-      this.http.request<AuthProviderDTO[], void>({
+      this.request<AuthProviderDTO[], void>({
         path: `/v1/auth/provider`,
         method: "GET",
         secure: true,
@@ -3389,7 +3383,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     create: (data: AuthProviderDTO, params: RequestParams = {}) =>
-      this.http.request<AuthProviderDTO, void>({
+      this.request<AuthProviderDTO, void>({
         path: `/v1/auth/provider`,
         method: "POST",
         body: data,
@@ -3409,7 +3403,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     logOut: (params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/auth/logout`,
         method: "POST",
         secure: true,
@@ -3427,7 +3421,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     api: (params: RequestParams = {}) =>
-      this.http.request<JWTResponseDTO, void>({
+      this.request<JWTResponseDTO, void>({
         path: `/v1/auth/api`,
         method: "POST",
         secure: true,
@@ -3445,7 +3439,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateUserLabSubdomain: (userId: string, data: UpdateLabSubdomainDTO, params: RequestParams = {}) =>
-      this.http.request<LabDTO, void>({
+      this.request<LabDTO, void>({
         path: `/v1/user/${userId}/lab/custom-subdomain`,
         method: "PATCH",
         body: data,
@@ -3465,7 +3459,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateUsersPlanType: (data: UpdatePlanTypeDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/plan-type`,
         method: "PATCH",
         body: data,
@@ -3485,7 +3479,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateUsername: (data: UpdateUsernameDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/username`,
         method: "PATCH",
         body: data,
@@ -3505,7 +3499,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateTerm: (data: UpdateUserTermDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/term`,
         method: "PATCH",
         body: data,
@@ -3525,7 +3519,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateSocialMedia: (data: UpdateSocialMediaDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/social-media`,
         method: "PATCH",
         body: data,
@@ -3545,7 +3539,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updatePassword: (data: UpdatePasswordDTO, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/password`,
         method: "PATCH",
         body: data,
@@ -3565,7 +3559,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateLanguage: (data: UpdateUserLanguageDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/language`,
         method: "PATCH",
         body: data,
@@ -3585,7 +3579,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateLabName: (data: UpdateUserLabNameDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/lab-name`,
         method: "PATCH",
         body: data,
@@ -3605,7 +3599,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateLabLogo: (data: UpdateUserLabLogoDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/lab-logo`,
         method: "PATCH",
         body: data,
@@ -3625,7 +3619,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateProfileInfo: (data: UpdateProfileInfoDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/info`,
         method: "PATCH",
         body: data,
@@ -3645,7 +3639,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateInfos: (data: UpdateExtraDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/extra`,
         method: "PATCH",
         body: data,
@@ -3665,7 +3659,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateStrateegiaUsage: (data: UpdateStrateegiaUsageDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/extra/strateegiausage`,
         method: "PATCH",
         body: data,
@@ -3685,7 +3679,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateDiscover: (data: UpdateDiscoverDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/extra/discover`,
         method: "PATCH",
         body: data,
@@ -3705,7 +3699,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateActing: (data: UpdateActingDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/extra/acting`,
         method: "PATCH",
         body: data,
@@ -3725,7 +3719,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateEmail: (data: UpdateUserEmailDTO, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/email`,
         method: "PATCH",
         body: data,
@@ -3745,7 +3739,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateLabSubdomain: (data: UpdateLabSubdomainDTO, params: RequestParams = {}) =>
-      this.http.request<LabDTO, void>({
+      this.request<LabDTO, void>({
         path: `/v1/lab/me/custom-subdomain`,
         method: "PATCH",
         body: data,
@@ -3774,7 +3768,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageUserSummaryResponseDTO, void>({
+      this.request<PageUserSummaryResponseDTO, void>({
         path: `/v1/user`,
         method: "GET",
         query: query,
@@ -3793,7 +3787,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById: (id: string, params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/${id}`,
         method: "GET",
         secure: true,
@@ -3821,7 +3815,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNetworkOtherUserResponseDTO, void>({
+      this.request<PageNetworkOtherUserResponseDTO, void>({
         path: `/v1/user/${id}/network/following`,
         method: "GET",
         query: query,
@@ -3850,7 +3844,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNetworkOtherUserResponseDTO, void>({
+      this.request<PageNetworkOtherUserResponseDTO, void>({
         path: `/v1/user/${id}/network/followers`,
         method: "GET",
         query: query,
@@ -3877,7 +3871,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageUserResponseDTO, void>({
+      this.request<PageUserResponseDTO, void>({
         path: `/v1/user/users/get-by-extra`,
         method: "GET",
         query: query,
@@ -3901,7 +3895,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<UserSummaryInfoResponseDTO[], void>({
+      this.request<UserSummaryInfoResponseDTO[], void>({
         path: `/v1/user/users/find-by-email-or-username`,
         method: "GET",
         query: query,
@@ -3920,7 +3914,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getPublicProfile: (username: string, params: RequestParams = {}) =>
-      this.http.request<PublicProfileVO, void>({
+      this.request<PublicProfileVO, void>({
         path: `/v1/user/network/profile/${username}`,
         method: "GET",
         secure: true,
@@ -3938,7 +3932,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getAllAccountsSharingParticipation: (params: RequestParams = {}) =>
-      this.http.request<AccountParticipationResponseDTO[], void>({
+      this.request<AccountParticipationResponseDTO[], void>({
         path: `/v1/user/me/sharing/participation`,
         method: "GET",
         secure: true,
@@ -3956,7 +3950,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getAccountSharingParticipationInfo: (accountOwnerUserId: string, params: RequestParams = {}) =>
-      this.http.request<AccountParticipationResponseDTO, void>({
+      this.request<AccountParticipationResponseDTO, void>({
         path: `/v1/user/me/sharing/participation/${accountOwnerUserId}`,
         method: "GET",
         secure: true,
@@ -3983,7 +3977,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNetworkResponseDTO, void>({
+      this.request<PageNetworkResponseDTO, void>({
         path: `/v1/user/me/network/following`,
         method: "GET",
         query: query,
@@ -4011,7 +4005,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNetworkResponseDTO, void>({
+      this.request<PageNetworkResponseDTO, void>({
         path: `/v1/user/me/network/followers`,
         method: "GET",
         query: query,
@@ -4030,7 +4024,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getUserCredits: (params: RequestParams = {}) =>
-      this.http.request<UserResponseDTO, void>({
+      this.request<UserResponseDTO, void>({
         path: `/v1/user/me/credits`,
         method: "GET",
         secure: true,
@@ -4053,7 +4047,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCreditUsageDTO, void>({
+      this.request<PageCreditUsageDTO, void>({
         path: `/v1/user/me/credits/usage`,
         method: "GET",
         query: query,
@@ -4077,7 +4071,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageCoinTransactionVO, void>({
+      this.request<PageCoinTransactionVO, void>({
         path: `/v1/transactions`,
         method: "GET",
         query: query,
@@ -4096,7 +4090,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getAllPlans: (params: RequestParams = {}) =>
-      this.http.request<PlanResponseDTO[], void>({
+      this.request<PlanResponseDTO[], void>({
         path: `/v1/plan`,
         method: "GET",
         secure: true,
@@ -4114,7 +4108,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getDefaultPlan: (params: RequestParams = {}) =>
-      this.http.request<PlanResponseDTO, void>({
+      this.request<PlanResponseDTO, void>({
         path: `/v1/plan/default-plan/internal`,
         method: "GET",
         secure: true,
@@ -4132,7 +4126,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getInteractionNews: (newsId: string, params: RequestParams = {}) =>
-      this.http.request<NewsInteractionSummaryResponseDTO, void>({
+      this.request<NewsInteractionSummaryResponseDTO, void>({
         path: `/v1/news/${newsId}/interactions`,
         method: "GET",
         secure: true,
@@ -4155,7 +4149,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageNewsResponseDTO, void>({
+      this.request<PageNewsResponseDTO, void>({
         path: `/v1/news/me`,
         method: "GET",
         query: query,
@@ -4174,7 +4168,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getTeamInLab: (id: string, params: RequestParams = {}) =>
-      this.http.request<MyTeamLabDTO, void>({
+      this.request<MyTeamLabDTO, void>({
         path: `/v1/lab/${id}/team`,
         method: "GET",
         secure: true,
@@ -4192,7 +4186,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getAllSubdomains: (params: RequestParams = {}) =>
-      this.http.request<LabDTO[], void>({
+      this.request<LabDTO[], void>({
         path: `/v1/lab/subdomains`,
         method: "GET",
         secure: true,
@@ -4210,7 +4204,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getMyTeamInMyLab: (params: RequestParams = {}) =>
-      this.http.request<MyTeamLabDTO, void>({
+      this.request<MyTeamLabDTO, void>({
         path: `/v1/lab/me/team`,
         method: "GET",
         secure: true,
@@ -4228,7 +4222,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getPublicProviders: (params: RequestParams = {}) =>
-      this.http.request<Simple[], void>({
+      this.request<Simple[], void>({
         path: `/v1/auth/provider/public`,
         method: "GET",
         secure: true,
@@ -4251,7 +4245,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<Simple, void>({
+      this.request<Simple, void>({
         path: `/v1/auth/provider/by-domain`,
         method: "GET",
         query: query,
@@ -4277,7 +4271,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<AuthProviderTokenExchangeDTO, void>({
+      this.request<AuthProviderTokenExchangeDTO, void>({
         path: `/v1/auth/code`,
         method: "GET",
         query: query,
@@ -4302,7 +4296,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/sharing/${userId}`,
         method: "DELETE",
         query: query,
@@ -4327,7 +4321,7 @@ export class Users<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/sharing/participation/${accountSharingUserId}`,
         method: "DELETE",
         query: query,
@@ -4346,7 +4340,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     unfollow: (id: string, params: RequestParams = {}) =>
-      this.http.request<NetworkResponseDTO, void>({
+      this.request<NetworkResponseDTO, void>({
         path: `/v1/user/me/network/${id}/unfollow`,
         method: "DELETE",
         secure: true,
@@ -4364,7 +4358,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeFollower: (id: string, params: RequestParams = {}) =>
-      this.http.request<NetworkResponseDTO, void>({
+      this.request<NetworkResponseDTO, void>({
         path: `/v1/user/me/network/${id}/remove`,
         method: "DELETE",
         secure: true,
@@ -4382,7 +4376,7 @@ export class Users<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     delete: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/user/me/credential/${id}`,
         method: "DELETE",
         secure: true,

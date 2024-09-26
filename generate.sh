@@ -15,6 +15,5 @@ for module in "${!apis[@]}"; do
     -o "src/${module}" \
     -n 'index.ts' \
     --api-class-name "${apis[$module]}" \
-    -r --route-types \
-    --single-http-client
+    -r --route-types
 done

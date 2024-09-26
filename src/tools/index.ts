@@ -830,13 +830,7 @@ export class HttpClient<SecurityDataType = unknown> {
  *
  * Services referring to tools of the strateegia.digital platform
  */
-export class Tools<SecurityDataType extends unknown> {
-  http: HttpClient<SecurityDataType>;
-
-  constructor(http: HttpClient<SecurityDataType>) {
-    this.http = http;
-  }
-
+export class Tools<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   v1 = {
     /**
      * No description
@@ -849,7 +843,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById: (id: string, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/tool/${id}`,
         method: "GET",
         secure: true,
@@ -867,7 +861,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     update: (id: string, data: UpdateToolDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/tool/${id}`,
         method: "PUT",
         body: data,
@@ -887,7 +881,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     delete: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/tool/${id}`,
         method: "DELETE",
         secure: true,
@@ -905,7 +899,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getById1: (id: string, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/kit/${id}`,
         method: "GET",
         secure: true,
@@ -923,7 +917,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     update1: (id: string, data: UpdateToolDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/kit/${id}`,
         method: "PUT",
         body: data,
@@ -943,7 +937,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     delete1: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/kit/${id}`,
         method: "DELETE",
         secure: true,
@@ -961,7 +955,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getToolsFromToolbox: (params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO[], void>({
+      this.request<ToolResponseDTO[], void>({
         path: `/v1/toolbox`,
         method: "GET",
         secure: true,
@@ -979,7 +973,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     createToolbox: (params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO[], void>({
+      this.request<ToolResponseDTO[], void>({
         path: `/v1/toolbox`,
         method: "POST",
         secure: true,
@@ -997,7 +991,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addToolOnToolbox: (data: ToolIdDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/toolbox/tool`,
         method: "POST",
         body: data,
@@ -1017,7 +1011,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     addToolOnToolbox1: (data: ToolIdDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/toolbox/kit`,
         method: "POST",
         body: data,
@@ -1037,7 +1031,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     duplicate: (id: string, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/tool/${id}/copy`,
         method: "POST",
         secure: true,
@@ -1055,7 +1049,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     duplicate1: (id: string, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/kit/${id}/copy`,
         method: "POST",
         secure: true,
@@ -1081,7 +1075,7 @@ export class Tools<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageToolResponseDTO, void>({
+      this.request<PageToolResponseDTO, void>({
         path: `/v1/tool`,
         method: "GET",
         query: query,
@@ -1100,7 +1094,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     create: (data: CreateToolDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/tool`,
         method: "POST",
         body: data,
@@ -1128,7 +1122,7 @@ export class Tools<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageToolResponseDTO, void>({
+      this.request<PageToolResponseDTO, void>({
         path: `/v1/kit`,
         method: "GET",
         query: query,
@@ -1147,7 +1141,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     create1: (data: CreateToolDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/kit`,
         method: "POST",
         body: data,
@@ -1167,7 +1161,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateVisibility: (id: string, data: UpdateToolVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/tool/${id}/visibility`,
         method: "PATCH",
         body: data,
@@ -1187,7 +1181,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     updateVisibility1: (id: string, data: UpdateToolVisibilityDTO, params: RequestParams = {}) =>
-      this.http.request<ToolResponseDTO, void>({
+      this.request<ToolResponseDTO, void>({
         path: `/v1/kit/${id}/visibility`,
         method: "PATCH",
         body: data,
@@ -1216,7 +1210,7 @@ export class Tools<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageToolResponseDTO, void>({
+      this.request<PageToolResponseDTO, void>({
         path: `/v1/tool/explore`,
         method: "GET",
         query: query,
@@ -1244,7 +1238,7 @@ export class Tools<SecurityDataType extends unknown> {
       },
       params: RequestParams = {},
     ) =>
-      this.http.request<PageToolResponseDTO, void>({
+      this.request<PageToolResponseDTO, void>({
         path: `/v1/kit/explore`,
         method: "GET",
         query: query,
@@ -1263,7 +1257,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     getPlanUsage: (params: RequestParams = {}) =>
-      this.http.request<AccountPlanUsageVO, void>({
+      this.request<AccountPlanUsageVO, void>({
         path: `/v1/me/plan-usage`,
         method: "GET",
         secure: true,
@@ -1281,7 +1275,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeToolFromToolbox: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/toolbox/tool/${id}`,
         method: "DELETE",
         secure: true,
@@ -1299,7 +1293,7 @@ export class Tools<SecurityDataType extends unknown> {
      * @response `409` `void` Conflict
      */
     removeToolFromToolbox1: (id: string, params: RequestParams = {}) =>
-      this.http.request<void, void>({
+      this.request<void, void>({
         path: `/v1/toolbox/kit/${id}`,
         method: "DELETE",
         secure: true,
