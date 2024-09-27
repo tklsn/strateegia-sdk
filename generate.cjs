@@ -10,7 +10,7 @@ const apis = {
 const baseUrl = "https://api.strateegia.digital";
 
 Object.keys(apis).forEach((module) => {
-  const command = `npx swagger-typescript-api -p "${baseUrl}/${module}/v3/api-docs" -o "src/${module}" -n 'index.ts' --api-class-name "${apis[module]}" -r --route-types`;
+  const command = `npx swagger-typescript-api -p "${baseUrl}/${module}/v3/api-docs" -o "src/${module}" -n 'index.ts' --axios --api-class-name "${apis[module]}" -r --route-types`;
 
   exec(command, (err, stdout, stderr) => {
     if (err) {
