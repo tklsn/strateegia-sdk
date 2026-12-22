@@ -14,6 +14,7 @@ export interface UserRoleDTO {
 }
 
 export interface UpdatePasswordRecoveryDTO {
+  /** @minLength 1 */
   hash: string;
   /**
    * @minLength 8
@@ -23,6 +24,7 @@ export interface UpdatePasswordRecoveryDTO {
 }
 
 export interface RequestHashPasswordRecoveryDTO {
+  /** @minLength 1 */
   email: string;
   /**
    * @minLength 6
@@ -48,6 +50,7 @@ export interface UpdateUserInfoDTO {
    * @maxLength 140
    */
   bio?: string;
+  /** @minLength 1 */
   email: string;
   phone?: string;
   company?: string;
@@ -58,31 +61,41 @@ export interface AccountShareMember {
   name: string;
   email: string;
   username: string;
-  avatarUrl?: string;
-  keepOnDowngrade: boolean;
+  avatar_url?: string;
+  keep_on_downgrade: boolean;
+  /** @format date-time */
+  added_at?: string;
 }
 
 export interface Extra {
-  strateegiaUsage?: "WORK" | "PERSONAL" | "EDUCATION";
+  strateegia_usage?: "WORK" | "PERSONAL" | "EDUCATION";
   acting?: "BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT";
-  discoverStrateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+  discover_strateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+}
+
+export interface Glossary {
+  terms?: string;
+  /** @format date-time */
+  created_at: string;
+  /** @format date-time */
+  updated_at?: string;
 }
 
 export interface NetworkInfo {
   /** @format int64 */
-  followingCount: number;
+  following_count: number;
   /** @format int64 */
-  followersCount: number;
+  followers_count: number;
 }
 
 export interface PlanResponseDTO {
   /** @format int32 */
-  projectLimit?: number;
+  project_limit?: number;
   /** @format int32 */
-  sharingLimit?: number;
+  sharing_limit?: number;
   type: "BASIC" | "PRO" | "TEAM" | "BUSINESS" | "COMPANY" | "ENTERPRISE" | "ECOSYSTEM" | "CUSTOM";
   /** @format date-time */
-  finalDate?: string;
+  final_date?: string;
 }
 
 export interface SocialMedia {
@@ -98,11 +111,11 @@ export interface UserResponseDTO {
   bio?: string;
   email: string;
   username: string;
-  avatarUrl?: string;
+  avatar_url?: string;
   /** @format date-time */
-  createdAt?: string;
+  created_at?: string;
   /** @format date-time */
-  updatedAt?: string;
+  updated_at?: string;
   roles: ("ADMIN" | "MENTOR" | "INVESTOR")[];
   phone?: string;
   company?: string;
@@ -110,83 +123,145 @@ export interface UserResponseDTO {
   plan: PlanResponseDTO;
   sharings: AccountShareMember[];
   /** @format int32 */
-  myProjectLimit?: number;
-  removeSharingsFromProjects: boolean;
-  labName?: string;
-  termAccepted: boolean;
-  labLogo?: string;
-  labCustomSubdomain?: string;
-  newslatterAccepted: boolean;
+  my_project_limit?: number;
+  remove_sharings_from_projects: boolean;
+  lab_name?: string;
+  term_accepted: boolean;
+  lab_logo?: string;
+  lab_custom_subdomain?: string;
+  newslatter_accepted: boolean;
   extra?: Extra;
-  networkInfo: NetworkInfo;
-  socialMedia: SocialMedia;
+  network_info: NetworkInfo;
+  social_media: SocialMedia;
   /** @format int32 */
   credits: number;
+  aux_id?: string;
+  email_validated: boolean;
+  force_email_validation: boolean;
+  glossary?: Glossary;
+  force_two_factor_for_lab_members: boolean;
+  support_roles: UserSupportRoleResponseDTO[];
+}
+
+export interface UserSupportRoleResponseDTO {
+  whitelabel_lab_id: string;
+  role_key: string;
 }
 
 export interface KeepUsersOnDowngradeDTO {
-  userIds: string[];
-  removeFromProjects: boolean;
+  user_ids: string[];
+  remove_from_projects: boolean;
 }
 
 export interface UpdateEmailNotificationDTO {
-  receiveNoticePoint: boolean;
-  receiveConvergencePoint: boolean;
-  receiveCheckpoint: boolean;
-  receiveInviteProjectParticipation: boolean;
+  receive_notice_point: boolean;
+  receive_convergence_point: boolean;
+  receive_checkpoint: boolean;
+  receive_invite_project_participation: boolean;
+  receive_status_point: boolean;
 }
 
 export interface EmailNotificationDTO {
-  receiveNoticePoint: boolean;
-  receiveConvergencePoint: boolean;
-  receiveCheckpoint: boolean;
-  receiveInviteProjectParticipation: boolean;
+  receive_notice_point: boolean;
+  receive_convergence_point: boolean;
+  receive_checkpoint: boolean;
+  receive_invite_project_participation: boolean;
+  receive_status_point: boolean;
+}
+
+export interface CreateSharingLinkDTO {
+  /**
+   * @format int64
+   * @min 1
+   */
+  expiration_in_days: number;
+}
+
+export interface SharingLinkResponseDTO {
+  id: string;
+  code: string;
+  lab_id: string;
+  /** @format date-time */
+  expires_at: string;
+  /** @format date-time */
+  created_at?: string;
 }
 
 export interface UpdateNewsDTO {
+  /**
+   * @minLength 3
+   * @maxLength 100
+   */
   text: string;
-  buttonText: string;
+  /**
+   * @minLength 0
+   * @maxLength 20
+   */
+  button_text: string;
   acting?: ("BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT")[];
-  learnUrl: string;
-  newsColor: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
-  language: "PT_BR" | "EN_US" | "ES_ES";
+  learn_url: string;
+  news_color?: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
+  language?: "PT_BR" | "EN_US" | "ES_ES";
   /** @uniqueItems true */
-  journeyIds?: string[];
-  externalLink: boolean;
+  journey_ids?: string[];
+  external_link: boolean;
 }
 
 export interface NewsResponseDTO {
   id?: string;
   text: string;
-  buttonText: string;
+  button_text: string;
   acting?: ("BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT")[];
-  learnUrl: string;
-  newsColor: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
-  language: "PT_BR" | "EN_US" | "ES_ES";
+  learn_url: string;
+  news_color?: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
+  language?: "PT_BR" | "EN_US" | "ES_ES";
   /** @uniqueItems true */
-  journeyIds?: string[];
-  externalLink: boolean;
+  journey_ids?: string[];
+  external_link: boolean;
+  subdomain?: string;
+  /** @format date-time */
+  created_at?: string;
+  created_by?: string;
+  /** @format date-time */
+  updated_at?: string;
+  updated_by?: string;
+}
+
+export interface GlossaryTermsRequestDTO {
+  /**
+   * @minLength 0
+   * @maxLength 5000
+   */
+  glossary_terms?: string;
 }
 
 export interface AuthProviderDTO {
   id?: string;
+  /** @minLength 1 */
   name: string;
-  logoUrl: string;
-  authorizationEndpoint: string;
-  tokenEndpoint: string;
-  userinfoEndpoint: string;
+  /** @minLength 1 */
+  logo_url: string;
+  /** @minLength 1 */
+  authorization_endpoint: string;
+  /** @minLength 1 */
+  token_endpoint: string;
+  /** @minLength 1 */
+  userinfo_endpoint: string;
   scope: string[];
-  clientId: string;
-  clientSecret: string;
-  redirectUri: string;
-  domainList: string[];
-  hasIdToken: boolean;
-  userinfoFieldConfiguration?: UserinfoFieldConfiguration;
+  /** @minLength 1 */
+  client_id: string;
+  /** @minLength 1 */
+  client_secret: string;
+  /** @minLength 1 */
+  redirect_uri: string;
+  domain_list: string[];
+  has_id_token: boolean;
+  userinfo_field_configuration?: UserinfoFieldConfiguration;
   type?: string;
   /** @format date-time */
-  createdAt?: string;
+  created_at?: string;
   /** @format date-time */
-  updatedAt?: string;
+  updated_at?: string;
 }
 
 export interface UserinfoFieldConfiguration {
@@ -201,19 +276,20 @@ export interface CreateUserDTO {
    * @maxLength 100
    */
   name: string;
+  /** @minLength 1 */
   email: string;
   /**
    * @minLength 8
    * @maxLength 2147483647
    */
   password: string;
-  termAccepted: boolean;
-  newsletterAccepted: boolean;
+  term_accepted: boolean;
+  newsletter_accepted: boolean;
   language: "PT_BR" | "EN_US" | "ES_ES";
-  strateegiaUsage?: "WORK" | "PERSONAL" | "EDUCATION";
+  strateegia_usage?: "WORK" | "PERSONAL" | "EDUCATION";
   acting?: "BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT";
-  discoverStrateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
-  auxId?: string;
+  discover_strateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+  aux_id?: string;
 }
 
 export interface CreateProviderUserDTO {
@@ -222,29 +298,35 @@ export interface CreateProviderUserDTO {
    * @maxLength 100
    */
   name: string;
+  /** @minLength 1 */
   email: string;
-  termAccepted: boolean;
-  newsletterAccepted: boolean;
+  term_accepted: boolean;
+  newsletter_accepted: boolean;
   language: "PT_BR" | "EN_US" | "ES_ES";
-  strateegiaUsage?: "WORK" | "PERSONAL" | "EDUCATION";
+  strateegia_usage?: "WORK" | "PERSONAL" | "EDUCATION";
   acting?: "BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT";
-  discoverStrateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
-  providerId: string;
-  externalId: string;
-  accessToken: string;
+  discover_strateegia?: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+  /** @minLength 1 */
+  provider_id: string;
+  /** @minLength 1 */
+  external_id: string;
+  /** @minLength 1 */
+  access_token: string;
 }
 
 export interface RequestPasswordRecoveryDTO {
+  /** @minLength 1 */
   email: string;
 }
 
 export interface ShareAccountWithUsersDTO {
-  userIds: string[];
+  /** @minItems 1 */
+  user_ids: string[];
 }
 
 export interface NetworkResponseDTO {
   user: Profile;
-  isMutualFollow: boolean;
+  is_mutual_follow: boolean;
   mutualFollow?: boolean;
 }
 
@@ -253,7 +335,7 @@ export interface Profile {
   name: string;
   username: string;
   bio?: string;
-  avatarUrl?: string;
+  avatar_url?: string;
 }
 
 export interface FeedbackScoreDTO {
@@ -272,67 +354,76 @@ export interface CreateCredentialDTO {
 export interface CredentialResponseDTO {
   id?: string;
   title: string;
-  apiKey: string;
+  api_key: string;
   /** @format date-time */
-  createdAt?: string;
+  created_at?: string;
   /** @format date-time */
-  updatedAt?: string;
+  updated_at?: string;
 }
 
-export interface TransferCoinToUsersRequestDTO {
-  /** @uniqueItems true */
-  receiverIds: string[];
-  /** @format int32 */
-  coinAmount: number;
+export interface VerifyEmailValidationCodeRequestDTO {
+  email: string;
+  /** @minLength 1 */
+  code: string;
 }
 
-export interface TransferCoinToProjectRequestDTO {
-  projectId: string;
-  /** @format int32 */
-  coinAmount: number;
+export interface EmailValidationVerificationResponseDTO {
+  verified: boolean;
 }
 
-export interface DebitCoinsRequestDTO {
-  /** @format int32 */
-  coinsAmount: number;
+export interface EmailValidationRequestDTO {
+  subdomain?: string;
 }
 
-export interface GrantBonusTransactionRequestDTO {
-  userId: string;
-  /** @format int32 */
-  coinAmount: number;
+export interface StartEmailValidationResponseDTO {
+  id: string;
+  email: string;
+  /** @format date-time */
+  started_at: string;
 }
 
-export interface GrantBonusByProjectTransactionRequestDTO {
-  projectId: string;
-  /** @format int32 */
-  coinAmount: number;
-  giveToNew: boolean;
+export interface TwoFactorChallengeResponseDTO {
+  challenge_token: string;
 }
 
-export interface GrantBonusForEmailTransactionRequestDTO {
-  /** @uniqueItems true */
-  emails: string[];
-  /** @format int32 */
-  coinAmount: number;
+export interface TwoFactorVerifyDTO {
+  /** @minLength 1 */
+  challenge_token: string;
+  /** @pattern \d{6} */
+  code: string;
+  trust_device: boolean;
+}
+
+export interface TwoFactorDisableDTO {
+  /** @minLength 1 */
+  password: string;
 }
 
 export interface CreateNewsDTO {
+  /**
+   * @minLength 3
+   * @maxLength 100
+   */
   text: string;
-  buttonText: string;
+  /**
+   * @minLength 0
+   * @maxLength 20
+   */
+  button_text: string;
   acting?: ("BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT")[];
-  learnUrl: string;
-  newsColor: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
-  language: "PT_BR" | "EN_US" | "ES_ES";
+  learn_url: string;
+  news_color?: "PURPLE" | "BLUE" | "TEAL" | "ORANGE" | "MAGENTA" | "PINK" | "YELLOW";
+  language?: "PT_BR" | "EN_US" | "ES_ES";
   /** @uniqueItems true */
-  journeyIds?: string[];
-  externalLink: boolean;
+  journey_ids?: string[];
+  external_link: boolean;
+  subdomain?: string;
 }
 
 export interface NewsInteractionResponseDTO {
   id?: string;
-  newsId: string;
-  userId: string;
+  news_id: string;
+  user_id: string;
   /** @format date-time */
   timestamp: string;
 }
@@ -341,37 +432,46 @@ export interface DecodedExternalTokenResponseDTO {
   sub: string;
   name?: string;
   email: string;
-  journeyId: string;
+  journey_id: string;
   registered: boolean;
   enrollment: boolean;
 }
 
 export interface SignInDTO {
-  keepConnected: boolean;
-}
-
-export interface JWTResponseDTO {
-  accessToken: string;
-  refreshToken: string;
+  username?: string;
+  password?: string;
+  keep_connected: boolean;
 }
 
 export interface RefreshTokenDTO {
-  refreshToken: string;
+  /** @minLength 1 */
+  refresh_token: string;
+}
+
+export interface JWTResponseDTO {
+  access_token: string;
+  refresh_token: string;
+}
+
+export interface TwoFactorResendDTO {
+  /** @minLength 1 */
+  challenge_token: string;
 }
 
 export interface UpdateLabSubdomainDTO {
-  customSubdomain?: string;
+  custom_subdomain?: string;
 }
 
 export interface LabDTO {
-  labName?: string;
-  labLogo?: string;
-  labSubdomain?: string;
+  lab_name?: string;
+  lab_logo?: string;
+  lab_subdomain?: string;
+  force_two_factor_for_lab_members: boolean;
 }
 
 export interface UpdatePlanTypeDTO {
   emails: string[];
-  planType: "BASIC" | "PRO" | "TEAM" | "BUSINESS" | "COMPANY" | "ENTERPRISE" | "ECOSYSTEM" | "CUSTOM";
+  plan_type: "BASIC" | "PRO" | "TEAM" | "BUSINESS" | "COMPANY" | "ENTERPRISE" | "ECOSYSTEM" | "CUSTOM";
 }
 
 export interface UpdateUsernameDTO {
@@ -384,7 +484,7 @@ export interface UpdateUsernameDTO {
 }
 
 export interface UpdateUserTermDTO {
-  termAccepted: boolean;
+  term_accepted: boolean;
 }
 
 export interface UpdateSocialMediaDTO {
@@ -411,12 +511,17 @@ export interface UpdateSocialMediaDTO {
 }
 
 export interface UpdatePasswordDTO {
-  currentPassword: string;
+  /** @minLength 1 */
+  current_password: string;
   /**
    * @minLength 8
    * @maxLength 2147483647
    */
-  newPassword: string;
+  new_password: string;
+}
+
+export interface UpdateNewsletterDTO {
+  newsletter_accepted: boolean;
 }
 
 export interface UpdateUserLanguageDTO {
@@ -428,7 +533,7 @@ export interface UpdateUserLabNameDTO {
    * @minLength 0
    * @maxLength 20
    */
-  labName?: string;
+  lab_name?: string;
 }
 
 export interface UpdateUserLabLogoDTO {
@@ -436,7 +541,7 @@ export interface UpdateUserLabLogoDTO {
    * @minLength 0
    * @maxLength 120
    */
-  labLogo?: string;
+  lab_logo?: string;
 }
 
 export interface UpdateProfileInfoDTO {
@@ -453,17 +558,17 @@ export interface UpdateProfileInfoDTO {
 }
 
 export interface UpdateExtraDTO {
-  strateegiaUsage: "WORK" | "PERSONAL" | "EDUCATION";
+  strateegia_usage: "WORK" | "PERSONAL" | "EDUCATION";
   acting: "BUSINESS_OWNER" | "PRINCIPAL" | "TEAM_LEADER" | "TEAM_MEMBER" | "FREELANCER" | "TEACHER" | "STUDENT";
-  discoverStrateegia: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+  discover_strateegia: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
 }
 
 export interface UpdateStrateegiaUsageDTO {
-  strateegiaUsage: "WORK" | "PERSONAL" | "EDUCATION";
+  strateegia_usage: "WORK" | "PERSONAL" | "EDUCATION";
 }
 
 export interface UpdateDiscoverDTO {
-  discoverStrateegia: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
+  discover_strateegia: "TOLD_ME" | "JOB" | "FACULTY" | "GOOGLE" | "LINKEDIN" | "YOUTUBE" | "TWITTER" | "OTHER";
 }
 
 export interface UpdateActingDTO {
@@ -471,6 +576,7 @@ export interface UpdateActingDTO {
 }
 
 export interface UpdateUserEmailDTO {
+  /** @minLength 1 */
   email: string;
 }
 
@@ -479,14 +585,18 @@ export interface UpdateUserAvatarDTO {
    * @minLength 0
    * @maxLength 120
    */
-  avatarUrl?: string;
+  avatar_url?: string;
+}
+
+export interface UpdateForceTwoFactorDTO {
+  enabled: boolean;
 }
 
 export interface PageUserSummaryResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: UserSummaryResponseDTO[];
@@ -496,7 +606,7 @@ export interface PageUserSummaryResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
@@ -505,11 +615,11 @@ export interface PageableObject {
   /** @format int64 */
   offset?: number;
   sort?: SortObject;
-  /** @format int32 */
-  pageNumber?: number;
-  /** @format int32 */
-  pageSize?: number;
   paged?: boolean;
+  /** @format int32 */
+  page_number?: number;
+  /** @format int32 */
+  page_size?: number;
   unpaged?: boolean;
 }
 
@@ -524,7 +634,7 @@ export interface UserSummaryResponseDTO {
   name: string;
   username: string;
   bio?: string;
-  avatarUrl?: string;
+  avatar_url?: string;
 }
 
 export interface Pageable {
@@ -548,9 +658,9 @@ export interface NetworkOtherUserResponseDTO {
 
 export interface PageNetworkOtherUserResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: NetworkOtherUserResponseDTO[];
@@ -560,16 +670,16 @@ export interface PageNetworkOtherUserResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
 
 export interface PageUserResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: UserResponseDTO[];
@@ -579,29 +689,29 @@ export interface PageUserResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
 
 export interface Plan {
   /** @format int32 */
-  projectLimit?: number;
+  project_limit?: number;
   /** @format int32 */
-  sharingLimit?: number;
+  sharing_limit?: number;
   type: "BASIC" | "PRO" | "TEAM" | "BUSINESS" | "COMPANY" | "ENTERPRISE" | "ECOSYSTEM" | "CUSTOM";
   id?: string;
   /** @format date-time */
-  finalDate?: string;
+  final_date?: string;
   /** @format date-time */
-  updatedAt?: string;
-  isSharingEnabled: boolean;
+  updated_at?: string;
+  is_sharing_enabled: boolean;
 }
 
 export interface UserSummaryInfoResponseDTO {
   name?: string;
   email?: string;
-  labName?: string;
+  lab_name?: string;
   plan: Plan;
   /** @format int32 */
   credits: number;
@@ -609,35 +719,34 @@ export interface UserSummaryInfoResponseDTO {
 
 export interface PublicProfileVO {
   user: Profile;
-  socialMedia: SocialMedia;
-  hasPublicProjects: boolean;
-  hasPublicKits: boolean;
-  hasPublicTemplates: boolean;
+  social_media: SocialMedia;
+  has_public_projects: boolean;
+  has_public_assistants: boolean;
+  has_public_kits: boolean;
+  has_public_templates: boolean;
   following: boolean;
-  followsMe: boolean;
+  follows_me: boolean;
   /** @format int64 */
-  followersCount: number;
+  followers_count: number;
   /** @format int64 */
-  followingCount: number;
+  following_count: number;
 }
 
-export interface AccountParticipationResponseDTO {
+export interface AccountOwnerParticipationResponseDTO {
   id: string;
   name: string;
   username: string;
-  labName?: string;
-  email: string;
-  planType: "BASIC" | "PRO" | "TEAM" | "BUSINESS" | "COMPANY" | "ENTERPRISE" | "ECOSYSTEM" | "CUSTOM";
-  bio?: string;
-  avatarUrl?: string;
-  labLogo?: string;
+  lab_name?: string;
+  avatar_url?: string;
+  lab_logo?: string;
+  lab_custom_subdomain?: string;
 }
 
 export interface PageNetworkResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: NetworkResponseDTO[];
@@ -647,7 +756,38 @@ export interface PageNetworkResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
+  pageable?: PageableObject;
+  empty?: boolean;
+}
+
+export interface FeedItemResponseDTO {
+  id: string;
+  user_id: string;
+  source_id: string;
+  source_type: "ASSISTANT" | "TEMPLATE" | "KIT";
+  source_name: string;
+  author_id: string;
+  event_type: string;
+  /** @format date-time */
+  created_at?: string;
+}
+
+export interface PageFeedItemResponseDTO {
+  /** @format int32 */
+  total_pages?: number;
+  /** @format int64 */
+  total_elements?: number;
+  /** @format int32 */
+  size?: number;
+  content?: FeedItemResponseDTO[];
+  /** @format int32 */
+  number?: number;
+  sort?: SortObject;
+  first?: boolean;
+  last?: boolean;
+  /** @format int32 */
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
@@ -657,20 +797,20 @@ export interface CreditUsageDTO {
   /** @format double */
   price: number;
   /** @format int32 */
-  creditAmount: number;
+  credit_amount: number;
   /** @format int32 */
-  creditBalance: number;
+  credit_balance: number;
   type: string;
   via?: string;
   /** @format date-time */
-  createdAt: string;
+  created_at: string;
 }
 
 export interface PageCreditUsageDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: CreditUsageDTO[];
@@ -680,16 +820,16 @@ export interface PageCreditUsageDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
 
 export interface PageCredentialResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: CredentialResponseDTO[];
@@ -699,48 +839,21 @@ export interface PageCredentialResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
 
-export interface CoinTransactionVO {
-  id: string;
-  /** @format int32 */
-  coinAmount: number;
-  /** @format double */
-  coinValue?: number;
-  /** @format int32 */
-  coinBalance: number;
-  /** @format date-time */
-  timestamp: string;
-  description: string;
-}
-
-export interface PageCoinTransactionVO {
-  /** @format int32 */
-  totalPages?: number;
-  /** @format int64 */
-  totalElements?: number;
-  /** @format int32 */
-  size?: number;
-  content?: CoinTransactionVO[];
-  /** @format int32 */
-  number?: number;
-  sort?: SortObject;
-  first?: boolean;
-  last?: boolean;
-  /** @format int32 */
-  numberOfElements?: number;
-  pageable?: PageableObject;
-  empty?: boolean;
+export interface TwoFactorStatusResponseDTO {
+  two_factor_enabled: boolean;
+  forced_by_lab: boolean;
 }
 
 export interface PageNewsResponseDTO {
   /** @format int32 */
-  totalPages?: number;
+  total_pages?: number;
   /** @format int64 */
-  totalElements?: number;
+  total_elements?: number;
   /** @format int32 */
   size?: number;
   content?: NewsResponseDTO[];
@@ -750,7 +863,7 @@ export interface PageNewsResponseDTO {
   first?: boolean;
   last?: boolean;
   /** @format int32 */
-  numberOfElements?: number;
+  number_of_elements?: number;
   pageable?: PageableObject;
   empty?: boolean;
 }
@@ -769,30 +882,49 @@ export interface UserTeamDTO {
   id?: string;
   name: string;
   username: string;
-  avatarUrl?: string;
+  avatar_url?: string;
   /** @format int64 */
-  journeyCount: number;
+  journey_count: number;
+}
+
+export interface PageAccountShareMember {
+  /** @format int32 */
+  total_pages?: number;
+  /** @format int64 */
+  total_elements?: number;
+  /** @format int32 */
+  size?: number;
+  content?: AccountShareMember[];
+  /** @format int32 */
+  number?: number;
+  sort?: SortObject;
+  first?: boolean;
+  last?: boolean;
+  /** @format int32 */
+  number_of_elements?: number;
+  pageable?: PageableObject;
+  empty?: boolean;
 }
 
 export interface Simple {
   id: string;
   name: string;
-  logoUrl: string;
-  authorizationEndpoint: string;
+  logo_url: string;
+  authorization_endpoint: string;
   scope: string[];
-  clientId: string;
-  redirectUri: string;
+  client_id: string;
+  redirect_uri: string;
 }
 
 export interface AuthProviderTokenExchangeDTO {
   registered: boolean;
   name?: string;
   email?: string;
-  accessToken?: string;
-  refreshToken?: string;
+  access_token?: string;
+  refresh_token?: string;
   /** @format int64 */
-  expiresIn?: number;
-  externalId?: string;
+  expires_in?: number;
+  external_id?: string;
 }
 
 export namespace V1 {
@@ -803,7 +935,13 @@ export namespace V1 {
    * @request PUT:/v1/user/{id}/permission
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdatePermission {
     export type RequestParams = {
@@ -822,7 +960,13 @@ export namespace V1 {
    * @request DELETE:/v1/user/{id}/permission
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace RemovePermission {
     export type RequestParams = {
@@ -841,7 +985,13 @@ export namespace V1 {
    * @request PUT:/v1/user/password-recovery/password
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace PasswordRecoverySetPassword {
     export type RequestParams = {};
@@ -858,7 +1008,13 @@ export namespace V1 {
    * @request PUT:/v1/user/password-recovery/hash
    * @secure
    * @response `200` `PasswordRecoveryHashResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace PasswordRecoverySetHash {
     export type RequestParams = {};
@@ -875,7 +1031,12 @@ export namespace V1 {
    * @request GET:/v1/user/me
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetUserById {
     export type RequestParams = {};
@@ -893,7 +1054,13 @@ export namespace V1 {
    * @deprecated
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Update {
     export type RequestParams = {};
@@ -910,7 +1077,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me
    * @secure
    * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace DeleteUser {
     export type RequestParams = {};
@@ -927,7 +1099,13 @@ export namespace V1 {
    * @request PUT:/v1/user/me/sharing/keep
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace KeepMembersOnDowngrade {
     export type RequestParams = {};
@@ -944,7 +1122,12 @@ export namespace V1 {
    * @request GET:/v1/user/me/email-notification
    * @secure
    * @response `200` `EmailNotificationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetEmailNotification {
     export type RequestParams = {};
@@ -961,7 +1144,13 @@ export namespace V1 {
    * @request PUT:/v1/user/me/email-notification
    * @secure
    * @response `200` `EmailNotificationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateEmailNotification {
     export type RequestParams = {};
@@ -973,12 +1162,86 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags account-sharing-controller
+   * @name GetLabSharingLink
+   * @request GET:/v1/user/lab/sharing/link
+   * @secure
+   * @response `200` `SharingLinkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetLabSharingLink {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = SharingLinkResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags account-sharing-controller
+   * @name UpdateLabSharingLinkExpiration
+   * @request PUT:/v1/user/lab/sharing/link
+   * @secure
+   * @response `200` `SharingLinkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace UpdateLabSharingLinkExpiration {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = CreateSharingLinkDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = SharingLinkResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags account-sharing-controller
+   * @name GenerateLabSharingLink
+   * @request POST:/v1/user/lab/sharing/link
+   * @secure
+   * @response `201` `SharingLinkResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GenerateLabSharingLink {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = CreateSharingLinkDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = SharingLinkResponseDTO;
+  }
+
+  /**
+   * No description
    * @tags user-news-controller
    * @name UpdateNewsByActing
    * @request PUT:/v1/news/{newsId}
    * @secure
    * @response `200` `NewsResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateNewsByActing {
     export type RequestParams = {
@@ -997,7 +1260,12 @@ export namespace V1 {
    * @request DELETE:/v1/news/{newsId}
    * @secure
    * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace DeleteNewsByActing {
     export type RequestParams = {
@@ -1011,12 +1279,86 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags lab-controller
+   * @name GetMyGlossary
+   * @request GET:/v1/lab/glossary
+   * @secure
+   * @response `200` `Glossary` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetMyGlossary {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = Glossary;
+  }
+
+  /**
+   * No description
+   * @tags lab-controller
+   * @name UpdateGlossary
+   * @request PUT:/v1/lab/glossary
+   * @secure
+   * @response `200` `Glossary` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace UpdateGlossary {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = GlossaryTermsRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = Glossary;
+  }
+
+  /**
+   * No description
+   * @tags lab-controller
+   * @name CreateGlossary
+   * @request POST:/v1/lab/glossary
+   * @secure
+   * @response `201` `Glossary` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace CreateGlossary {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = GlossaryTermsRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = Glossary;
+  }
+
+  /**
+   * No description
    * @tags auth-provider-controller
    * @name UpdateAuthProvider
    * @request PUT:/v1/auth/provider/{id}
    * @secure
    * @response `202` `AuthProviderDTO` Accepted
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateAuthProvider {
     export type RequestParams = {
@@ -1035,7 +1377,12 @@ export namespace V1 {
    * @request DELETE:/v1/auth/provider/{id}
    * @secure
    * @response `204` `AuthProviderDTO` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace DeleteAuthProvider {
     export type RequestParams = {
@@ -1054,7 +1401,13 @@ export namespace V1 {
    * @request POST:/v1/user/signup
    * @secure
    * @response `201` `UserResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Save {
     export type RequestParams = {};
@@ -1071,7 +1424,13 @@ export namespace V1 {
    * @request POST:/v1/user/providersignup
    * @secure
    * @response `201` `UserResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace ProviderSave {
     export type RequestParams = {};
@@ -1088,7 +1447,13 @@ export namespace V1 {
    * @request POST:/v1/user/password-recovery
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace PasswordRecovery {
     export type RequestParams = {};
@@ -1105,7 +1470,13 @@ export namespace V1 {
    * @request POST:/v1/user/me/sharing
    * @secure
    * @response `201` `UserResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace ShareAccountWithUsers {
     export type RequestParams = {};
@@ -1122,7 +1493,12 @@ export namespace V1 {
    * @request POST:/v1/user/me/network/{id}/follow
    * @secure
    * @response `201` `NetworkResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Follow {
     export type RequestParams = {
@@ -1141,7 +1517,13 @@ export namespace V1 {
    * @request POST:/v1/user/me/feedback
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Feedback {
     export type RequestParams = {};
@@ -1158,7 +1540,12 @@ export namespace V1 {
    * @request GET:/v1/user/me/credential
    * @secure
    * @response `200` `PageCredentialResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetCredentialByUserId {
     export type RequestParams = {};
@@ -1177,7 +1564,13 @@ export namespace V1 {
    * @request POST:/v1/user/me/credential
    * @secure
    * @response `201` `CredentialResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Save1 {
     export type RequestParams = {};
@@ -1194,7 +1587,13 @@ export namespace V1 {
    * @request POST:/v1/user/me/avatar
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateAvatar {
     export type RequestParams = {};
@@ -1214,7 +1613,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/avatar
    * @secure
    * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace DeleteAvatar {
     export type RequestParams = {};
@@ -1231,7 +1635,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/avatar
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateAvatar1 {
     export type RequestParams = {};
@@ -1243,102 +1653,160 @@ export namespace V1 {
 
   /**
    * No description
-   * @tags coin-transaction-controller
-   * @name TransferCoins
-   * @request POST:/v1/transactions/transfers/users
+   * @tags account-sharing-controller
+   * @name JoinViaSharingLink
+   * @request POST:/v1/user/lab/sharing/link/{code}/join
    * @secure
-   * @response `200` `void` OK
+   * @response `200` `AccountShareMember` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace TransferCoins {
+  export namespace JoinViaSharingLink {
+    export type RequestParams = {
+      code: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = AccountShareMember;
+  }
+
+  /**
+   * No description
+   * @tags email-validation-controller
+   * @name ValidateCode
+   * @request POST:/v1/user/email-validation/verify
+   * @secure
+   * @response `200` `EmailValidationVerificationResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace ValidateCode {
     export type RequestParams = {};
     export type RequestQuery = {};
-    export type RequestBody = TransferCoinToUsersRequestDTO;
+    export type RequestBody = VerifyEmailValidationCodeRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = EmailValidationVerificationResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags email-validation-controller
+   * @name StartEmailValidation
+   * @request POST:/v1/user/email-validation/request
+   * @secure
+   * @response `201` `StartEmailValidationResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace StartEmailValidation {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = EmailValidationRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = StartEmailValidationResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags two-factor-controller
+   * @name Resend
+   * @request POST:/v1/user/2fa/resend
+   * @secure
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Resend {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = never;
     export type RequestHeaders = {};
     export type ResponseBody = void;
   }
 
   /**
    * No description
-   * @tags coin-transaction-controller
-   * @name TransferCoinsByProject
-   * @request POST:/v1/transactions/transfers/project
+   * @tags two-factor-controller
+   * @name Enable
+   * @request POST:/v1/user/2fa/enable
    * @secure
-   * @response `200` `void` OK
+   * @response `201` `TwoFactorChallengeResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace TransferCoinsByProject {
+  export namespace Enable {
     export type RequestParams = {};
     export type RequestQuery = {};
-    export type RequestBody = TransferCoinToProjectRequestDTO;
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = TwoFactorChallengeResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags two-factor-controller
+   * @name ConfirmEnable
+   * @request POST:/v1/user/2fa/enable/confirm
+   * @secure
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace ConfirmEnable {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = TwoFactorVerifyDTO;
     export type RequestHeaders = {};
     export type ResponseBody = void;
   }
 
   /**
    * No description
-   * @tags coin-transaction-controller
-   * @name DebitCoins
-   * @request POST:/v1/transactions/debit
+   * @tags two-factor-controller
+   * @name Disable
+   * @request POST:/v1/user/2fa/disable
    * @secure
-   * @response `200` `void` OK
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace DebitCoins {
+  export namespace Disable {
     export type RequestParams = {};
     export type RequestQuery = {};
-    export type RequestBody = DebitCoinsRequestDTO;
-    export type RequestHeaders = {};
-    export type ResponseBody = void;
-  }
-
-  /**
-   * No description
-   * @tags coin-transaction-controller
-   * @name GrantBonus
-   * @request POST:/v1/transactions/bonus
-   * @secure
-   * @response `200` `void` OK
-   * @response `409` `void` Conflict
-   */
-  export namespace GrantBonus {
-    export type RequestParams = {};
-    export type RequestQuery = {};
-    export type RequestBody = GrantBonusTransactionRequestDTO;
-    export type RequestHeaders = {};
-    export type ResponseBody = void;
-  }
-
-  /**
-   * No description
-   * @tags coin-transaction-controller
-   * @name GrantBonusForProject
-   * @request POST:/v1/transactions/bonus/project
-   * @secure
-   * @response `200` `void` OK
-   * @response `409` `void` Conflict
-   */
-  export namespace GrantBonusForProject {
-    export type RequestParams = {};
-    export type RequestQuery = {};
-    export type RequestBody = GrantBonusByProjectTransactionRequestDTO;
-    export type RequestHeaders = {};
-    export type ResponseBody = void;
-  }
-
-  /**
-   * No description
-   * @tags coin-transaction-controller
-   * @name GrantBonusForEmail
-   * @request POST:/v1/transactions/bonus/email
-   * @secure
-   * @response `200` `void` OK
-   * @response `409` `void` Conflict
-   */
-  export namespace GrantBonusForEmail {
-    export type RequestParams = {};
-    export type RequestQuery = {};
-    export type RequestBody = GrantBonusForEmailTransactionRequestDTO;
+    export type RequestBody = TwoFactorDisableDTO;
     export type RequestHeaders = {};
     export type ResponseBody = void;
   }
@@ -1346,13 +1814,18 @@ export namespace V1 {
   /**
    * No description
    * @tags user-news-controller
-   * @name GetNewsByJourneyIds1
+   * @name GetNewsByJourneyIds
    * @request GET:/v1/news
    * @secure
    * @response `200` `PageNewsResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace GetNewsByJourneyIds1 {
+  export namespace GetNewsByJourneyIds {
     export type RequestParams = {};
     export type RequestQuery = {
       pageable: Pageable;
@@ -1380,7 +1853,13 @@ export namespace V1 {
    * @request POST:/v1/news
    * @secure
    * @response `201` `NewsResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace CreateNewsActing {
     export type RequestParams = {};
@@ -1397,7 +1876,12 @@ export namespace V1 {
    * @request POST:/v1/news/{newsId}/interaction
    * @secure
    * @response `201` `NewsInteractionResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace AddNewsInteraction {
     export type RequestParams = {
@@ -1416,7 +1900,12 @@ export namespace V1 {
    * @request POST:/v1/auth/validate-external-token
    * @secure
    * @response `200` `DecodedExternalTokenResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace ValidateExternalToken {
     export type RequestParams = {};
@@ -1435,15 +1924,21 @@ export namespace V1 {
    * @name SignIn
    * @request POST:/v1/auth/signin
    * @secure
-   * @response `200` `JWTResponseDTO` OK
+   * @response `200` `object` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace SignIn {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = SignInDTO;
     export type RequestHeaders = {};
-    export type ResponseBody = JWTResponseDTO;
+    export type ResponseBody = object;
   }
 
   /**
@@ -1453,7 +1948,13 @@ export namespace V1 {
    * @request POST:/v1/auth/refresh
    * @secure
    * @response `200` `JWTResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace RefreshToken {
     export type RequestParams = {};
@@ -1470,7 +1971,12 @@ export namespace V1 {
    * @request GET:/v1/auth/provider
    * @secure
    * @response `200` `(AuthProviderDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace List {
     export type RequestParams = {};
@@ -1487,7 +1993,13 @@ export namespace V1 {
    * @request POST:/v1/auth/provider
    * @secure
    * @response `201` `AuthProviderDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Create {
     export type RequestParams = {};
@@ -1504,7 +2016,12 @@ export namespace V1 {
    * @request POST:/v1/auth/logout
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace LogOut {
     export type RequestParams = {};
@@ -1521,7 +2038,12 @@ export namespace V1 {
    * @request POST:/v1/auth/api
    * @secure
    * @response `200` `JWTResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Api {
     export type RequestParams = {};
@@ -1535,12 +2057,64 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags auth-controller
+   * @name VerifyTwoFactor
+   * @request POST:/v1/auth/2fa/verify
+   * @secure
+   * @response `200` `JWTResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace VerifyTwoFactor {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = TwoFactorVerifyDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = JWTResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags auth-controller
+   * @name ResendTwoFactor
+   * @request POST:/v1/auth/2fa/resend
+   * @secure
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace ResendTwoFactor {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = TwoFactorResendDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = void;
+  }
+
+  /**
+   * No description
    * @tags user-controller
    * @name UpdateUserLabSubdomain
    * @request PATCH:/v1/user/{userId}/lab/custom-subdomain
    * @secure
    * @response `200` `LabDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateUserLabSubdomain {
     export type RequestParams = {
@@ -1559,7 +2133,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/plan-type
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateUsersPlanType {
     export type RequestParams = {};
@@ -1576,7 +2156,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/username
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateUsername {
     export type RequestParams = {};
@@ -1593,7 +2179,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/term
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateTerm {
     export type RequestParams = {};
@@ -1610,7 +2202,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/social-media
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateSocialMedia {
     export type RequestParams = {};
@@ -1627,7 +2225,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/password
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdatePassword {
     export type RequestParams = {};
@@ -1640,11 +2244,40 @@ export namespace V1 {
   /**
    * No description
    * @tags user-controller
+   * @name UpdateNewsletterAccepted
+   * @request PATCH:/v1/user/me/newsletter/update
+   * @secure
+   * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace UpdateNewsletterAccepted {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = UpdateNewsletterDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = UserResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags user-controller
    * @name UpdateLanguage
    * @request PATCH:/v1/user/me/language
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateLanguage {
     export type RequestParams = {};
@@ -1661,7 +2294,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/lab-name
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateLabName {
     export type RequestParams = {};
@@ -1678,7 +2317,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/lab-logo
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateLabLogo {
     export type RequestParams = {};
@@ -1695,7 +2340,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/info
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateProfileInfo {
     export type RequestParams = {};
@@ -1712,7 +2363,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/extra
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateInfos {
     export type RequestParams = {};
@@ -1729,7 +2386,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/extra/strateegiausage
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateStrateegiaUsage {
     export type RequestParams = {};
@@ -1746,7 +2409,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/extra/discover
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateDiscover {
     export type RequestParams = {};
@@ -1763,7 +2432,13 @@ export namespace V1 {
    * @request PATCH:/v1/user/me/extra/acting
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateActing {
     export type RequestParams = {};
@@ -1779,15 +2454,44 @@ export namespace V1 {
    * @name UpdateEmail
    * @request PATCH:/v1/user/me/email
    * @secure
-   * @response `200` `UserResponseDTO` OK
+   * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateEmail {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = UpdateUserEmailDTO;
     export type RequestHeaders = {};
-    export type ResponseBody = UserResponseDTO;
+    export type ResponseBody = void;
+  }
+
+  /**
+   * No description
+   * @tags lab-controller
+   * @name UpdateForceTwoFactorForLabMembers
+   * @request PATCH:/v1/lab/me/two-factor-enforcement
+   * @secure
+   * @response `200` `LabDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace UpdateForceTwoFactorForLabMembers {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = UpdateForceTwoFactorDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = LabDTO;
   }
 
   /**
@@ -1797,7 +2501,13 @@ export namespace V1 {
    * @request PATCH:/v1/lab/me/custom-subdomain
    * @secure
    * @response `200` `LabDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace UpdateLabSubdomain {
     export type RequestParams = {};
@@ -1810,13 +2520,18 @@ export namespace V1 {
   /**
    * No description
    * @tags user-controller
-   * @name GetAllByNameOrUsername
+   * @name GetAllByNameOrUsernameOrEmail
    * @request GET:/v1/user
    * @secure
    * @response `200` `PageUserSummaryResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace GetAllByNameOrUsername {
+  export namespace GetAllByNameOrUsernameOrEmail {
     export type RequestParams = {};
     export type RequestQuery = {
       /** @default "" */
@@ -1824,6 +2539,9 @@ export namespace V1 {
       /** @default "" */
       username?: string;
       "ignore-ids"?: string[];
+      journeyId?: string;
+      /** @default "" */
+      email?: string;
     };
     export type RequestBody = never;
     export type RequestHeaders = {};
@@ -1837,7 +2555,12 @@ export namespace V1 {
    * @request GET:/v1/user/{id}
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetById {
     export type RequestParams = {
@@ -1856,7 +2579,12 @@ export namespace V1 {
    * @request GET:/v1/user/{id}/network/following
    * @secure
    * @response `200` `PageNetworkOtherUserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetFollowingByUser {
     export type RequestParams = {
@@ -1881,7 +2609,12 @@ export namespace V1 {
    * @request GET:/v1/user/{id}/network/followers
    * @secure
    * @response `200` `PageNetworkOtherUserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetFollowersByUser {
     export type RequestParams = {
@@ -1906,7 +2639,12 @@ export namespace V1 {
    * @request GET:/v1/user/users/get-by-extra
    * @secure
    * @response `200` `PageUserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetUsersByExtra {
     export type RequestParams = {};
@@ -1928,7 +2666,12 @@ export namespace V1 {
    * @request GET:/v1/user/users/find-by-email-or-username
    * @secure
    * @response `200` `(UserSummaryInfoResponseDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetUserByEmailOrUserName {
     export type RequestParams = {};
@@ -1947,7 +2690,12 @@ export namespace V1 {
    * @request GET:/v1/user/network/profile/{username}
    * @secure
    * @response `200` `PublicProfileVO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetPublicProfile {
     export type RequestParams = {
@@ -1961,19 +2709,46 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags support-role-controller
+   * @name GetMySupportRoles
+   * @request GET:/v1/user/me/support-roles
+   * @secure
+   * @response `200` `(UserSupportRoleResponseDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetMySupportRoles {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = UserSupportRoleResponseDTO[];
+  }
+
+  /**
+   * No description
    * @tags account-sharing-controller
    * @name GetAllAccountsSharingParticipation
    * @request GET:/v1/user/me/sharing/participation
    * @secure
-   * @response `200` `(AccountParticipationResponseDTO)[]` OK
+   * @response `200` `(AccountOwnerParticipationResponseDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetAllAccountsSharingParticipation {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = never;
     export type RequestHeaders = {};
-    export type ResponseBody = AccountParticipationResponseDTO[];
+    export type ResponseBody = AccountOwnerParticipationResponseDTO[];
   }
 
   /**
@@ -1982,8 +2757,13 @@ export namespace V1 {
    * @name GetAccountSharingParticipationInfo
    * @request GET:/v1/user/me/sharing/participation/{accountOwnerUserId}
    * @secure
-   * @response `200` `AccountParticipationResponseDTO` OK
+   * @response `200` `AccountOwnerParticipationResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetAccountSharingParticipationInfo {
     export type RequestParams = {
@@ -1992,7 +2772,7 @@ export namespace V1 {
     export type RequestQuery = {};
     export type RequestBody = never;
     export type RequestHeaders = {};
-    export type ResponseBody = AccountParticipationResponseDTO;
+    export type ResponseBody = AccountOwnerParticipationResponseDTO;
   }
 
   /**
@@ -2002,7 +2782,12 @@ export namespace V1 {
    * @request GET:/v1/user/me/network/following
    * @secure
    * @response `200` `PageNetworkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetMyFollowing {
     export type RequestParams = {};
@@ -2025,7 +2810,12 @@ export namespace V1 {
    * @request GET:/v1/user/me/network/followers
    * @secure
    * @response `200` `PageNetworkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetMyFollowers {
     export type RequestParams = {};
@@ -2043,12 +2833,41 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags feed-controller
+   * @name GetMyFeed
+   * @request GET:/v1/user/me/feed
+   * @secure
+   * @response `200` `PageFeedItemResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetMyFeed {
+    export type RequestParams = {};
+    export type RequestQuery = {
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageFeedItemResponseDTO;
+  }
+
+  /**
+   * No description
    * @tags user-controller
    * @name GetUserCredits
    * @request GET:/v1/user/me/credits
    * @secure
    * @response `200` `UserResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetUserCredits {
     export type RequestParams = {};
@@ -2065,7 +2884,12 @@ export namespace V1 {
    * @request GET:/v1/user/me/credits/usage
    * @secure
    * @response `200` `PageCreditUsageDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetCreditsUsage {
     export type RequestParams = {};
@@ -2079,21 +2903,24 @@ export namespace V1 {
 
   /**
    * No description
-   * @tags coin-transaction-controller
-   * @name ListTransactions
-   * @request GET:/v1/transactions
+   * @tags two-factor-controller
+   * @name Status
+   * @request GET:/v1/user/2fa/status
    * @secure
-   * @response `200` `PageCoinTransactionVO` OK
+   * @response `200` `TwoFactorStatusResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
-  export namespace ListTransactions {
+  export namespace Status {
     export type RequestParams = {};
-    export type RequestQuery = {
-      pageable: Pageable;
-    };
+    export type RequestQuery = {};
     export type RequestBody = never;
     export type RequestHeaders = {};
-    export type ResponseBody = PageCoinTransactionVO;
+    export type ResponseBody = TwoFactorStatusResponseDTO;
   }
 
   /**
@@ -2103,7 +2930,12 @@ export namespace V1 {
    * @request GET:/v1/plan
    * @secure
    * @response `200` `(PlanResponseDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetAllPlans {
     export type RequestParams = {};
@@ -2120,7 +2952,12 @@ export namespace V1 {
    * @request GET:/v1/plan/default-plan/internal
    * @secure
    * @response `200` `PlanResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetDefaultPlan {
     export type RequestParams = {};
@@ -2137,7 +2974,12 @@ export namespace V1 {
    * @request GET:/v1/news/{newsId}/interactions
    * @secure
    * @response `200` `NewsInteractionSummaryResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetInteractionNews {
     export type RequestParams = {
@@ -2156,10 +2998,42 @@ export namespace V1 {
    * @request GET:/v1/news/me
    * @secure
    * @response `200` `PageNewsResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetNewsByActing {
     export type RequestParams = {};
+    export type RequestQuery = {
+      subdomain?: string;
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageNewsResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags user-news-controller
+   * @name GetNewsByActing1
+   * @request GET:/v1/news/me/{labId}
+   * @secure
+   * @response `200` `PageNewsResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetNewsByActing1 {
+    export type RequestParams = {
+      labId: string;
+    };
     export type RequestQuery = {
       pageable: Pageable;
     };
@@ -2175,7 +3049,12 @@ export namespace V1 {
    * @request GET:/v1/lab/{id}/team
    * @secure
    * @response `200` `MyTeamLabDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetTeamInLab {
     export type RequestParams = {
@@ -2194,7 +3073,12 @@ export namespace V1 {
    * @request GET:/v1/lab/subdomains
    * @secure
    * @response `200` `(LabDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetAllSubdomains {
     export type RequestParams = {};
@@ -2207,15 +3091,47 @@ export namespace V1 {
   /**
    * No description
    * @tags lab-controller
+   * @name GetSharingsInMyLab
+   * @request GET:/v1/lab/sharings
+   * @secure
+   * @response `200` `PageAccountShareMember` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetSharingsInMyLab {
+    export type RequestParams = {};
+    export type RequestQuery = {
+      query?: string;
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageAccountShareMember;
+  }
+
+  /**
+   * No description
+   * @tags lab-controller
    * @name GetMyTeamInMyLab
    * @request GET:/v1/lab/me/team
    * @secure
    * @response `200` `MyTeamLabDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetMyTeamInMyLab {
     export type RequestParams = {};
-    export type RequestQuery = {};
+    export type RequestQuery = {
+      subdomain?: string;
+    };
     export type RequestBody = never;
     export type RequestHeaders = {};
     export type ResponseBody = MyTeamLabDTO;
@@ -2228,7 +3144,12 @@ export namespace V1 {
    * @request GET:/v1/auth/provider/public
    * @secure
    * @response `200` `(Simple)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetPublicProviders {
     export type RequestParams = {};
@@ -2245,7 +3166,12 @@ export namespace V1 {
    * @request GET:/v1/auth/provider/by-domain
    * @secure
    * @response `200` `Simple` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace GetProviderByDomain {
     export type RequestParams = {};
@@ -2264,7 +3190,12 @@ export namespace V1 {
    * @request GET:/v1/auth/code
    * @secure
    * @response `200` `AuthProviderTokenExchangeDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace ExchangeProviderAuthorizationCode {
     export type RequestParams = {};
@@ -2285,7 +3216,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/sharing/{userId}
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace RemoveMemberFromSharingAccount {
     export type RequestParams = {
@@ -2306,7 +3242,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/sharing/participation/{accountSharingUserId}
    * @secure
    * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace LeaveAccountSharingParticipation {
     export type RequestParams = {
@@ -2327,7 +3268,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/network/{id}/unfollow
    * @secure
    * @response `200` `NetworkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Unfollow {
     export type RequestParams = {
@@ -2346,7 +3292,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/network/{id}/remove
    * @secure
    * @response `200` `NetworkResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace RemoveFollower {
     export type RequestParams = {
@@ -2365,7 +3316,12 @@ export namespace V1 {
    * @request DELETE:/v1/user/me/credential/{id}
    * @secure
    * @response `200` `void` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
    * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
    */
   export namespace Delete {
     export type RequestParams = {
@@ -2380,6 +3336,7 @@ export namespace V1 {
 
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, HeadersDefaults, ResponseType } from "axios";
 import axios from "axios";
+import { serializeQuery } from "../utils/serializequery";
 
 export type QueryParamsType = Record<string | number, any>;
 
@@ -2424,6 +3381,7 @@ export class HttpClient<SecurityDataType = unknown> {
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
     this.instance = axios.create({
+      paramsSerializer: { serialize: serializeQuery },
       ...axiosConfig,
       baseURL: axiosConfig.baseURL || "https://api.strateegia.digital/users",
     });
@@ -2534,7 +3492,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PUT:/v1/user/{id}/permission
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updatePermission: (id: string, data: UserRoleDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2554,7 +3518,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/{id}/permission
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     removePermission: (id: string, data: UserRoleDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2574,7 +3544,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PUT:/v1/user/password-recovery/password
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     passwordRecoverySetPassword: (data: UpdatePasswordRecoveryDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2594,7 +3570,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PUT:/v1/user/password-recovery/hash
      * @secure
      * @response `200` `PasswordRecoveryHashResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     passwordRecoverySetHash: (data: RequestHashPasswordRecoveryDTO, params: RequestParams = {}) =>
       this.request<PasswordRecoveryHashResponseDTO, void>({
@@ -2614,7 +3596,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getUserById: (params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2633,7 +3620,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @deprecated
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     update: (data: UpdateUserInfoDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2653,7 +3646,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me
      * @secure
      * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     deleteUser: (params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2671,7 +3669,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PUT:/v1/user/me/sharing/keep
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     keepMembersOnDowngrade: (data: KeepUsersOnDowngradeDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2691,7 +3695,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me/email-notification
      * @secure
      * @response `200` `EmailNotificationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getEmailNotification: (params: RequestParams = {}) =>
       this.request<EmailNotificationDTO, void>({
@@ -2709,7 +3718,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PUT:/v1/user/me/email-notification
      * @secure
      * @response `200` `EmailNotificationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateEmailNotification: (data: UpdateEmailNotificationDTO, params: RequestParams = {}) =>
       this.request<EmailNotificationDTO, void>({
@@ -2724,12 +3739,93 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags account-sharing-controller
+     * @name GetLabSharingLink
+     * @request GET:/v1/user/lab/sharing/link
+     * @secure
+     * @response `200` `SharingLinkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getLabSharingLink: (params: RequestParams = {}) =>
+      this.request<SharingLinkResponseDTO, void>({
+        path: `/v1/user/lab/sharing/link`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags account-sharing-controller
+     * @name UpdateLabSharingLinkExpiration
+     * @request PUT:/v1/user/lab/sharing/link
+     * @secure
+     * @response `200` `SharingLinkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    updateLabSharingLinkExpiration: (data: CreateSharingLinkDTO, params: RequestParams = {}) =>
+      this.request<SharingLinkResponseDTO, void>({
+        path: `/v1/user/lab/sharing/link`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags account-sharing-controller
+     * @name GenerateLabSharingLink
+     * @request POST:/v1/user/lab/sharing/link
+     * @secure
+     * @response `201` `SharingLinkResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    generateLabSharingLink: (data: CreateSharingLinkDTO, params: RequestParams = {}) =>
+      this.request<SharingLinkResponseDTO, void>({
+        path: `/v1/user/lab/sharing/link`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags user-news-controller
      * @name UpdateNewsByActing
      * @request PUT:/v1/news/{newsId}
      * @secure
      * @response `200` `NewsResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateNewsByActing: (newsId: string, data: UpdateNewsDTO, params: RequestParams = {}) =>
       this.request<NewsResponseDTO, void>({
@@ -2749,7 +3845,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/news/{newsId}
      * @secure
      * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     deleteNewsByActing: (newsId: string, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2762,12 +3863,93 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags lab-controller
+     * @name GetMyGlossary
+     * @request GET:/v1/lab/glossary
+     * @secure
+     * @response `200` `Glossary` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getMyGlossary: (params: RequestParams = {}) =>
+      this.request<Glossary, void>({
+        path: `/v1/lab/glossary`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags lab-controller
+     * @name UpdateGlossary
+     * @request PUT:/v1/lab/glossary
+     * @secure
+     * @response `200` `Glossary` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    updateGlossary: (data: GlossaryTermsRequestDTO, params: RequestParams = {}) =>
+      this.request<Glossary, void>({
+        path: `/v1/lab/glossary`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags lab-controller
+     * @name CreateGlossary
+     * @request POST:/v1/lab/glossary
+     * @secure
+     * @response `201` `Glossary` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    createGlossary: (data: GlossaryTermsRequestDTO, params: RequestParams = {}) =>
+      this.request<Glossary, void>({
+        path: `/v1/lab/glossary`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags auth-provider-controller
      * @name UpdateAuthProvider
      * @request PUT:/v1/auth/provider/{id}
      * @secure
      * @response `202` `AuthProviderDTO` Accepted
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateAuthProvider: (id: string, data: AuthProviderDTO, params: RequestParams = {}) =>
       this.request<AuthProviderDTO, void>({
@@ -2787,7 +3969,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/auth/provider/{id}
      * @secure
      * @response `204` `AuthProviderDTO` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     deleteAuthProvider: (id: string, params: RequestParams = {}) =>
       this.request<AuthProviderDTO, void>({
@@ -2805,7 +3992,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/signup
      * @secure
      * @response `201` `UserResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     save: (data: CreateUserDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2825,7 +4018,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/providersignup
      * @secure
      * @response `201` `UserResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     providerSave: (data: CreateProviderUserDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2845,7 +4044,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/password-recovery
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     passwordRecovery: (data: RequestPasswordRecoveryDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2865,7 +4070,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/me/sharing
      * @secure
      * @response `201` `UserResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     shareAccountWithUsers: (data: ShareAccountWithUsersDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -2885,7 +4096,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/me/network/{id}/follow
      * @secure
      * @response `201` `NetworkResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     follow: (id: string, params: RequestParams = {}) =>
       this.request<NetworkResponseDTO, void>({
@@ -2903,7 +4119,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/me/feedback
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     feedback: (data: FeedbackScoreDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2923,7 +4145,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me/credential
      * @secure
      * @response `200` `PageCredentialResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getCredentialByUserId: (
       query: {
@@ -2947,7 +4174,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/me/credential
      * @secure
      * @response `201` `CredentialResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     save1: (data: CreateCredentialDTO, params: RequestParams = {}) =>
       this.request<CredentialResponseDTO, void>({
@@ -2967,7 +4200,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/user/me/avatar
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateAvatar: (
       data: {
@@ -2993,7 +4232,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/avatar
      * @secure
      * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     deleteAvatar: (params: RequestParams = {}) =>
       this.request<void, void>({
@@ -3011,7 +4255,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/avatar
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateAvatar1: (data: UpdateUserAvatarDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3026,16 +4276,45 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
-     * @tags coin-transaction-controller
-     * @name TransferCoins
-     * @request POST:/v1/transactions/transfers/users
+     * @tags account-sharing-controller
+     * @name JoinViaSharingLink
+     * @request POST:/v1/user/lab/sharing/link/{code}/join
      * @secure
-     * @response `200` `void` OK
+     * @response `200` `AccountShareMember` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    transferCoins: (data: TransferCoinToUsersRequestDTO, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/v1/transactions/transfers/users`,
+    joinViaSharingLink: (code: string, params: RequestParams = {}) =>
+      this.request<AccountShareMember, void>({
+        path: `/v1/user/lab/sharing/link/${code}/join`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags email-validation-controller
+     * @name ValidateCode
+     * @request POST:/v1/user/email-validation/verify
+     * @secure
+     * @response `200` `EmailValidationVerificationResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    validateCode: (data: VerifyEmailValidationCodeRequestDTO, params: RequestParams = {}) =>
+      this.request<EmailValidationVerificationResponseDTO, void>({
+        path: `/v1/user/email-validation/verify`,
         method: "POST",
         body: data,
         secure: true,
@@ -3046,16 +4325,22 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
-     * @tags coin-transaction-controller
-     * @name TransferCoinsByProject
-     * @request POST:/v1/transactions/transfers/project
+     * @tags email-validation-controller
+     * @name StartEmailValidation
+     * @request POST:/v1/user/email-validation/request
      * @secure
-     * @response `200` `void` OK
+     * @response `201` `StartEmailValidationResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    transferCoinsByProject: (data: TransferCoinToProjectRequestDTO, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/v1/transactions/transfers/project`,
+    startEmailValidation: (data: EmailValidationRequestDTO, params: RequestParams = {}) =>
+      this.request<StartEmailValidationResponseDTO, void>({
+        path: `/v1/user/email-validation/request`,
         method: "POST",
         body: data,
         secure: true,
@@ -3066,16 +4351,68 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
-     * @tags coin-transaction-controller
-     * @name DebitCoins
-     * @request POST:/v1/transactions/debit
+     * @tags two-factor-controller
+     * @name Resend
+     * @request POST:/v1/user/2fa/resend
      * @secure
-     * @response `200` `void` OK
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    debitCoins: (data: DebitCoinsRequestDTO, params: RequestParams = {}) =>
+    resend: (params: RequestParams = {}) =>
       this.request<void, void>({
-        path: `/v1/transactions/debit`,
+        path: `/v1/user/2fa/resend`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags two-factor-controller
+     * @name Enable
+     * @request POST:/v1/user/2fa/enable
+     * @secure
+     * @response `201` `TwoFactorChallengeResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    enable: (params: RequestParams = {}) =>
+      this.request<TwoFactorChallengeResponseDTO, void>({
+        path: `/v1/user/2fa/enable`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags two-factor-controller
+     * @name ConfirmEnable
+     * @request POST:/v1/user/2fa/enable/confirm
+     * @secure
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    confirmEnable: (data: TwoFactorVerifyDTO, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/v1/user/2fa/enable/confirm`,
         method: "POST",
         body: data,
         secure: true,
@@ -3086,56 +4423,22 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
-     * @tags coin-transaction-controller
-     * @name GrantBonus
-     * @request POST:/v1/transactions/bonus
+     * @tags two-factor-controller
+     * @name Disable
+     * @request POST:/v1/user/2fa/disable
      * @secure
-     * @response `200` `void` OK
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    grantBonus: (data: GrantBonusTransactionRequestDTO, params: RequestParams = {}) =>
+    disable: (data: TwoFactorDisableDTO, params: RequestParams = {}) =>
       this.request<void, void>({
-        path: `/v1/transactions/bonus`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags coin-transaction-controller
-     * @name GrantBonusForProject
-     * @request POST:/v1/transactions/bonus/project
-     * @secure
-     * @response `200` `void` OK
-     * @response `409` `void` Conflict
-     */
-    grantBonusForProject: (data: GrantBonusByProjectTransactionRequestDTO, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/v1/transactions/bonus/project`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags coin-transaction-controller
-     * @name GrantBonusForEmail
-     * @request POST:/v1/transactions/bonus/email
-     * @secure
-     * @response `200` `void` OK
-     * @response `409` `void` Conflict
-     */
-    grantBonusForEmail: (data: GrantBonusForEmailTransactionRequestDTO, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/v1/transactions/bonus/email`,
+        path: `/v1/user/2fa/disable`,
         method: "POST",
         body: data,
         secure: true,
@@ -3147,13 +4450,18 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags user-news-controller
-     * @name GetNewsByJourneyIds1
+     * @name GetNewsByJourneyIds
      * @request GET:/v1/news
      * @secure
      * @response `200` `PageNewsResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    getNewsByJourneyIds1: (
+    getNewsByJourneyIds: (
       query: {
         pageable: Pageable;
         /** @uniqueItems true */
@@ -3186,7 +4494,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/news
      * @secure
      * @response `201` `NewsResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     createNewsActing: (data: CreateNewsDTO, params: RequestParams = {}) =>
       this.request<NewsResponseDTO, void>({
@@ -3206,7 +4520,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/news/{newsId}/interaction
      * @secure
      * @response `201` `NewsInteractionResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     addNewsInteraction: (newsId: string, params: RequestParams = {}) =>
       this.request<NewsInteractionResponseDTO, void>({
@@ -3224,7 +4543,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/auth/validate-external-token
      * @secure
      * @response `200` `DecodedExternalTokenResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     validateExternalToken: (
       query: {
@@ -3248,11 +4572,17 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @name SignIn
      * @request POST:/v1/auth/signin
      * @secure
-     * @response `200` `JWTResponseDTO` OK
+     * @response `200` `object` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     signIn: (data: SignInDTO, params: RequestParams = {}) =>
-      this.request<JWTResponseDTO, void>({
+      this.request<object, void>({
         path: `/v1/auth/signin`,
         method: "POST",
         body: data,
@@ -3269,7 +4599,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/auth/refresh
      * @secure
      * @response `200` `JWTResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     refreshToken: (data: RefreshTokenDTO, params: RequestParams = {}) =>
       this.request<JWTResponseDTO, void>({
@@ -3289,7 +4625,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/auth/provider
      * @secure
      * @response `200` `(AuthProviderDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     list: (params: RequestParams = {}) =>
       this.request<AuthProviderDTO[], void>({
@@ -3307,7 +4648,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/auth/provider
      * @secure
      * @response `201` `AuthProviderDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     create: (data: AuthProviderDTO, params: RequestParams = {}) =>
       this.request<AuthProviderDTO, void>({
@@ -3327,7 +4674,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/auth/logout
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     logOut: (params: RequestParams = {}) =>
       this.request<void, void>({
@@ -3345,7 +4697,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request POST:/v1/auth/api
      * @secure
      * @response `200` `JWTResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     api: (params: RequestParams = {}) =>
       this.request<JWTResponseDTO, void>({
@@ -3358,12 +4715,70 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags auth-controller
+     * @name VerifyTwoFactor
+     * @request POST:/v1/auth/2fa/verify
+     * @secure
+     * @response `200` `JWTResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    verifyTwoFactor: (data: TwoFactorVerifyDTO, params: RequestParams = {}) =>
+      this.request<JWTResponseDTO, void>({
+        path: `/v1/auth/2fa/verify`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags auth-controller
+     * @name ResendTwoFactor
+     * @request POST:/v1/auth/2fa/resend
+     * @secure
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    resendTwoFactor: (data: TwoFactorResendDTO, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/v1/auth/2fa/resend`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags user-controller
      * @name UpdateUserLabSubdomain
      * @request PATCH:/v1/user/{userId}/lab/custom-subdomain
      * @secure
      * @response `200` `LabDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateUserLabSubdomain: (userId: string, data: UpdateLabSubdomainDTO, params: RequestParams = {}) =>
       this.request<LabDTO, void>({
@@ -3383,7 +4798,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/plan-type
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateUsersPlanType: (data: UpdatePlanTypeDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -3403,7 +4824,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/username
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateUsername: (data: UpdateUsernameDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3423,7 +4850,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/term
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateTerm: (data: UpdateUserTermDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3443,7 +4876,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/social-media
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateSocialMedia: (data: UpdateSocialMediaDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3463,7 +4902,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/password
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updatePassword: (data: UpdatePasswordDTO, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -3479,11 +4924,43 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags user-controller
+     * @name UpdateNewsletterAccepted
+     * @request PATCH:/v1/user/me/newsletter/update
+     * @secure
+     * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    updateNewsletterAccepted: (data: UpdateNewsletterDTO, params: RequestParams = {}) =>
+      this.request<UserResponseDTO, void>({
+        path: `/v1/user/me/newsletter/update`,
+        method: "PATCH",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags user-controller
      * @name UpdateLanguage
      * @request PATCH:/v1/user/me/language
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateLanguage: (data: UpdateUserLanguageDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3503,7 +4980,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/lab-name
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateLabName: (data: UpdateUserLabNameDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3523,7 +5006,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/lab-logo
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateLabLogo: (data: UpdateUserLabLogoDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3543,7 +5032,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/info
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateProfileInfo: (data: UpdateProfileInfoDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3563,7 +5058,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/extra
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateInfos: (data: UpdateExtraDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3583,7 +5084,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/extra/strateegiausage
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateStrateegiaUsage: (data: UpdateStrateegiaUsageDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3603,7 +5110,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/extra/discover
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateDiscover: (data: UpdateDiscoverDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3623,7 +5136,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/user/me/extra/acting
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateActing: (data: UpdateActingDTO, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3642,12 +5161,44 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @name UpdateEmail
      * @request PATCH:/v1/user/me/email
      * @secure
-     * @response `200` `UserResponseDTO` OK
+     * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateEmail: (data: UpdateUserEmailDTO, params: RequestParams = {}) =>
-      this.request<UserResponseDTO, void>({
+      this.request<void, void>({
         path: `/v1/user/me/email`,
+        method: "PATCH",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags lab-controller
+     * @name UpdateForceTwoFactorForLabMembers
+     * @request PATCH:/v1/lab/me/two-factor-enforcement
+     * @secure
+     * @response `200` `LabDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    updateForceTwoFactorForLabMembers: (data: UpdateForceTwoFactorDTO, params: RequestParams = {}) =>
+      this.request<LabDTO, void>({
+        path: `/v1/lab/me/two-factor-enforcement`,
         method: "PATCH",
         body: data,
         secure: true,
@@ -3663,7 +5214,13 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request PATCH:/v1/lab/me/custom-subdomain
      * @secure
      * @response `200` `LabDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     updateLabSubdomain: (data: UpdateLabSubdomainDTO, params: RequestParams = {}) =>
       this.request<LabDTO, void>({
@@ -3679,19 +5236,27 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags user-controller
-     * @name GetAllByNameOrUsername
+     * @name GetAllByNameOrUsernameOrEmail
      * @request GET:/v1/user
      * @secure
      * @response `200` `PageUserSummaryResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    getAllByNameOrUsername: (
+    getAllByNameOrUsernameOrEmail: (
       query?: {
         /** @default "" */
         name?: string;
         /** @default "" */
         username?: string;
         "ignore-ids"?: string[];
+        journeyId?: string;
+        /** @default "" */
+        email?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -3711,7 +5276,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/{id}
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getById: (id: string, params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3729,7 +5299,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/{id}/network/following
      * @secure
      * @response `200` `PageNetworkOtherUserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getFollowingByUser: (
       id: string,
@@ -3758,7 +5333,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/{id}/network/followers
      * @secure
      * @response `200` `PageNetworkOtherUserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getFollowersByUser: (
       id: string,
@@ -3787,7 +5367,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/users/get-by-extra
      * @secure
      * @response `200` `PageUserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getUsersByExtra: (
       query: {
@@ -3814,7 +5399,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/users/find-by-email-or-username
      * @secure
      * @response `200` `(UserSummaryInfoResponseDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getUserByEmailOrUserName: (
       query?: {
@@ -3838,7 +5428,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/network/profile/{username}
      * @secure
      * @response `200` `PublicProfileVO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getPublicProfile: (username: string, params: RequestParams = {}) =>
       this.request<PublicProfileVO, void>({
@@ -3851,15 +5446,43 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags support-role-controller
+     * @name GetMySupportRoles
+     * @request GET:/v1/user/me/support-roles
+     * @secure
+     * @response `200` `(UserSupportRoleResponseDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getMySupportRoles: (params: RequestParams = {}) =>
+      this.request<UserSupportRoleResponseDTO[], void>({
+        path: `/v1/user/me/support-roles`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags account-sharing-controller
      * @name GetAllAccountsSharingParticipation
      * @request GET:/v1/user/me/sharing/participation
      * @secure
-     * @response `200` `(AccountParticipationResponseDTO)[]` OK
+     * @response `200` `(AccountOwnerParticipationResponseDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getAllAccountsSharingParticipation: (params: RequestParams = {}) =>
-      this.request<AccountParticipationResponseDTO[], void>({
+      this.request<AccountOwnerParticipationResponseDTO[], void>({
         path: `/v1/user/me/sharing/participation`,
         method: "GET",
         secure: true,
@@ -3873,11 +5496,16 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @name GetAccountSharingParticipationInfo
      * @request GET:/v1/user/me/sharing/participation/{accountOwnerUserId}
      * @secure
-     * @response `200` `AccountParticipationResponseDTO` OK
+     * @response `200` `AccountOwnerParticipationResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getAccountSharingParticipationInfo: (accountOwnerUserId: string, params: RequestParams = {}) =>
-      this.request<AccountParticipationResponseDTO, void>({
+      this.request<AccountOwnerParticipationResponseDTO, void>({
         path: `/v1/user/me/sharing/participation/${accountOwnerUserId}`,
         method: "GET",
         secure: true,
@@ -3892,7 +5520,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me/network/following
      * @secure
      * @response `200` `PageNetworkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getMyFollowing: (
       query: {
@@ -3920,7 +5553,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me/network/followers
      * @secure
      * @response `200` `PageNetworkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getMyFollowers: (
       query: {
@@ -3943,12 +5581,46 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags feed-controller
+     * @name GetMyFeed
+     * @request GET:/v1/user/me/feed
+     * @secure
+     * @response `200` `PageFeedItemResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getMyFeed: (
+      query: {
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageFeedItemResponseDTO, void>({
+        path: `/v1/user/me/feed`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags user-controller
      * @name GetUserCredits
      * @request GET:/v1/user/me/credits
      * @secure
      * @response `200` `UserResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getUserCredits: (params: RequestParams = {}) =>
       this.request<UserResponseDTO, void>({
@@ -3966,7 +5638,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/user/me/credits/usage
      * @secure
      * @response `200` `PageCreditUsageDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getCreditsUsage: (
       query: {
@@ -3985,23 +5662,22 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
-     * @tags coin-transaction-controller
-     * @name ListTransactions
-     * @request GET:/v1/transactions
+     * @tags two-factor-controller
+     * @name Status
+     * @request GET:/v1/user/2fa/status
      * @secure
-     * @response `200` `PageCoinTransactionVO` OK
+     * @response `200` `TwoFactorStatusResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    listTransactions: (
-      query: {
-        pageable: Pageable;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<PageCoinTransactionVO, void>({
-        path: `/v1/transactions`,
+    status: (params: RequestParams = {}) =>
+      this.request<TwoFactorStatusResponseDTO, void>({
+        path: `/v1/user/2fa/status`,
         method: "GET",
-        query: query,
         secure: true,
         ...params,
       }),
@@ -4014,7 +5690,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/plan
      * @secure
      * @response `200` `(PlanResponseDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getAllPlans: (params: RequestParams = {}) =>
       this.request<PlanResponseDTO[], void>({
@@ -4032,7 +5713,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/plan/default-plan/internal
      * @secure
      * @response `200` `PlanResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getDefaultPlan: (params: RequestParams = {}) =>
       this.request<PlanResponseDTO, void>({
@@ -4050,7 +5736,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/news/{newsId}/interactions
      * @secure
      * @response `200` `NewsInteractionSummaryResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getInteractionNews: (newsId: string, params: RequestParams = {}) =>
       this.request<NewsInteractionSummaryResponseDTO, void>({
@@ -4068,10 +5759,16 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/news/me
      * @secure
      * @response `200` `PageNewsResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getNewsByActing: (
       query: {
+        subdomain?: string;
         pageable: Pageable;
       },
       params: RequestParams = {},
@@ -4087,12 +5784,47 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags user-news-controller
+     * @name GetNewsByActing1
+     * @request GET:/v1/news/me/{labId}
+     * @secure
+     * @response `200` `PageNewsResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getNewsByActing1: (
+      labId: string,
+      query: {
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageNewsResponseDTO, void>({
+        path: `/v1/news/me/${labId}`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags lab-controller
      * @name GetTeamInLab
      * @request GET:/v1/lab/{id}/team
      * @secure
      * @response `200` `MyTeamLabDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getTeamInLab: (id: string, params: RequestParams = {}) =>
       this.request<MyTeamLabDTO, void>({
@@ -4110,7 +5842,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/lab/subdomains
      * @secure
      * @response `200` `(LabDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getAllSubdomains: (params: RequestParams = {}) =>
       this.request<LabDTO[], void>({
@@ -4124,16 +5861,57 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags lab-controller
+     * @name GetSharingsInMyLab
+     * @request GET:/v1/lab/sharings
+     * @secure
+     * @response `200` `PageAccountShareMember` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getSharingsInMyLab: (
+      query: {
+        query?: string;
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageAccountShareMember, void>({
+        path: `/v1/lab/sharings`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags lab-controller
      * @name GetMyTeamInMyLab
      * @request GET:/v1/lab/me/team
      * @secure
      * @response `200` `MyTeamLabDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
-    getMyTeamInMyLab: (params: RequestParams = {}) =>
+    getMyTeamInMyLab: (
+      query?: {
+        subdomain?: string;
+      },
+      params: RequestParams = {},
+    ) =>
       this.request<MyTeamLabDTO, void>({
         path: `/v1/lab/me/team`,
         method: "GET",
+        query: query,
         secure: true,
         ...params,
       }),
@@ -4146,7 +5924,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/auth/provider/public
      * @secure
      * @response `200` `(Simple)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getPublicProviders: (params: RequestParams = {}) =>
       this.request<Simple[], void>({
@@ -4164,7 +5947,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/auth/provider/by-domain
      * @secure
      * @response `200` `Simple` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     getProviderByDomain: (
       query: {
@@ -4188,7 +5976,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request GET:/v1/auth/code
      * @secure
      * @response `200` `AuthProviderTokenExchangeDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     exchangeProviderAuthorizationCode: (
       query: {
@@ -4214,7 +6007,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/sharing/{userId}
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     removeMemberFromSharingAccount: (
       userId: string,
@@ -4239,7 +6037,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/sharing/participation/{accountSharingUserId}
      * @secure
      * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     leaveAccountSharingParticipation: (
       accountSharingUserId: string,
@@ -4264,7 +6067,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/network/{id}/unfollow
      * @secure
      * @response `200` `NetworkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     unfollow: (id: string, params: RequestParams = {}) =>
       this.request<NetworkResponseDTO, void>({
@@ -4282,7 +6090,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/network/{id}/remove
      * @secure
      * @response `200` `NetworkResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     removeFollower: (id: string, params: RequestParams = {}) =>
       this.request<NetworkResponseDTO, void>({
@@ -4300,7 +6113,12 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @request DELETE:/v1/user/me/credential/{id}
      * @secure
      * @response `200` `void` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
      * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
      */
     delete: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
