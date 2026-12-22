@@ -11,6 +11,7 @@
     "lodash": "^4.17.21"
   },
   "scripts": {
+    "generate": "node generate.cjs",
     "build": "unbuild",
     "test": "vitest",
     "release": "npm run build && changelogen --release && git push --follow-tags",

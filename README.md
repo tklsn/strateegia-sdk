@@ -14,103 +14,136 @@ npm install @tklsn/strateegia-sdk
 
 ## Inicialização
 
-Para começar a usar o SDK, você precisa inicializá-lo com suas credenciais:
+O SDK exporta uma classe para cada serviço da API: `Users`, `Projects`, `Tools` e `Templates`. Os métodos ficam agrupados em `v1` e retornam a resposta do [axios](https://axios-http.com) (o conteúdo está em `data`).
+
+Primeiro, autentique-se com e-mail e senha:
 
 ```javascript
 import { Users } from "@tklsn/strateegia-sdk";
 
-const _users = new Users();
-
 const basic = Buffer.from(`${email}:${password}`).toString("base64");
 
-const { data } = await _users.v1.signIn(
-  {
-    keepConnected: true,
-  },
-  {
-    headers: {
-      "Content-Type": "application/json",
-      authorization: `Basic ${basic}`,
-    },
-  }
+const { data } = await new Users().v1.signIn(
+  { keep_connected: true },
+  { headers: { Authorization: `Basic ${basic}` } }
 );
 
-const { access_token, refresh_token } = data;
+let tokens = data;
+
+// Contas com verificação em duas etapas recebem um desafio em vez dos tokens
+if ("challenge_token" in data) {
+  const response = await new Users().v1.verifyTwoFactor({
+    challenge_token: data.challenge_token,
+    code, // código de 6 dígitos recebido pelo usuário
+    trust_device: false,
+  });
+  tokens = response.data;
+}
+
+const { access_token, refresh_token } = tokens;
 ```
+
+Depois, crie os clientes com o token. O `securityWorker` adiciona o cabeçalho a cada requisição autenticada:
+
+```javascript
+import { Projects, Users } from "@tklsn/strateegia-sdk";
+
+const config = {
+  securityWorker: (token) =>
+    token ? { headers: { Authorization: `Bearer ${token}` } } : {},
+};
+
+const users = new Users(config);
+const projects = new Projects(config);
+
+users.setSecurityData(access_token);
+projects.setSecurityData(access_token);
+```
+
+O construtor também aceita as opções do axios, como `baseURL` e `timeout`.
 
 ## Funcionalidades Principais
 
 ### Projetos
 
-#### Listar Projetos
-
 ```javascript
-const projects = await sdk.projects.list();
-```
+// Projetos do usuário, agrupados por laboratório
+const { data: labs } = await projects.v1.getAllProjectsByUser({
+  pageable: { page: 0, size: 20 },
+});
 
-#### Obter Detalhes de um Projeto
-
-```javascript
-const projectId = "id_do_projeto";
-const projectDetails = await sdk.projects.get(projectId);
+const { data: project } = await projects.v1.getProjectById(projectId);
 ```
 
 ### Mapas
 
-#### Listar Mapas de um Projeto
-
 ```javascript
-const projectId = "id_do_projeto";
-const maps = await sdk.maps.list(projectId);
-```
+// Os mapas de um projeto vêm nos detalhes do projeto
+const { data: project } = await projects.v1.getProjectById(projectId);
+console.log(project.maps);
 
-#### Obter Detalhes de um Mapa
-
-```javascript
-const mapId = "id_do_mapa";
-const mapDetails = await sdk.maps.get(mapId);
+const { data: map } = await projects.v1.getMapById(mapId);
 ```
 
 ### Usuários
 
-#### Obter Informações do Usuário Atual
-
 ```javascript
-const currentUser = await sdk.users.getCurrentUser();
+// Usuário autenticado
+const { data: me } = await users.v1.getUserById();
 ```
 
 ## Tratamento de Erros
 
-O SDK usa exceções para lidar com erros. Sempre envolva suas chamadas em blocos try-catch:
+Respostas de erro lançam um `AxiosError`:
 
 ```javascript
 try {
-  const projects = await sdk.projects.list();
+  await projects.v1.getProjectById(projectId);
 } catch (error) {
-  console.error("Erro ao listar projetos:", error.message);
+  console.error("Erro ao obter projeto:", error.response?.status, error.message);
 }
 ```
 
-## Exemplos
+## Migração da versão 1.x
 
-### Exemplo: Listar todos os mapas de todos os projetos
+Esta versão acompanha mudanças incompatíveis da API.
 
-```javascript
-async function listAllMaps() {
-  try {
-    const projects = await sdk.projects.list();
-    for (const project of projects) {
-      console.log(`Mapas do projeto ${project.name}:`);
-      const maps = await sdk.maps.list(project.id);
-      maps.forEach((map) => console.log(`- ${map.name}`));
-    }
-  } catch (error) {
-    console.error("Erro ao listar mapas:", error.message);
-  }
-}
+**Campos em snake_case.** Os tipos de `Users`, `Tools` e `Templates` passaram de camelCase para snake_case (ex.: `accessToken` → `access_token`, `keepConnected` → `keep_connected`).
 
-listAllMaps();
+**Métodos que mudaram de endpoint.** Atenção: em `Projects`, estes nomes continuam existindo, mas agora chamam outro recurso:
+
+| Uso na 1.x | Substituir por | O nome antigo agora |
+| --- | --- | --- |
+| `create` (resumo GPT de questão) | `create1` | cria um status point |
+| `delete1` (resumo GPT de questão) | `delete3` | exclui um status point |
+| `deleteComment` (monitor point) | `deleteComment1` | exclui comentário de assistente |
+| `enableIncognitoMode` / `disableIncognitoMode` (essay point) | `enableIncognitoMode1` / `disableIncognitoMode1` | altera um status point |
+| `gpt.generate` | `gpt.generate2` | — |
+
+**Métodos renomeados.**
+
+| Classe | Antes | Agora |
+| --- | --- | --- |
+| `Projects` | `enableSingleResponseMode` / `disableSingleResponseMode` | `enableMultipleResponseMode` / `disableMultipleResponseMode` |
+| `Projects` | `getAllAssistantsById` | `getAllPublicAssistants` |
+| `Users` | `getNewsByJourneyIds1` | `getNewsByJourneyIds` |
+| `Users` | `getAllByNameOrUsername` | `getAllByNameOrUsernameOrEmail` |
+
+**Métodos removidos.** Os endpoints `/v1/transactions` saíram da API: `listTransactions`, `debitCoins`, `transferCoins`, `transferCoinsByProject`, `grantBonus`, `grantBonusForEmail` e `grantBonusForProject`.
+
+**Parâmetros de consulta.** `pageable` agora é enviado como `page=0&size=20`, conforme a especificação, e não mais como `pageable[page]=0`. Para outro formato, passe `paramsSerializer` no construtor.
+
+## Desenvolvimento
+
+O código em `src/{users,projects,tools,templates}` é gerado a partir da especificação OpenAPI da API; não o edite manualmente. Para atualizá-lo:
+
 ```
+pnpm generate
+pnpm build
+pnpm test --run
+```
+
+Para atualizar só um serviço, use `pnpm generate projects`.
 
 ## Recursos Adicionais
 
