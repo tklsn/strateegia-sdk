@@ -1,8 +1,16 @@
 name: CI
+
+# A tag sai do `pnpm release` (veja o CONTRIBUTING.md).
 on:
   push:
-    branches:
-      - main
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   ci:
@@ -10,13 +18,12 @@ jobs:
     if: github.repository == 'tklsn/strateegia-sdk'
     runs-on: ubuntu-latest
     permissions:
-      actions: write
-      contents: write
+      contents: read
       packages: write
     steps:
       - uses: actions/checkout@v4
         with:
-          # O changelogen precisa das tags e do histórico para calcular a versão.
+          # Para conferir se a tag está na main.
           fetch-depth: 0
       - run: corepack enable
       - uses: actions/setup-node@v4
@@ -25,10 +32,13 @@ jobs:
           registry-url: https://npm.pkg.github.com/
           scope: "@tklsn"
       - run: pnpm install --frozen-lockfile
+      # A tag precisa estar na main e ter a mesma versão do package.json.
+      - name: Conferir a tag
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - run: pnpm test
-      - run: git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-      - run: git config --global user.name "${{ github.actor }}"
-      - run: npm run release
+      - run: pnpm build
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
