@@ -23,7 +23,7 @@ Os testes usam respostas simuladas: não precisam de credenciais nem acessam a A
 
 ## Código gerado
 
-Os arquivos `src/{users,projects,tools,templates}/index.ts` são gerados a partir da especificação OpenAPI pública da API. **Não os edite manualmente**, porque a próxima geração apaga a mudança. Para atualizá-los:
+Os arquivos `src/*/index.ts` são gerados a partir da especificação OpenAPI pública da API. **Não os edite manualmente**, porque a próxima geração apaga a mudança. Para atualizá-los:
 
 ```bash
 pnpm generate            # todos os serviços

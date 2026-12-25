@@ -10,7 +10,18 @@ const apis = {
   tools: "Tools",
   templates: "Templates",
   projects: "Projects",
+  notifications: "Notifications",
+  support: "Support",
+  llm: "Llm",
+  // Disabled for now: handles payments. To enable it, also export it in src/index.ts and build.config.ts.
+  // billing: "Billing",
 };
+
+// Routes that are not meant for SDK users.
+const privateRoute = /\/(internal|[\w-]+-webhook|[\w-]+-test)(\/|$)/;
+
+// Already published with their internal routes; dropping them would break existing users.
+const keepPrivateRoutes = ["users", "projects"];
 
 const baseUrl = process.env.STRATEEGIA_API_URL || "https://api.strateegia.digital";
 
@@ -47,8 +58,17 @@ function main() {
       const spec = path.join(tmp, `${module}.json`);
       execFileSync("curl", ["-fsSL", "--retry", "2", "-o", spec, url], { stdio: "inherit" });
 
-      const { paths } = JSON.parse(fs.readFileSync(spec, "utf8"));
+      const document = JSON.parse(fs.readFileSync(spec, "utf8"));
+      const { paths } = document;
       if (!paths || !Object.keys(paths).length) throw new Error(`${url} has no paths`);
+
+      if (!keepPrivateRoutes.includes(module)) {
+        for (const route of Object.keys(paths).filter((route) => privateRoute.test(route))) {
+          console.log(`Skipping ${module}${route}`);
+          delete paths[route];
+        }
+        fs.writeFileSync(spec, JSON.stringify(document));
+      }
 
       execFileSync(
         "npx",
@@ -68,6 +88,7 @@ function main() {
 
     for (const module of modules) {
       const target = path.join(__dirname, "src", module, "index.ts");
+      fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, sources[module]);
       console.log(`Updated ${path.relative(__dirname, target)}`);
     }

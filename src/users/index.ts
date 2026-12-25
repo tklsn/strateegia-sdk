@@ -235,6 +235,51 @@ export interface GlossaryTermsRequestDTO {
   glossary_terms?: string;
 }
 
+export interface CreditRecurrenceRequestDTO {
+  /**
+   * @format int32
+   * @min 5
+   * @max 1000000
+   */
+  amount: number;
+  /** @minItems 1 */
+  member_ids: string[];
+  periodicity: "WEEKLY" | "BIWEEKLY" | "MONTHLY";
+  /** @format date-time */
+  start_at: string;
+  auto_renewal: boolean;
+  /** @format int32 */
+  auto_renewal_threshold?: number;
+}
+
+export interface CreditRecurrenceResponseDTO {
+  id: string;
+  /** @format int32 */
+  amount: number;
+  periodicity: "WEEKLY" | "BIWEEKLY" | "MONTHLY";
+  /** @format date-time */
+  start_at: string;
+  /** @format date-time */
+  next_run_at?: string;
+  status: "ACTIVE" | "PAUSED" | "SUSPENDED";
+  member_ids: string[];
+  /** @format int32 */
+  members_count: number;
+  members_preview: RecurrenceMemberDTO[];
+  auto_renewal: boolean;
+  /** @format int32 */
+  auto_renewal_threshold?: number;
+  /** @format date-time */
+  created_at?: string;
+}
+
+export interface RecurrenceMemberDTO {
+  id: string;
+  name?: string;
+  username?: string;
+  avatar_url?: string;
+}
+
 export interface AuthProviderDTO {
   id?: string;
   /** @minLength 1 */
@@ -615,18 +660,18 @@ export interface PageableObject {
   /** @format int64 */
   offset?: number;
   sort?: SortObject;
+  unpaged?: boolean;
   paged?: boolean;
   /** @format int32 */
   page_number?: number;
   /** @format int32 */
   page_size?: number;
-  unpaged?: boolean;
 }
 
 export interface SortObject {
   empty?: boolean;
-  sorted?: boolean;
   unsorted?: boolean;
+  sorted?: boolean;
 }
 
 export interface UserSummaryResponseDTO {
@@ -895,6 +940,44 @@ export interface PageAccountShareMember {
   /** @format int32 */
   size?: number;
   content?: AccountShareMember[];
+  /** @format int32 */
+  number?: number;
+  sort?: SortObject;
+  first?: boolean;
+  last?: boolean;
+  /** @format int32 */
+  number_of_elements?: number;
+  pageable?: PageableObject;
+  empty?: boolean;
+}
+
+export interface PageCreditRecurrenceResponseDTO {
+  /** @format int32 */
+  total_pages?: number;
+  /** @format int64 */
+  total_elements?: number;
+  /** @format int32 */
+  size?: number;
+  content?: CreditRecurrenceResponseDTO[];
+  /** @format int32 */
+  number?: number;
+  sort?: SortObject;
+  first?: boolean;
+  last?: boolean;
+  /** @format int32 */
+  number_of_elements?: number;
+  pageable?: PageableObject;
+  empty?: boolean;
+}
+
+export interface PageRecurrenceMemberDTO {
+  /** @format int32 */
+  total_pages?: number;
+  /** @format int64 */
+  total_elements?: number;
+  /** @format int32 */
+  size?: number;
+  content?: RecurrenceMemberDTO[];
   /** @format int32 */
   number?: number;
   sort?: SortObject;
@@ -1343,6 +1426,55 @@ export namespace V1 {
     export type RequestBody = GlossaryTermsRequestDTO;
     export type RequestHeaders = {};
     export type ResponseBody = Glossary;
+  }
+
+  /**
+   * No description
+   * @tags credit-recurrence-controller
+   * @name Update1
+   * @request PUT:/v1/credit-recurrences/{id}
+   * @secure
+   * @response `200` `CreditRecurrenceResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Update1 {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = CreditRecurrenceRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = CreditRecurrenceResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags credit-recurrence-controller
+   * @name Delete
+   * @request DELETE:/v1/credit-recurrences/{id}
+   * @secure
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Delete {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = void;
   }
 
   /**
@@ -1895,6 +2027,53 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags credit-recurrence-controller
+   * @name List
+   * @request GET:/v1/credit-recurrences
+   * @secure
+   * @response `200` `PageCreditRecurrenceResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace List {
+    export type RequestParams = {};
+    export type RequestQuery = {
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageCreditRecurrenceResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags credit-recurrence-controller
+   * @name Create
+   * @request POST:/v1/credit-recurrences
+   * @secure
+   * @response `201` `CreditRecurrenceResponseDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Create {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = CreditRecurrenceRequestDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = CreditRecurrenceResponseDTO;
+  }
+
+  /**
+   * No description
    * @tags auth-controller
    * @name ValidateExternalToken
    * @request POST:/v1/auth/validate-external-token
@@ -1967,7 +2146,7 @@ export namespace V1 {
   /**
    * No description
    * @tags auth-provider-controller
-   * @name List
+   * @name List1
    * @request GET:/v1/auth/provider
    * @secure
    * @response `200` `(AuthProviderDTO)[]` OK
@@ -1978,7 +2157,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace List {
+  export namespace List1 {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = never;
@@ -1989,7 +2168,7 @@ export namespace V1 {
   /**
    * No description
    * @tags auth-provider-controller
-   * @name Create
+   * @name Create1
    * @request POST:/v1/auth/provider
    * @secure
    * @response `201` `AuthProviderDTO` Created
@@ -2001,7 +2180,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Create {
+  export namespace Create1 {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = AuthProviderDTO;
@@ -2515,6 +2694,54 @@ export namespace V1 {
     export type RequestBody = UpdateLabSubdomainDTO;
     export type RequestHeaders = {};
     export type ResponseBody = LabDTO;
+  }
+
+  /**
+   * No description
+   * @tags credit-recurrence-controller
+   * @name Resume
+   * @request PATCH:/v1/credit-recurrences/{id}/resume
+   * @secure
+   * @response `200` `CreditRecurrenceResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Resume {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = CreditRecurrenceResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags credit-recurrence-controller
+   * @name Pause
+   * @request PATCH:/v1/credit-recurrences/{id}/pause
+   * @secure
+   * @response `200` `CreditRecurrenceResponseDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Pause {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = CreditRecurrenceResponseDTO;
   }
 
   /**
@@ -3139,6 +3366,32 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags credit-recurrence-controller
+   * @name ListMembers
+   * @request GET:/v1/credit-recurrences/{id}/members
+   * @secure
+   * @response `200` `PageRecurrenceMemberDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace ListMembers {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageRecurrenceMemberDTO;
+  }
+
+  /**
+   * No description
    * @tags auth-provider-controller
    * @name GetPublicProviders
    * @request GET:/v1/auth/provider/public
@@ -3312,7 +3565,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credential-controller
-   * @name Delete
+   * @name Delete1
    * @request DELETE:/v1/user/me/credential/{id}
    * @secure
    * @response `200` `void` OK
@@ -3323,7 +3576,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete {
+  export namespace Delete1 {
     export type RequestParams = {
       id: string;
     };
@@ -3938,6 +4191,55 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags credit-recurrence-controller
+     * @name Update1
+     * @request PUT:/v1/credit-recurrences/{id}
+     * @secure
+     * @response `200` `CreditRecurrenceResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    update1: (id: string, data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
+      this.request<CreditRecurrenceResponseDTO, void>({
+        path: `/v1/credit-recurrences/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags credit-recurrence-controller
+     * @name Delete
+     * @request DELETE:/v1/credit-recurrences/{id}
+     * @secure
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    delete: (id: string, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/v1/credit-recurrences/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags auth-provider-controller
      * @name UpdateAuthProvider
      * @request PUT:/v1/auth/provider/{id}
@@ -4538,6 +4840,61 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags credit-recurrence-controller
+     * @name List
+     * @request GET:/v1/credit-recurrences
+     * @secure
+     * @response `200` `PageCreditRecurrenceResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    list: (
+      query: {
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageCreditRecurrenceResponseDTO, void>({
+        path: `/v1/credit-recurrences`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags credit-recurrence-controller
+     * @name Create
+     * @request POST:/v1/credit-recurrences
+     * @secure
+     * @response `201` `CreditRecurrenceResponseDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    create: (data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
+      this.request<CreditRecurrenceResponseDTO, void>({
+        path: `/v1/credit-recurrences`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags auth-controller
      * @name ValidateExternalToken
      * @request POST:/v1/auth/validate-external-token
@@ -4621,7 +4978,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags auth-provider-controller
-     * @name List
+     * @name List1
      * @request GET:/v1/auth/provider
      * @secure
      * @response `200` `(AuthProviderDTO)[]` OK
@@ -4632,7 +4989,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    list: (params: RequestParams = {}) =>
+    list1: (params: RequestParams = {}) =>
       this.request<AuthProviderDTO[], void>({
         path: `/v1/auth/provider`,
         method: "GET",
@@ -4644,7 +5001,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags auth-provider-controller
-     * @name Create
+     * @name Create1
      * @request POST:/v1/auth/provider
      * @secure
      * @response `201` `AuthProviderDTO` Created
@@ -4656,7 +5013,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    create: (data: AuthProviderDTO, params: RequestParams = {}) =>
+    create1: (data: AuthProviderDTO, params: RequestParams = {}) =>
       this.request<AuthProviderDTO, void>({
         path: `/v1/auth/provider`,
         method: "POST",
@@ -5229,6 +5586,52 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags credit-recurrence-controller
+     * @name Resume
+     * @request PATCH:/v1/credit-recurrences/{id}/resume
+     * @secure
+     * @response `200` `CreditRecurrenceResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    resume: (id: string, params: RequestParams = {}) =>
+      this.request<CreditRecurrenceResponseDTO, void>({
+        path: `/v1/credit-recurrences/${id}/resume`,
+        method: "PATCH",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags credit-recurrence-controller
+     * @name Pause
+     * @request PATCH:/v1/credit-recurrences/{id}/pause
+     * @secure
+     * @response `200` `CreditRecurrenceResponseDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    pause: (id: string, params: RequestParams = {}) =>
+      this.request<CreditRecurrenceResponseDTO, void>({
+        path: `/v1/credit-recurrences/${id}/pause`,
+        method: "PATCH",
+        secure: true,
         ...params,
       }),
 
@@ -5919,6 +6322,36 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
     /**
      * No description
      *
+     * @tags credit-recurrence-controller
+     * @name ListMembers
+     * @request GET:/v1/credit-recurrences/{id}/members
+     * @secure
+     * @response `200` `PageRecurrenceMemberDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    listMembers: (
+      id: string,
+      query: {
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageRecurrenceMemberDTO, void>({
+        path: `/v1/credit-recurrences/${id}/members`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags auth-provider-controller
      * @name GetPublicProviders
      * @request GET:/v1/auth/provider/public
@@ -6109,7 +6542,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credential-controller
-     * @name Delete
+     * @name Delete1
      * @request DELETE:/v1/user/me/credential/{id}
      * @secure
      * @response `200` `void` OK
@@ -6120,7 +6553,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete: (id: string, params: RequestParams = {}) =>
+    delete1: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/user/me/credential/${id}`,
         method: "DELETE",
