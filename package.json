@@ -1,19 +1,31 @@
 {
   "name": "@tklsn/strateegia-sdk",
   "version": "1.0.5",
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "The Koala Solution",
+  "license": "MIT",
+  "description": "SDK em TypeScript para a API do Strateegia",
+  "keywords": [
+    "strateegia",
+    "sdk",
+    "api-client",
+    "typescript",
+    "axios"
+  ],
+  "homepage": "https://github.com/tklsn/strateegia-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tklsn/strateegia-sdk.git"
+  },
+  "bugs": "https://github.com/tklsn/strateegia-sdk/issues",
   "packageManager": "pnpm@9.11.0+sha512.0a203ffaed5a3f63242cd064c8fb5892366c103e328079318f78062f24ea8c9d50bc6a47aa3567cabefd824d170e78fa2745ed1f16b132e16436146b7688f19b",
   "dependencies": {
-    "axios": "^1.7.7",
-    "jiti": "^1.21.6",
-    "lodash": "^4.17.21"
+    "axios": "^1.23.0",
+    "lodash": "^4.18.1"
   },
   "scripts": {
     "generate": "node generate.cjs",
     "build": "unbuild",
-    "test": "vitest",
+    "test": "vitest run",
     "release": "npm run build && changelogen --release && git push --follow-tags",
     "coverage": "vitest run --coverage"
   },
@@ -34,7 +46,7 @@
     "changelogen": "^0.5.7",
     "typescript": "^5.4.5",
     "unbuild": "^2.0.0",
-    "vitest": "^1.6.0"
+    "vitest": "^1.6.1"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/@tklsn"

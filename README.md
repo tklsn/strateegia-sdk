@@ -1,20 +1,35 @@
-# Documentação do SDK Strateegia
+# SDK Strateegia
 
-## Introdução
+SDK em TypeScript para a API do [Strateegia](https://app.strateegia.digital), com clientes tipados gerados a partir da especificação OpenAPI. Funciona com ESM e CommonJS.
 
-O SDK Strateegia é uma biblioteca que permite aos desenvolvedores interagir facilmente com a API do Strateegia em suas aplicações. Com este SDK, você pode integrar funcionalidades do Strateegia em seus projetos de forma rápida e eficiente.
+| Classe | URL base | Documentação da API |
+| --- | --- | --- |
+| `Users` | `https://api.strateegia.digital/users` | [Swagger](https://api.strateegia.digital/users/swagger-ui/index.html) |
+| `Projects` | `https://api.strateegia.digital/projects` | [Swagger](https://api.strateegia.digital/projects/swagger-ui/index.html) |
+| `Tools` | `https://api.strateegia.digital/tools` | [Swagger](https://api.strateegia.digital/tools/swagger-ui/index.html) |
+| `Templates` | `https://api.strateegia.digital/templates` | [Swagger](https://api.strateegia.digital/templates/swagger-ui/index.html) |
+| `Notifications` | `https://api.strateegia.digital/notifications` | [Swagger](https://api.strateegia.digital/notifications/swagger-ui/index.html) |
+| `Support` | `https://api.strateegia.digital/support` | [Swagger](https://api.strateegia.digital/support/swagger-ui/index.html) |
+| `Llm` | `https://api.strateegia.digital/llm` | [Swagger](https://api.strateegia.digital/llm/swagger-ui/index.html) |
 
 ## Instalação
 
-Para instalar o SDK Strateegia, use o seguinte comando:
+O pacote é publicado no GitHub Packages, que exige autenticação mesmo para pacotes públicos. Crie um [token clássico](https://github.com/settings/tokens) com o escopo `read:packages`, exporte-o como `GITHUB_TOKEN` e adicione ao `.npmrc` do seu projeto:
 
+```ini
+@tklsn:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
+
+Depois, instale:
+
+```bash
 npm install @tklsn/strateegia-sdk
 ```
 
 ## Inicialização
 
-O SDK exporta uma classe para cada serviço da API: `Users`, `Projects`, `Tools` e `Templates`. Os métodos ficam agrupados em `v1` e retornam a resposta do [axios](https://axios-http.com) (o conteúdo está em `data`).
+O SDK exporta uma classe para cada serviço da API. Os métodos ficam agrupados em `v1` e retornam a resposta do [axios](https://axios-http.com) (o conteúdo está em `data`).
 
 Primeiro, autentique-se com e-mail e senha:
 
@@ -92,6 +107,33 @@ const { data: map } = await projects.v1.getMapById(mapId);
 const { data: me } = await users.v1.getUserById();
 ```
 
+### Notificações
+
+```javascript
+import { Notifications } from "@tklsn/strateegia-sdk";
+
+const notifications = new Notifications(config);
+notifications.setSecurityData(access_token);
+
+const { data: page } = await notifications.v1.getFlowNotifications({
+  pageable: { page: 0, size: 20 },
+});
+```
+
+`Support` e `Llm` são inicializados da mesma forma.
+
+### Endpoints ainda sem método
+
+A API pode ter endpoints mais novos que o SDK. Consulte o Swagger do serviço e use `request`, que aproveita a mesma autenticação:
+
+```javascript
+const { data } = await projects.request({
+  path: "/v1/novo-endpoint",
+  method: "GET",
+  secure: true,
+});
+```
+
 ## Tratamento de Erros
 
 Respostas de erro lançam um `AxiosError`:
@@ -104,21 +146,23 @@ try {
 }
 ```
 
+Sem um token válido, a maioria dos serviços responde `403` ("Access Denied"), e não `401`; o `Llm` responde `401`. Se receber um desses erros, confira primeiro se chamou `setSecurityData` no cliente e se o `securityWorker` está configurado.
+
 ## Migração da versão 1.x
 
-Esta versão acompanha mudanças incompatíveis da API.
+A versão 2.0.0 acompanha mudanças incompatíveis da API. Elas já tinham saído por engano na 1.0.5, publicada como patch: se você usa a 1.0.5, nenhum método muda de nome ou de endpoint.
 
 **Campos em snake_case.** Os tipos de `Users`, `Tools` e `Templates` passaram de camelCase para snake_case (ex.: `accessToken` → `access_token`, `keepConnected` → `keep_connected`).
 
-**Métodos que mudaram de endpoint.** Atenção: em `Projects`, estes nomes continuam existindo, mas agora chamam outro recurso:
+**Métodos que mudaram de endpoint.** Atenção: estes nomes continuam existindo, mas agora chamam outro recurso, e alguns excluem dados.
 
-| Uso na 1.x | Substituir por | O nome antigo agora |
-| --- | --- | --- |
-| `create` (resumo GPT de questão) | `create1` | cria um status point |
-| `delete1` (resumo GPT de questão) | `delete3` | exclui um status point |
-| `deleteComment` (monitor point) | `deleteComment1` | exclui comentário de assistente |
-| `enableIncognitoMode` / `disableIncognitoMode` (essay point) | `enableIncognitoMode1` / `disableIncognitoMode1` | altera um status point |
-| `gpt.generate` | `gpt.generate2` | — |
+| Classe | Uso até a 1.0.4 | Substituir por | O nome antigo agora |
+| --- | --- | --- | --- |
+| `Projects` | `create` (resumo GPT de questão) | `create1` | cria um status point |
+| `Projects` | `delete1` (resumo GPT de questão) | `delete3` | exclui um status point |
+| `Projects` | `deleteComment` (monitor point) | `deleteComment1` | exclui comentário de assistente |
+| `Projects` | `enableIncognitoMode` / `disableIncognitoMode` (essay point) | `enableIncognitoMode1` / `disableIncognitoMode1` | altera um status point |
+| `Projects` | `gpt.generate` | `gpt.generate2` | — |
 
 **Métodos renomeados.**
 
@@ -135,22 +179,26 @@ Esta versão acompanha mudanças incompatíveis da API.
 
 ## Desenvolvimento
 
-O código em `src/{users,projects,tools,templates}` é gerado a partir da especificação OpenAPI da API; não o edite manualmente. Para atualizá-lo:
+O código em `src/*/index.ts` é gerado a partir da especificação OpenAPI da API; não o edite manualmente. Para atualizá-lo:
 
 ```
 pnpm generate
 pnpm build
-pnpm test --run
+pnpm test
 ```
 
-Para atualizar só um serviço, use `pnpm generate projects`.
+Para atualizar só um serviço, use `pnpm generate projects`. Rotas internas de serviços novos não entram no SDK, e o serviço de cobrança (`billing`) está desativado em `generate.cjs`.
 
-## Recursos Adicionais
+Os nomes dos métodos ficam registrados em `method-names.json`, para que uma nova geração nunca faça um método existente chamar outro endpoint.
 
-- [Documentação completa da API](https://api.strateegia.com/docs)
-- [Guia de Início Rápido](https://docs.strateegia.com/quickstart)
-- [Fórum da Comunidade](https://community.strateegia.com)
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e enviar mudanças.
 
 ## Suporte
 
-Se você encontrar problemas ou tiver dúvidas, por favor, abra uma issue em nosso [repositório GitHub](https://github.com/strateegia/sdk/issues) ou entre em contato com nosso suporte em support@strateegia.com.
+- **Problemas no SDK:** abra uma [issue](https://github.com/tklsn/strateegia-sdk/issues).
+- **Falhas de segurança:** siga o [SECURITY.md](SECURITY.md), sem abrir issue.
+- **Dúvidas sobre a plataforma ou a API:** fale com o suporte do Strateegia em support@strateegia.digital.
+
+## Licença
+
+[MIT](LICENSE)

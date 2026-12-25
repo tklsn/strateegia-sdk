@@ -6,6 +6,8 @@ on:
 
 jobs:
   ci:
+    # Forks não publicam o pacote.
+    if: github.repository == 'tklsn/strateegia-sdk'
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -13,13 +15,17 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # O changelogen precisa das tags e do histórico para calcular a versão.
+          fetch-depth: 0
       - run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: https://npm.pkg.github.com/
           scope: "@tklsn"
-      - run: npm install
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - run: git config --global user.email "${{ github.actor }}@users.noreply.github.com"
       - run: git config --global user.name "${{ github.actor }}"
       - run: npm run release
