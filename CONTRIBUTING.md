@@ -54,6 +54,16 @@ feat!: remove um método (mudança incompatível)
 2. Rode `pnpm test` e `pnpm build`.
 3. Abra o pull request explicando o que mudou e por quê, e avise se quebra a compatibilidade.
 
-Não altere a versão nem o `CHANGELOG.md`: todo merge no `main` publica uma nova versão automaticamente.
+Não altere a versão nem o `CHANGELOG.md`: isso acontece no release. O merge não publica nada.
 
 Ao contribuir, você concorda em licenciar sua contribuição sob a [licença MIT](LICENSE).
+
+## Publicar uma versão
+
+Só para quem administra o repositório. Para publicar o que já está no `main`:
+
+```bash
+pnpm release
+```
+
+O comando calcula a versão pelos commits, atualiza o `CHANGELOG.md` e envia o commit e a tag. A tag dispara o workflow que testa e publica no GitHub Packages.
