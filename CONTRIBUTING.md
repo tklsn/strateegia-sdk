@@ -66,4 +66,4 @@ Só para quem administra o repositório. Para publicar o que já está no `main`
 pnpm release
 ```
 
-O comando calcula a versão pelos commits, atualiza o `CHANGELOG.md` e envia o commit e a tag. A tag dispara o workflow que testa e publica no GitHub Packages.
+O comando calcula a versão pelos commits, atualiza o `CHANGELOG.md` e envia o commit e a tag. A tag dispara o workflow que testa, publica no GitHub Packages e cria a release, marcada como **Latest**.
