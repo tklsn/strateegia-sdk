@@ -1,8 +1,13 @@
-# Documentação do SDK Strateegia
+# SDK Strateegia
 
-## Introdução
+SDK em TypeScript para a API do [Strateegia](https://app.strateegia.digital), com clientes tipados gerados a partir da especificação OpenAPI. Funciona com ESM e CommonJS.
 
-O SDK Strateegia é uma biblioteca que permite aos desenvolvedores interagir facilmente com a API do Strateegia em suas aplicações. Com este SDK, você pode integrar funcionalidades do Strateegia em seus projetos de forma rápida e eficiente.
+| Classe | URL base | Documentação da API |
+| --- | --- | --- |
+| `Users` | `https://api.strateegia.digital/users` | [Swagger](https://api.strateegia.digital/users/swagger-ui/index.html) |
+| `Projects` | `https://api.strateegia.digital/projects` | [Swagger](https://api.strateegia.digital/projects/swagger-ui/index.html) |
+| `Tools` | `https://api.strateegia.digital/tools` | [Swagger](https://api.strateegia.digital/tools/swagger-ui/index.html) |
+| `Templates` | `https://api.strateegia.digital/templates` | [Swagger](https://api.strateegia.digital/templates/swagger-ui/index.html) |
 
 ## Instalação
 
@@ -21,7 +26,7 @@ npm install @tklsn/strateegia-sdk
 
 ## Inicialização
 
-O SDK exporta uma classe para cada serviço da API: `Users`, `Projects`, `Tools` e `Templates`. Os métodos ficam agrupados em `v1` e retornam a resposta do [axios](https://axios-http.com) (o conteúdo está em `data`).
+O SDK exporta uma classe para cada serviço da API. Os métodos ficam agrupados em `v1` e retornam a resposta do [axios](https://axios-http.com) (o conteúdo está em `data`).
 
 Primeiro, autentique-se com e-mail e senha:
 
@@ -99,6 +104,18 @@ const { data: map } = await projects.v1.getMapById(mapId);
 const { data: me } = await users.v1.getUserById();
 ```
 
+### Endpoints ainda sem método
+
+A API pode ter endpoints mais novos que o SDK. Consulte o Swagger do serviço e use `request`, que aproveita a mesma autenticação:
+
+```javascript
+const { data: types } = await projects.request({
+  path: "/v1/canvas/types",
+  method: "GET",
+  secure: true,
+});
+```
+
 ## Tratamento de Erros
 
 Respostas de erro lançam um `AxiosError`:
@@ -110,6 +127,8 @@ try {
   console.error("Erro ao obter projeto:", error.response?.status, error.message);
 }
 ```
+
+Sem um token válido, a API responde `403` ("Access Denied"), e não `401`. Se receber esse erro, confira primeiro se chamou `setSecurityData` no cliente e se o `securityWorker` está configurado.
 
 ## Migração da versão 1.x
 
@@ -153,10 +172,6 @@ pnpm test
 Para atualizar só um serviço, use `pnpm generate projects`.
 
 Veja o [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e enviar mudanças.
-
-## Recursos Adicionais
-
-A API do Strateegia tem documentação interativa (Swagger) por serviço: [Users](https://api.strateegia.digital/users/swagger-ui/index.html), [Projects](https://api.strateegia.digital/projects/swagger-ui/index.html), [Tools](https://api.strateegia.digital/tools/swagger-ui/index.html) e [Templates](https://api.strateegia.digital/templates/swagger-ui/index.html).
 
 ## Suporte
 
