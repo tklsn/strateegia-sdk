@@ -1251,6 +1251,36 @@ export interface CreateCheckpointDTO {
   visible: boolean;
 }
 
+export interface OpenDirectConversationDTO {
+  /** @minLength 1 */
+  user_id: string;
+}
+
+export interface DirectConversationDTO {
+  id: string;
+  type: "DIRECT" | "GROUP";
+  journey_id?: string;
+  participant?: DirectParticipantDTO;
+  last_message?: DirectLastMessageDTO;
+  /** @format int32 */
+  unread_count: number;
+}
+
+export interface DirectLastMessageDTO {
+  id: string;
+  sender_id: string;
+  text: string;
+  /** @format date-time */
+  created_at: string;
+}
+
+export interface DirectParticipantDTO {
+  id: string;
+  name: string;
+  username: string;
+  avatar_url?: string;
+}
+
 export interface CreateJourneyChatDTO {
   title: string;
   journey_id: string;
@@ -1409,6 +1439,22 @@ export interface CreateDivergencePointMaterialDTO {
 export interface DivergencePointMaterialResponseDTO {
   theme_introduction: string;
   questions: string[];
+}
+
+export interface SendDirectMessageDTO {
+  text?: string;
+  journey_id?: string;
+}
+
+export interface DirectMessageDTO {
+  id: string;
+  conversation_id: string;
+  journey_id?: string;
+  sender_id: string;
+  recipient_id?: string;
+  text: string;
+  /** @format date-time */
+  created_at: string;
 }
 
 export interface CommitteeAssistantDTO {
@@ -1886,11 +1932,11 @@ export interface PageWritingStylesResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -1898,11 +1944,11 @@ export interface PageableObject {
   /** @format int64 */
   offset?: number;
   sort?: SortObject;
+  paged?: boolean;
   /** @format int32 */
   page_number?: number;
   /** @format int32 */
   page_size?: number;
-  paged?: boolean;
   unpaged?: boolean;
 }
 
@@ -1923,11 +1969,11 @@ export interface PageWriterPromptResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -1948,11 +1994,11 @@ export interface PageWriterAnalysisResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -1989,11 +2035,11 @@ export interface PageStatusPointResponseEntryDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2018,11 +2064,11 @@ export interface PageIdentifiedStatusPointResponseEntryDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2037,11 +2083,11 @@ export interface PageQuestionCommentResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2059,6 +2105,16 @@ export interface ProjectVO {
 export interface ProjectsGroupedByLabVO {
   lab: LabVO;
   projects: ProjectVO[];
+}
+
+export interface PointSearchResultDTO {
+  point_id: string;
+  point_type: "DIVERGENCE" | "ESSAY" | "CONVERSATION" | "CONVERGENCE" | "NOTICE" | "MONITOR" | "STATUS";
+  map_id: string;
+  map_title: string;
+  title?: string;
+  color?: string;
+  visible: boolean;
 }
 
 export interface AuthorScoreDTO {
@@ -2125,11 +2181,11 @@ export interface PageProjectMemberTag {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2276,11 +2332,11 @@ export interface PageAssistantResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2307,11 +2363,11 @@ export interface PageProjectSummaryDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2366,11 +2422,11 @@ export interface PageProjectExploreDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2461,11 +2517,11 @@ export interface PageDivergencePointResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2500,11 +2556,11 @@ export interface PageLabStatisticsVO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2519,11 +2575,11 @@ export interface PageProjectViewVO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2562,12 +2618,36 @@ export interface PageLabRolesCountDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
+}
+
+export interface PageDirectConversationDTO {
+  /** @format int32 */
+  total_pages?: number;
+  /** @format int64 */
+  total_elements?: number;
+  /** @format int32 */
+  size?: number;
+  content?: DirectConversationDTO[];
+  /** @format int32 */
+  number?: number;
+  sort?: SortObject;
+  first?: boolean;
+  last?: boolean;
+  /** @format int32 */
+  number_of_elements?: number;
+  pageable?: PageableObject;
+  empty?: boolean;
+}
+
+export interface UnreadCountDTO {
+  /** @format int32 */
+  count: number;
 }
 
 export interface JourneySummaryDTO {
@@ -2661,11 +2741,11 @@ export interface PageJourneySummaryDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2687,11 +2767,11 @@ export interface PageChatMessageDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2840,11 +2920,11 @@ export interface PageGPTQuestionSummaryResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2922,6 +3002,11 @@ export interface DivergencePointCommentContributionResponseDTO {
   has_contributed: boolean;
 }
 
+export interface DirectMessagePageDTO {
+  content: DirectMessageDTO[];
+  has_more: boolean;
+}
+
 export interface PageCriteriaResponseDTO {
   /** @format int32 */
   total_pages?: number;
@@ -2933,11 +3018,11 @@ export interface PageCriteriaResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -2982,11 +3067,11 @@ export interface PageCommitteeSummaryDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -3001,12 +3086,24 @@ export interface PageCheckpointCommentResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
+}
+
+export interface CanvasFieldDTO {
+  key: string;
+  label: string;
+  hint: string;
+}
+
+export interface CanvasTypeDTO {
+  canvas_type: string;
+  label: string;
+  fields: CanvasFieldDTO[];
 }
 
 export interface PageCanvasResponseDTO {
@@ -3020,11 +3117,11 @@ export interface PageCanvasResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -3039,11 +3136,11 @@ export interface PageBehavioralProfileResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -3058,11 +3155,11 @@ export interface PageAssistantCommentResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -3077,11 +3174,11 @@ export interface PageAppletResponseDTO {
   /** @format int32 */
   number?: number;
   sort?: SortObject;
-  pageable?: PageableObject;
   first?: boolean;
   last?: boolean;
   /** @format int32 */
   number_of_elements?: number;
+  pageable?: PageableObject;
   empty?: boolean;
 }
 
@@ -5118,6 +5215,57 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags direct-message-controller
+   * @name List
+   * @request GET:/v1/journey/{journeyId}/direct-conversations
+   * @secure
+   * @response `200` `PageDirectConversationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace List {
+    export type RequestParams = {
+      journeyId: string;
+    };
+    export type RequestQuery = {
+      pageable: Pageable;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PageDirectConversationDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name OpenDirectMessage
+   * @request POST:/v1/journey/{journeyId}/direct-conversations
+   * @secure
+   * @response `200` `DirectConversationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace OpenDirectMessage {
+    export type RequestParams = {
+      journeyId: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = OpenDirectConversationDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectConversationDTO;
+  }
+
+  /**
+   * No description
    * @tags journey-chat-controller
    * @name CreateOrGetJourneyChat
    * @request POST:/v1/journey-chat
@@ -5725,6 +5873,86 @@ export namespace V1 {
     export type RequestBody = CreateDivergencePointMaterialDTO;
     export type RequestHeaders = {};
     export type ResponseBody = DivergencePointMaterialResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name MarkRead
+   * @request POST:/v1/direct-conversations/{id}/read
+   * @secure
+   * @response `200` `DirectConversationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace MarkRead {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectConversationDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name Messages
+   * @request GET:/v1/direct-conversations/{id}/messages
+   * @secure
+   * @response `200` `DirectMessagePageDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Messages {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {
+      before?: string;
+      /**
+       * @format int32
+       * @default 30
+       */
+      size?: number;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectMessagePageDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name Send
+   * @request POST:/v1/direct-conversations/{id}/messages
+   * @secure
+   * @response `201` `DirectMessageDTO` Created
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `422` `void` server cannot process this request
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Send {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = SendDirectMessageDTO;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectMessageDTO;
   }
 
   /**
@@ -8741,6 +8969,32 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags map-controller
+   * @name SearchPoints
+   * @request GET:/v1/project/{projectId}/point/search
+   * @secure
+   * @response `200` `(PointSearchResultDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace SearchPoints {
+    export type RequestParams = {
+      projectId: string;
+    };
+    export type RequestQuery = {
+      query: string;
+    };
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = PointSearchResultDTO[];
+  }
+
+  /**
+   * No description
    * @tags project-controller
    * @name ListOfTheMostInfluentialUsers
    * @request GET:/v1/project/{projectId}/influential-users
@@ -9518,6 +9772,54 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags direct-message-controller
+   * @name Group
+   * @request GET:/v1/journey/{journeyId}/group-conversation
+   * @secure
+   * @response `200` `DirectConversationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace Group {
+    export type RequestParams = {
+      journeyId: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectConversationDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name UnreadCount
+   * @request GET:/v1/journey/{journeyId}/direct-conversations/unread-count
+   * @secure
+   * @response `200` `UnreadCountDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace UnreadCount {
+    export type RequestParams = {
+      journeyId: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = UnreadCountDTO;
+  }
+
+  /**
+   * No description
    * @tags journey-summary-controller
    * @name FindAll
    * @request GET:/v1/journey/summary
@@ -10125,6 +10427,78 @@ export namespace V1 {
 
   /**
    * No description
+   * @tags direct-message-controller
+   * @name GetMessage
+   * @request GET:/v1/direct-messages/{id}
+   * @secure
+   * @response `200` `DirectMessageDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetMessage {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectMessageDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name GetDirectMessage
+   * @request GET:/v1/direct-conversations/{id}
+   * @secure
+   * @response `200` `DirectConversationDTO` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace GetDirectMessage {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = DirectConversationDTO;
+  }
+
+  /**
+   * No description
+   * @tags direct-message-controller
+   * @name DeleteDirectMessage
+   * @request DELETE:/v1/direct-conversations/{id}
+   * @secure
+   * @response `204` `void` No Content
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace DeleteDirectMessage {
+    export type RequestParams = {
+      id: string;
+    };
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = void;
+  }
+
+  /**
+   * No description
    * @tags criteria-controller
    * @name GetSubjectiveQuestionCriteria
    * @request GET:/v1/criteria/default/subjective-question
@@ -10390,6 +10764,28 @@ export namespace V1 {
     export type RequestBody = never;
     export type RequestHeaders = {};
     export type ResponseBody = CanvasResponseDTO;
+  }
+
+  /**
+   * No description
+   * @tags canvas-controller
+   * @name ListTypes
+   * @request GET:/v1/canvas/types
+   * @secure
+   * @response `200` `(CanvasTypeDTO)[]` OK
+   * @response `400` `void` bad request
+   * @response `401` `void` user not authenticated
+   * @response `403` `void` user not authorized to access this resource
+   * @response `409` `void` Conflict
+   * @response `429` `void` api rate limit exceeded
+   * @response `500` `void` Internal Server Error
+   */
+  export namespace ListTypes {
+    export type RequestParams = {};
+    export type RequestQuery = {};
+    export type RequestBody = never;
+    export type RequestHeaders = {};
+    export type ResponseBody = CanvasTypeDTO[];
   }
 
   /**
@@ -13108,6 +13504,62 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     /**
      * No description
      *
+     * @tags direct-message-controller
+     * @name List
+     * @request GET:/v1/journey/{journeyId}/direct-conversations
+     * @secure
+     * @response `200` `PageDirectConversationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    list: (
+      journeyId: string,
+      query: {
+        pageable: Pageable;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PageDirectConversationDTO, void>({
+        path: `/v1/journey/${journeyId}/direct-conversations`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name OpenDirectMessage
+     * @request POST:/v1/journey/{journeyId}/direct-conversations
+     * @secure
+     * @response `200` `DirectConversationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    openDirectMessage: (journeyId: string, data: OpenDirectConversationDTO, params: RequestParams = {}) =>
+      this.request<DirectConversationDTO, void>({
+        path: `/v1/journey/${journeyId}/direct-conversations`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags journey-chat-controller
      * @name CreateOrGetJourneyChat
      * @request POST:/v1/journey-chat
@@ -13776,6 +14228,90 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     generateDivergencePointMaterial: (data: CreateDivergencePointMaterialDTO, params: RequestParams = {}) =>
       this.request<DivergencePointMaterialResponseDTO, void>({
         path: `/v1/divergence-point/material`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name MarkRead
+     * @request POST:/v1/direct-conversations/{id}/read
+     * @secure
+     * @response `200` `DirectConversationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    markRead: (id: string, params: RequestParams = {}) =>
+      this.request<DirectConversationDTO, void>({
+        path: `/v1/direct-conversations/${id}/read`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name Messages
+     * @request GET:/v1/direct-conversations/{id}/messages
+     * @secure
+     * @response `200` `DirectMessagePageDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    messages: (
+      id: string,
+      query?: {
+        before?: string;
+        /**
+         * @format int32
+         * @default 30
+         */
+        size?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<DirectMessagePageDTO, void>({
+        path: `/v1/direct-conversations/${id}/messages`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name Send
+     * @request POST:/v1/direct-conversations/{id}/messages
+     * @secure
+     * @response `201` `DirectMessageDTO` Created
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `422` `void` server cannot process this request
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    send: (id: string, data: SendDirectMessageDTO, params: RequestParams = {}) =>
+      this.request<DirectMessageDTO, void>({
+        path: `/v1/direct-conversations/${id}/messages`,
         method: "POST",
         body: data,
         secure: true,
@@ -16887,6 +17423,36 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     /**
      * No description
      *
+     * @tags map-controller
+     * @name SearchPoints
+     * @request GET:/v1/project/{projectId}/point/search
+     * @secure
+     * @response `200` `(PointSearchResultDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    searchPoints: (
+      projectId: string,
+      query: {
+        query: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<PointSearchResultDTO[], void>({
+        path: `/v1/project/${projectId}/point/search`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags project-controller
      * @name ListOfTheMostInfluentialUsers
      * @request GET:/v1/project/{projectId}/influential-users
@@ -17707,6 +18273,52 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     /**
      * No description
      *
+     * @tags direct-message-controller
+     * @name Group
+     * @request GET:/v1/journey/{journeyId}/group-conversation
+     * @secure
+     * @response `200` `DirectConversationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    group: (journeyId: string, params: RequestParams = {}) =>
+      this.request<DirectConversationDTO, void>({
+        path: `/v1/journey/${journeyId}/group-conversation`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name UnreadCount
+     * @request GET:/v1/journey/{journeyId}/direct-conversations/unread-count
+     * @secure
+     * @response `200` `UnreadCountDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    unreadCount: (journeyId: string, params: RequestParams = {}) =>
+      this.request<UnreadCountDTO, void>({
+        path: `/v1/journey/${journeyId}/direct-conversations/unread-count`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags journey-summary-controller
      * @name FindAll
      * @request GET:/v1/journey/summary
@@ -18329,6 +18941,75 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     /**
      * No description
      *
+     * @tags direct-message-controller
+     * @name GetMessage
+     * @request GET:/v1/direct-messages/{id}
+     * @secure
+     * @response `200` `DirectMessageDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getMessage: (id: string, params: RequestParams = {}) =>
+      this.request<DirectMessageDTO, void>({
+        path: `/v1/direct-messages/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name GetDirectMessage
+     * @request GET:/v1/direct-conversations/{id}
+     * @secure
+     * @response `200` `DirectConversationDTO` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    getDirectMessage: (id: string, params: RequestParams = {}) =>
+      this.request<DirectConversationDTO, void>({
+        path: `/v1/direct-conversations/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags direct-message-controller
+     * @name DeleteDirectMessage
+     * @request DELETE:/v1/direct-conversations/{id}
+     * @secure
+     * @response `204` `void` No Content
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    deleteDirectMessage: (id: string, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/v1/direct-conversations/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @tags criteria-controller
      * @name GetSubjectiveQuestionCriteria
      * @request GET:/v1/criteria/default/subjective-question
@@ -18607,6 +19288,29 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
     getById5: (id: string, params: RequestParams = {}) =>
       this.request<CanvasResponseDTO, void>({
         path: `/v1/canvas/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags canvas-controller
+     * @name ListTypes
+     * @request GET:/v1/canvas/types
+     * @secure
+     * @response `200` `(CanvasTypeDTO)[]` OK
+     * @response `400` `void` bad request
+     * @response `401` `void` user not authenticated
+     * @response `403` `void` user not authorized to access this resource
+     * @response `409` `void` Conflict
+     * @response `429` `void` api rate limit exceeded
+     * @response `500` `void` Internal Server Error
+     */
+    listTypes: (params: RequestParams = {}) =>
+      this.request<CanvasTypeDTO[], void>({
+        path: `/v1/canvas/types`,
         method: "GET",
         secure: true,
         ...params,

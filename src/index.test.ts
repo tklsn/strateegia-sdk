@@ -1,5 +1,5 @@
 import type { AxiosRequestConfig } from "axios";
-import { Projects, Templates, Tools, Users } from "./index";
+import { Llm, Notifications, Projects, Support, Templates, Tools, Users } from "./index";
 
 const setup = (Client: any) => {
   const requests: AxiosRequestConfig[] = [];
@@ -20,6 +20,9 @@ describe("clients", () => {
     ["projects", Projects],
     ["tools", Tools],
     ["templates", Templates],
+    ["notifications", Notifications],
+    ["support", Support],
+    ["llm", Llm],
   ])("%s points at its own service", (name, Client) => {
     const { client } = setup(Client);
     expect(client.instance.defaults.baseURL).toBe(`https://api.strateegia.digital/${name}`);

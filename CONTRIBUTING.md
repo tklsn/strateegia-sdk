@@ -23,7 +23,7 @@ Os testes usam respostas simuladas: não precisam de credenciais nem acessam a A
 
 ## Código gerado
 
-Os arquivos `src/{users,projects,tools,templates}/index.ts` são gerados a partir da especificação OpenAPI pública da API. **Não os edite manualmente**, porque a próxima geração apaga a mudança. Para atualizá-los:
+Os arquivos `src/*/index.ts` são gerados a partir da especificação OpenAPI pública da API. **Não os edite manualmente**, porque a próxima geração apaga a mudança. Para atualizá-los:
 
 ```bash
 pnpm generate            # todos os serviços
@@ -32,7 +32,11 @@ pnpm generate projects   # só um serviço
 
 Para mudar o formato do código gerado, altere `generate.cjs`. Erros na própria especificação precisam ser corrigidos na API.
 
-O gerador numera métodos com nomes repetidos (`create`, `create1`…), e essa numeração pode mudar de uma geração para outra. Ao regenerar, confira no diff se algum método existente passou a chamar outro endpoint; isso é uma mudança incompatível.
+### Nomes dos métodos
+
+O `method-names.json` registra o nome do método de cada endpoint, e o gerador o atualiza sozinho. **Não altere nem apague um nome já publicado**: isso quebra quem usa o SDK. Nomes de endpoints removidos também ficam no arquivo, para não serem reaproveitados.
+
+Endpoints novos recebem o nome da especificação ou, se ele já estiver em uso, o nome seguido do recurso (`delete` → `deleteCreditRecurrence`). Se um nome novo não ficar claro, edite-o no arquivo antes de publicar e gere de novo.
 
 ## Commits
 
