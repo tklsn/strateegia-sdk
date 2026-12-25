@@ -241,7 +241,7 @@ export namespace V1 {
   /**
    * No description
    * @tags prompt-queue-rest-controller
-   * @name EnqueuePrompt1
+   * @name EnqueuePrompt
    * @request POST:/v1/queue/enqueue/prompt
    * @secure
    * @response `200` `PromptEnqueueResponse` OK
@@ -257,7 +257,7 @@ export namespace V1 {
    * @response `500` `Record<string,any>` Internal Server Error
    * @response `504` `Record<string,any>` Gateway Timeout
    */
-  export namespace EnqueuePrompt1 {
+  export namespace EnqueuePrompt {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = PromptEnqueueRequest;
@@ -268,7 +268,7 @@ export namespace V1 {
   /**
    * No description
    * @tags prompt-queue-rest-controller
-   * @name EnqueueModelPrompt1
+   * @name EnqueueModelPrompt
    * @request POST:/v1/queue/enqueue/model-prompt
    * @secure
    * @response `200` `PromptEnqueueResponse` OK
@@ -284,7 +284,7 @@ export namespace V1 {
    * @response `500` `Record<string,any>` Internal Server Error
    * @response `504` `Record<string,any>` Gateway Timeout
    */
-  export namespace EnqueueModelPrompt1 {
+  export namespace EnqueueModelPrompt {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = PromptModelEnqueueRequest;
@@ -768,7 +768,7 @@ export class Llm<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags prompt-queue-rest-controller
-     * @name EnqueuePrompt1
+     * @name EnqueuePrompt
      * @request POST:/v1/queue/enqueue/prompt
      * @secure
      * @response `200` `PromptEnqueueResponse` OK
@@ -784,7 +784,7 @@ export class Llm<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `500` `Record<string,any>` Internal Server Error
      * @response `504` `Record<string,any>` Gateway Timeout
      */
-    enqueuePrompt1: (data: PromptEnqueueRequest, params: RequestParams = {}) =>
+    enqueuePrompt: (data: PromptEnqueueRequest, params: RequestParams = {}) =>
       this.request<PromptEnqueueResponse, Record<string, any> | void>({
         path: `/v1/queue/enqueue/prompt`,
         method: "POST",
@@ -798,7 +798,7 @@ export class Llm<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags prompt-queue-rest-controller
-     * @name EnqueueModelPrompt1
+     * @name EnqueueModelPrompt
      * @request POST:/v1/queue/enqueue/model-prompt
      * @secure
      * @response `200` `PromptEnqueueResponse` OK
@@ -814,7 +814,7 @@ export class Llm<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `500` `Record<string,any>` Internal Server Error
      * @response `504` `Record<string,any>` Gateway Timeout
      */
-    enqueueModelPrompt1: (data: PromptModelEnqueueRequest, params: RequestParams = {}) =>
+    enqueueModelPrompt: (data: PromptModelEnqueueRequest, params: RequestParams = {}) =>
       this.request<PromptEnqueueResponse, Record<string, any> | void>({
         path: `/v1/queue/enqueue/model-prompt`,
         method: "POST",

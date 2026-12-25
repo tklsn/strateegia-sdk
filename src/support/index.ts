@@ -726,7 +726,7 @@ export namespace V1 {
   /**
    * No description
    * @tags Demands
-   * @name Open
+   * @name OpenDemand
    * @summary Open a demand of a demand type the caller's role lists
    * @request POST:/v1/lab/{whitelabelLabId}/demands
    * @secure
@@ -737,7 +737,7 @@ export namespace V1 {
    * @response `500` `void` Internal Server Error
    * @response `503` `void` a downstream service is not available
    */
-  export namespace Open {
+  export namespace OpenDemand {
     export type RequestParams = {
       /** @pattern ^[a-f0-9]{24}$ */
       whitelabelLabId: string;
@@ -1006,7 +1006,7 @@ export namespace Media {
   /**
    * No description
    * @tags Media
-   * @name Open1
+   * @name OpenFile
    * @summary Redirect to a temporary link to the image (variant=original or thumb), usable in <img src>
    * @request GET:/media/v1/files/{mediaId}
    * @secure
@@ -1017,7 +1017,7 @@ export namespace Media {
    * @response `500` `void` Internal Server Error
    * @response `503` `void` a downstream service is not available
    */
-  export namespace Open1 {
+  export namespace OpenFile {
     export type RequestParams = {
       mediaId: string;
     };
@@ -1391,7 +1391,7 @@ export class Support<SecurityDataType extends unknown> extends HttpClient<Securi
      * No description
      *
      * @tags Demands
-     * @name Open
+     * @name OpenDemand
      * @summary Open a demand of a demand type the caller's role lists
      * @request POST:/v1/lab/{whitelabelLabId}/demands
      * @secure
@@ -1402,7 +1402,7 @@ export class Support<SecurityDataType extends unknown> extends HttpClient<Securi
      * @response `500` `void` Internal Server Error
      * @response `503` `void` a downstream service is not available
      */
-    open: (whitelabelLabId: string, data: OpenDemandRequestDTO, params: RequestParams = {}) =>
+    openDemand: (whitelabelLabId: string, data: OpenDemandRequestDTO, params: RequestParams = {}) =>
       this.request<DemandResponseDTO, void>({
         path: `/v1/lab/${whitelabelLabId}/demands`,
         method: "POST",
@@ -1673,7 +1673,7 @@ export class Support<SecurityDataType extends unknown> extends HttpClient<Securi
      * No description
      *
      * @tags Media
-     * @name Open1
+     * @name OpenFile
      * @summary Redirect to a temporary link to the image (variant=original or thumb), usable in <img src>
      * @request GET:/media/v1/files/{mediaId}
      * @secure
@@ -1684,7 +1684,7 @@ export class Support<SecurityDataType extends unknown> extends HttpClient<Securi
      * @response `500` `void` Internal Server Error
      * @response `503` `void` a downstream service is not available
      */
-    open1: (
+    openFile: (
       mediaId: string,
       query?: {
         /** @default "original" */

@@ -4,6 +4,7 @@ const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { assignNames, checkNames } = require("./method-names.cjs");
 
 const apis = {
   users: "Users",
@@ -48,7 +49,10 @@ function useQuerySerializer(source) {
   }, source);
 }
 
+const namesFile = path.join(__dirname, "method-names.json");
+
 function main() {
+  const names = JSON.parse(fs.readFileSync(namesFile, "utf8"));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "strateegia-sdk-"));
   try {
     const sources = {};
@@ -67,8 +71,9 @@ function main() {
           console.log(`Skipping ${module}${route}`);
           delete paths[route];
         }
-        fs.writeFileSync(spec, JSON.stringify(document));
       }
+      names[module] = assignNames(paths, names[module]);
+      fs.writeFileSync(spec, JSON.stringify(document));
 
       execFileSync(
         "npx",
@@ -84,6 +89,7 @@ function main() {
         { stdio: "inherit" },
       );
       sources[module] = useQuerySerializer(fs.readFileSync(path.join(tmp, module, "index.ts"), "utf8"));
+      checkNames(sources[module], paths, names[module]);
     }
 
     for (const module of modules) {
@@ -92,6 +98,7 @@ function main() {
       fs.writeFileSync(target, sources[module]);
       console.log(`Updated ${path.relative(__dirname, target)}`);
     }
+    fs.writeFileSync(namesFile, `${JSON.stringify(names, null, 2)}\n`);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

@@ -663,9 +663,9 @@ export interface PageableObject {
   unpaged?: boolean;
   paged?: boolean;
   /** @format int32 */
-  page_number?: number;
-  /** @format int32 */
   page_size?: number;
+  /** @format int32 */
+  page_number?: number;
 }
 
 export interface SortObject {
@@ -1431,7 +1431,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credit-recurrence-controller
-   * @name Update1
+   * @name UpdateCreditRecurrence
    * @request PUT:/v1/credit-recurrences/{id}
    * @secure
    * @response `200` `CreditRecurrenceResponseDTO` OK
@@ -1443,7 +1443,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Update1 {
+  export namespace UpdateCreditRecurrence {
     export type RequestParams = {
       id: string;
     };
@@ -1456,7 +1456,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credit-recurrence-controller
-   * @name Delete
+   * @name DeleteCreditRecurrence
    * @request DELETE:/v1/credit-recurrences/{id}
    * @secure
    * @response `204` `void` No Content
@@ -1467,7 +1467,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete {
+  export namespace DeleteCreditRecurrence {
     export type RequestParams = {
       id: string;
     };
@@ -2028,7 +2028,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credit-recurrence-controller
-   * @name List
+   * @name ListCreditRecurrences
    * @request GET:/v1/credit-recurrences
    * @secure
    * @response `200` `PageCreditRecurrenceResponseDTO` OK
@@ -2039,7 +2039,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace List {
+  export namespace ListCreditRecurrences {
     export type RequestParams = {};
     export type RequestQuery = {
       pageable: Pageable;
@@ -2052,7 +2052,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credit-recurrence-controller
-   * @name Create
+   * @name CreateCreditRecurrence
    * @request POST:/v1/credit-recurrences
    * @secure
    * @response `201` `CreditRecurrenceResponseDTO` Created
@@ -2064,7 +2064,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Create {
+  export namespace CreateCreditRecurrence {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = CreditRecurrenceRequestDTO;
@@ -2146,7 +2146,7 @@ export namespace V1 {
   /**
    * No description
    * @tags auth-provider-controller
-   * @name List1
+   * @name List
    * @request GET:/v1/auth/provider
    * @secure
    * @response `200` `(AuthProviderDTO)[]` OK
@@ -2157,7 +2157,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace List1 {
+  export namespace List {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = never;
@@ -2168,7 +2168,7 @@ export namespace V1 {
   /**
    * No description
    * @tags auth-provider-controller
-   * @name Create1
+   * @name Create
    * @request POST:/v1/auth/provider
    * @secure
    * @response `201` `AuthProviderDTO` Created
@@ -2180,7 +2180,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Create1 {
+  export namespace Create {
     export type RequestParams = {};
     export type RequestQuery = {};
     export type RequestBody = AuthProviderDTO;
@@ -3565,7 +3565,7 @@ export namespace V1 {
   /**
    * No description
    * @tags credential-controller
-   * @name Delete1
+   * @name Delete
    * @request DELETE:/v1/user/me/credential/{id}
    * @secure
    * @response `200` `void` OK
@@ -3576,7 +3576,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete1 {
+  export namespace Delete {
     export type RequestParams = {
       id: string;
     };
@@ -4192,7 +4192,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credit-recurrence-controller
-     * @name Update1
+     * @name UpdateCreditRecurrence
      * @request PUT:/v1/credit-recurrences/{id}
      * @secure
      * @response `200` `CreditRecurrenceResponseDTO` OK
@@ -4204,7 +4204,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    update1: (id: string, data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
+    updateCreditRecurrence: (id: string, data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
       this.request<CreditRecurrenceResponseDTO, void>({
         path: `/v1/credit-recurrences/${id}`,
         method: "PUT",
@@ -4218,7 +4218,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credit-recurrence-controller
-     * @name Delete
+     * @name DeleteCreditRecurrence
      * @request DELETE:/v1/credit-recurrences/{id}
      * @secure
      * @response `204` `void` No Content
@@ -4229,7 +4229,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete: (id: string, params: RequestParams = {}) =>
+    deleteCreditRecurrence: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/credit-recurrences/${id}`,
         method: "DELETE",
@@ -4841,7 +4841,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credit-recurrence-controller
-     * @name List
+     * @name ListCreditRecurrences
      * @request GET:/v1/credit-recurrences
      * @secure
      * @response `200` `PageCreditRecurrenceResponseDTO` OK
@@ -4852,7 +4852,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    list: (
+    listCreditRecurrences: (
       query: {
         pageable: Pageable;
       },
@@ -4870,7 +4870,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credit-recurrence-controller
-     * @name Create
+     * @name CreateCreditRecurrence
      * @request POST:/v1/credit-recurrences
      * @secure
      * @response `201` `CreditRecurrenceResponseDTO` Created
@@ -4882,7 +4882,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    create: (data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
+    createCreditRecurrence: (data: CreditRecurrenceRequestDTO, params: RequestParams = {}) =>
       this.request<CreditRecurrenceResponseDTO, void>({
         path: `/v1/credit-recurrences`,
         method: "POST",
@@ -4978,7 +4978,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags auth-provider-controller
-     * @name List1
+     * @name List
      * @request GET:/v1/auth/provider
      * @secure
      * @response `200` `(AuthProviderDTO)[]` OK
@@ -4989,7 +4989,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    list1: (params: RequestParams = {}) =>
+    list: (params: RequestParams = {}) =>
       this.request<AuthProviderDTO[], void>({
         path: `/v1/auth/provider`,
         method: "GET",
@@ -5001,7 +5001,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags auth-provider-controller
-     * @name Create1
+     * @name Create
      * @request POST:/v1/auth/provider
      * @secure
      * @response `201` `AuthProviderDTO` Created
@@ -5013,7 +5013,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    create1: (data: AuthProviderDTO, params: RequestParams = {}) =>
+    create: (data: AuthProviderDTO, params: RequestParams = {}) =>
       this.request<AuthProviderDTO, void>({
         path: `/v1/auth/provider`,
         method: "POST",
@@ -6542,7 +6542,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * No description
      *
      * @tags credential-controller
-     * @name Delete1
+     * @name Delete
      * @request DELETE:/v1/user/me/credential/{id}
      * @secure
      * @response `200` `void` OK
@@ -6553,7 +6553,7 @@ export class Users<SecurityDataType extends unknown> extends HttpClient<Security
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete1: (id: string, params: RequestParams = {}) =>
+    delete: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/user/me/credential/${id}`,
         method: "DELETE",

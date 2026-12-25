@@ -5242,7 +5242,7 @@ export namespace V1 {
   /**
    * No description
    * @tags direct-message-controller
-   * @name Open
+   * @name OpenDirectMessage
    * @request POST:/v1/journey/{journeyId}/direct-conversations
    * @secure
    * @response `200` `DirectConversationDTO` OK
@@ -5254,7 +5254,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Open {
+  export namespace OpenDirectMessage {
     export type RequestParams = {
       journeyId: string;
     };
@@ -6450,7 +6450,7 @@ export namespace V1 {
   /**
    * No description
    * @tags status-point-controller
-   * @name Open1
+   * @name Open
    * @request PATCH:/v1/status-point/{id}/open
    * @secure
    * @response `200` `StatusPointResponseDTO` OK
@@ -6461,7 +6461,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Open1 {
+  export namespace Open {
     export type RequestParams = {
       id: string;
     };
@@ -10452,7 +10452,7 @@ export namespace V1 {
   /**
    * No description
    * @tags direct-message-controller
-   * @name Get1
+   * @name GetDirectMessage
    * @request GET:/v1/direct-conversations/{id}
    * @secure
    * @response `200` `DirectConversationDTO` OK
@@ -10463,7 +10463,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Get1 {
+  export namespace GetDirectMessage {
     export type RequestParams = {
       id: string;
     };
@@ -10476,7 +10476,7 @@ export namespace V1 {
   /**
    * No description
    * @tags direct-message-controller
-   * @name Delete2
+   * @name DeleteDirectMessage
    * @request DELETE:/v1/direct-conversations/{id}
    * @secure
    * @response `204` `void` No Content
@@ -10487,7 +10487,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete2 {
+  export namespace DeleteDirectMessage {
     export type RequestParams = {
       id: string;
     };
@@ -10596,7 +10596,7 @@ export namespace V1 {
   /**
    * No description
    * @tags committee-controller
-   * @name Delete3
+   * @name Delete2
    * @request DELETE:/v1/committee/result/{id}
    * @secure
    * @response `204` `void` No Content
@@ -10607,7 +10607,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete3 {
+  export namespace Delete2 {
     export type RequestParams = {
       id: string;
     };
@@ -11012,7 +11012,7 @@ export namespace V1 {
   /**
    * No description
    * @tags gpt-question-summary-controller
-   * @name Delete4
+   * @name Delete3
    * @request DELETE:/v1/question/gptsummary/{questionSummaryId}
    * @secure
    * @response `204` `void` No Content
@@ -11023,7 +11023,7 @@ export namespace V1 {
    * @response `429` `void` api rate limit exceeded
    * @response `500` `void` Internal Server Error
    */
-  export namespace Delete4 {
+  export namespace Delete3 {
     export type RequestParams = {
       questionSummaryId: string;
     };
@@ -13535,7 +13535,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags direct-message-controller
-     * @name Open
+     * @name OpenDirectMessage
      * @request POST:/v1/journey/{journeyId}/direct-conversations
      * @secure
      * @response `200` `DirectConversationDTO` OK
@@ -13547,7 +13547,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    open: (journeyId: string, data: OpenDirectConversationDTO, params: RequestParams = {}) =>
+    openDirectMessage: (journeyId: string, data: OpenDirectConversationDTO, params: RequestParams = {}) =>
       this.request<DirectConversationDTO, void>({
         path: `/v1/journey/${journeyId}/direct-conversations`,
         method: "POST",
@@ -14856,7 +14856,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags status-point-controller
-     * @name Open1
+     * @name Open
      * @request PATCH:/v1/status-point/{id}/open
      * @secure
      * @response `200` `StatusPointResponseDTO` OK
@@ -14867,7 +14867,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    open1: (id: string, params: RequestParams = {}) =>
+    open: (id: string, params: RequestParams = {}) =>
       this.request<StatusPointResponseDTO, void>({
         path: `/v1/status-point/${id}/open`,
         method: "PATCH",
@@ -18965,7 +18965,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags direct-message-controller
-     * @name Get1
+     * @name GetDirectMessage
      * @request GET:/v1/direct-conversations/{id}
      * @secure
      * @response `200` `DirectConversationDTO` OK
@@ -18976,7 +18976,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    get1: (id: string, params: RequestParams = {}) =>
+    getDirectMessage: (id: string, params: RequestParams = {}) =>
       this.request<DirectConversationDTO, void>({
         path: `/v1/direct-conversations/${id}`,
         method: "GET",
@@ -18988,7 +18988,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags direct-message-controller
-     * @name Delete2
+     * @name DeleteDirectMessage
      * @request DELETE:/v1/direct-conversations/{id}
      * @secure
      * @response `204` `void` No Content
@@ -18999,7 +18999,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete2: (id: string, params: RequestParams = {}) =>
+    deleteDirectMessage: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/direct-conversations/${id}`,
         method: "DELETE",
@@ -19115,7 +19115,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags committee-controller
-     * @name Delete3
+     * @name Delete2
      * @request DELETE:/v1/committee/result/{id}
      * @secure
      * @response `204` `void` No Content
@@ -19126,7 +19126,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete3: (id: string, params: RequestParams = {}) =>
+    delete2: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/committee/result/${id}`,
         method: "DELETE",
@@ -19562,7 +19562,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * No description
      *
      * @tags gpt-question-summary-controller
-     * @name Delete4
+     * @name Delete3
      * @request DELETE:/v1/question/gptsummary/{questionSummaryId}
      * @secure
      * @response `204` `void` No Content
@@ -19573,7 +19573,7 @@ export class Projects<SecurityDataType extends unknown> extends HttpClient<Secur
      * @response `429` `void` api rate limit exceeded
      * @response `500` `void` Internal Server Error
      */
-    delete4: (questionSummaryId: string, params: RequestParams = {}) =>
+    delete3: (questionSummaryId: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/question/gptsummary/${questionSummaryId}`,
         method: "DELETE",

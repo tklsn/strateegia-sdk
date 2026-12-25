@@ -150,35 +150,19 @@ Sem um token válido, a maioria dos serviços responde `403` ("Access Denied"), 
 
 ## Migração da versão 1.x
 
-A versão 2.0.0 acompanha mudanças incompatíveis da API. Parte delas já tinha saído por engano na 1.0.5, publicada como patch. Se você usa a 1.0.5, veja só a tabela "A partir da 1.0.5".
+A versão 2.0.0 acompanha mudanças incompatíveis da API. Elas já tinham saído por engano na 1.0.5, publicada como patch: se você usa a 1.0.5, nenhum método muda de nome ou de endpoint.
 
 **Campos em snake_case.** Os tipos de `Users`, `Tools` e `Templates` passaram de camelCase para snake_case (ex.: `accessToken` → `access_token`, `keepConnected` → `keep_connected`).
 
 **Métodos que mudaram de endpoint.** Atenção: estes nomes continuam existindo, mas agora chamam outro recurso, e alguns excluem dados.
 
-A partir da 1.0.4 ou anterior:
-
 | Classe | Uso até a 1.0.4 | Substituir por | O nome antigo agora |
 | --- | --- | --- | --- |
 | `Projects` | `create` (resumo GPT de questão) | `create1` | cria um status point |
-| `Projects` | `delete1` (resumo GPT de questão) | `delete4` | exclui um status point |
+| `Projects` | `delete1` (resumo GPT de questão) | `delete3` | exclui um status point |
 | `Projects` | `deleteComment` (monitor point) | `deleteComment1` | exclui comentário de assistente |
 | `Projects` | `enableIncognitoMode` / `disableIncognitoMode` (essay point) | `enableIncognitoMode1` / `disableIncognitoMode1` | altera um status point |
 | `Projects` | `gpt.generate` | `gpt.generate2` | — |
-| `Users` | `list` (provedores de login) | `list1` | lista recorrências de crédito |
-| `Users` | `create` (provedor de login) | `create1` | cria uma recorrência de crédito |
-| `Users` | `delete` (credencial do usuário) | `delete1` | exclui uma recorrência de crédito |
-
-A partir da 1.0.5:
-
-| Classe | Uso na 1.0.5 | Substituir por | O nome antigo agora |
-| --- | --- | --- | --- |
-| `Projects` | `open` (status point) | `open1` | abre uma conversa direta |
-| `Projects` | `delete2` (resultado de comitê) | `delete3` | exclui uma conversa direta |
-| `Projects` | `delete3` (resumo GPT de questão) | `delete4` | exclui um resultado de comitê |
-| `Users` | `list` (provedores de login) | `list1` | lista recorrências de crédito |
-| `Users` | `create` (provedor de login) | `create1` | cria uma recorrência de crédito |
-| `Users` | `delete` (credencial do usuário) | `delete1` | exclui uma recorrência de crédito |
 
 **Métodos renomeados.**
 
@@ -204,6 +188,8 @@ pnpm test
 ```
 
 Para atualizar só um serviço, use `pnpm generate projects`. Rotas internas de serviços novos não entram no SDK, e o serviço de cobrança (`billing`) está desativado em `generate.cjs`.
+
+Os nomes dos métodos ficam registrados em `method-names.json`, para que uma nova geração nunca faça um método existente chamar outro endpoint.
 
 Veja o [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e enviar mudanças.
 
