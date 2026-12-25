@@ -6,9 +6,16 @@ O SDK Strateegia é uma biblioteca que permite aos desenvolvedores interagir fac
 
 ## Instalação
 
-Para instalar o SDK Strateegia, use o seguinte comando:
+O pacote é publicado no GitHub Packages, que exige autenticação mesmo para pacotes públicos. Crie um [token clássico](https://github.com/settings/tokens) com o escopo `read:packages`, exporte-o como `GITHUB_TOKEN` e adicione ao `.npmrc` do seu projeto:
 
+```ini
+@tklsn:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
+
+Depois, instale:
+
+```bash
 npm install @tklsn/strateegia-sdk
 ```
 
@@ -106,13 +113,13 @@ try {
 
 ## Migração da versão 1.x
 
-Esta versão acompanha mudanças incompatíveis da API.
+A versão 2.0.0 acompanha mudanças incompatíveis da API. Elas já tinham saído por engano na 1.0.5, publicada como patch; se você usa a 1.0.5, já está usando a API descrita abaixo.
 
 **Campos em snake_case.** Os tipos de `Users`, `Tools` e `Templates` passaram de camelCase para snake_case (ex.: `accessToken` → `access_token`, `keepConnected` → `keep_connected`).
 
 **Métodos que mudaram de endpoint.** Atenção: em `Projects`, estes nomes continuam existindo, mas agora chamam outro recurso:
 
-| Uso na 1.x | Substituir por | O nome antigo agora |
+| Uso até a 1.0.4 | Substituir por | O nome antigo agora |
 | --- | --- | --- |
 | `create` (resumo GPT de questão) | `create1` | cria um status point |
 | `delete1` (resumo GPT de questão) | `delete3` | exclui um status point |
@@ -140,17 +147,23 @@ O código em `src/{users,projects,tools,templates}` é gerado a partir da especi
 ```
 pnpm generate
 pnpm build
-pnpm test --run
+pnpm test
 ```
 
 Para atualizar só um serviço, use `pnpm generate projects`.
 
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e enviar mudanças.
+
 ## Recursos Adicionais
 
-- [Documentação completa da API](https://api.strateegia.com/docs)
-- [Guia de Início Rápido](https://docs.strateegia.com/quickstart)
-- [Fórum da Comunidade](https://community.strateegia.com)
+A API do Strateegia tem documentação interativa (Swagger) por serviço: [Users](https://api.strateegia.digital/users/swagger-ui/index.html), [Projects](https://api.strateegia.digital/projects/swagger-ui/index.html), [Tools](https://api.strateegia.digital/tools/swagger-ui/index.html) e [Templates](https://api.strateegia.digital/templates/swagger-ui/index.html).
 
 ## Suporte
 
-Se você encontrar problemas ou tiver dúvidas, por favor, abra uma issue em nosso [repositório GitHub](https://github.com/strateegia/sdk/issues) ou entre em contato com nosso suporte em support@strateegia.com.
+- **Problemas no SDK:** abra uma [issue](https://github.com/tklsn/strateegia-sdk/issues).
+- **Falhas de segurança:** siga o [SECURITY.md](SECURITY.md), sem abrir issue.
+- **Dúvidas sobre a plataforma ou a API:** fale com o suporte do Strateegia em support@strateegia.digital.
+
+## Licença
+
+[MIT](LICENSE)
