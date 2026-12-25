@@ -1,6 +1,6 @@
 {
   "name": "@tklsn/strateegia-sdk",
-  "version": "1.0.5",
+  "version": "2.0.0",
   "author": "The Koala Solution",
   "license": "MIT",
   "description": "SDK em TypeScript para a API do Strateegia",
